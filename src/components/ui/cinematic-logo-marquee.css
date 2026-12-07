@@ -1,0 +1,121 @@
+/* Full-Width Cinematic 3D Single-Line Logo Marquee — Compositor-only linear transforms */
+
+@keyframes clm-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--clm-shift, 1680px) * -1), 0, 0);
+  }
+}
+
+@keyframes clm-marquee-ltr {
+  0% {
+    transform: translate3d(calc(var(--clm-shift, 1680px) * -1), 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.clm-perspective-wrap {
+  perspective: none;
+}
+
+.clm-stage {
+  transform: none;
+  transform-style: flat;
+}
+
+@media (min-width: 1024px) {
+  .clm-perspective-wrap {
+    perspective: 1400px;
+  }
+
+  .clm-stage[data-tilt="forward"],
+  .clm-stage[data-tilt="reverse"] {
+    transform: rotateX(3deg);
+    transform-style: preserve-3d;
+  }
+}
+
+/* Narrow subtle edge feathering directly at the outer browser viewport boundaries */
+.clm-edge-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 3%,
+    #000 97%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 3%,
+    #000 97%,
+    transparent 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .clm-edge-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 4.5%,
+      #000 95.5%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 4.5%,
+      #000 95.5%,
+      transparent 100%
+    );
+  }
+}
+
+.clm-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-duration: var(--clm-duration, 40s);
+}
+
+.clm-track[data-direction="rtl"] {
+  animation-name: clm-marquee-rtl;
+}
+
+.clm-track[data-direction="ltr"] {
+  animation-name: clm-marquee-ltr;
+}
+
+.clm-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* Pause seamlessly in place on hover or keyboard focus inside the showcase */
+.clm-viewport:hover .clm-track,
+.clm-viewport:focus-within .clm-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clm-track {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .clm-edge-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .clm-stage[data-tilt] {
+    transform: none !important;
+  }
+}

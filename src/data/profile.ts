@@ -1,0 +1,87 @@
+export const HERO_CONTENT = {
+  label: "STRATEGY · EXECUTION · GROWTH",
+  name: "Prakash Nimbalkar",
+  designation: "Business Coach · Startup Mentor · Strategic Advisor",
+  headlineLine1: "Helping Founders Build Revenue,",
+  headlineLine2: "Not Just Pitch Decks.",
+  description:
+    "Market-tested strategies for customer acquisition, revenue growth and sustainable business expansion.",
+  primaryCta: {
+    label: "Book a Strategy Call",
+    href: "https://topmate.io/prakash_nimbalkar/",
+  },
+  secondaryCta: {
+    label: "Discover My Approach",
+    href: "#about",
+  },
+  portrait: {
+    src: "/images/prakash-hero-final.webp",
+    alt: "Prakash Nimbalkar standing in an executive learning environment beside a framed message reading It's Never Too Late to Upgrade Yourself",
+    caption: "Executive Advisory",
+  },
+  stats: [
+    { value: "1,000+", label: "Startups Mentored" },
+    { value: "25+", label: "Years of Corporate Experience" },
+    { value: "10+", label: "Years in the Startup Ecosystem" },
+  ],
+} as const;
+
+export const CHALLENGES_CONTENT = {
+  label: "FOUNDER CHALLENGES",
+  heading: "Great Ideas Need Great Execution.",
+  subheading:
+    "Building a business requires more than a promising idea. Sustainable growth depends on finding the right customers, creating effective strategies and executing consistently.",
+  items: [
+    {
+      number: "01",
+      title: "Finding the right customers",
+      icon: "Users" as const,
+    },
+    {
+      number: "02",
+      title: "Creating a scalable GTM strategy",
+      icon: "Compass" as const,
+    },
+    {
+      number: "03",
+      title: "Building a repeatable sales process",
+      icon: "Repeat" as const,
+    },
+    {
+      number: "04",
+      title: "Positioning products effectively",
+      icon: "Target" as const,
+    },
+    {
+      number: "05",
+      title: "Generating sustainable revenue",
+      icon: "TrendingUp" as const,
+    },
+    {
+      number: "06",
+      title: "Converting early traction into growth",
+      icon: "BarChart3" as const,
+    },
+  ],
+} as const;
+
+export const ABOUT_CONTENT = {
+  label: "MEET YOUR STRATEGIC ADVISOR",
+  heading: "Corporate Experience.\nEntrepreneurial Thinking.",
+  paragraphs: [
+    "With more than 25 years of corporate experience and over a decade in the startup ecosystem, I help founders transform business ideas into practical growth strategies.",
+    "Having mentored more than 1,000 startups, my approach combines market-tested corporate execution with founder-focused guidance.",
+    "My focus is simple: helping businesses find the right customers, build repeatable sales processes and create sustainable revenue.",
+  ],
+  signature: "Prakash Nimbalkar",
+  cta: {
+    label: "Explore My Professional Journey",
+    href: "#journey",
+  },
+  image: {
+    src: "/images/prakash-about-portrait.webp",
+    alt: "Prakash Nimbalkar facilitating a startup foundations and business growth strategy workshop",
+    caption:
+      "Combining 25+ years of corporate leadership with structured founder mentoring.",
+  },
+} as const;

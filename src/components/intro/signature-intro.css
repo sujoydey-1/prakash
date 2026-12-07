@@ -1,0 +1,55 @@
+/* Signature Opening Animation — Isolated Stylesheet
+ * Preserves approved Black (#050505), Ivory (#F5F1E8), and Violet (#8B5CF6 / #A78BFA) palette tokens.
+ */
+
+@keyframes pn-intro-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-33.3333%, 0, 0);
+  }
+}
+
+.pn-intro-marquee-track {
+  animation: pn-intro-marquee-scroll 16s linear infinite;
+  will-change: transform;
+}
+
+.pn-intro-capsule {
+  width: clamp(194px, 16vw, 224px);
+  height: 52px;
+  border-radius: 180px;
+  background-color: #050505;
+  box-shadow:
+    0 22px 54px -14px rgba(5, 5, 5, 0.56),
+    0 0 0 1px rgba(139, 92, 246, 0.28),
+    0 -1px 18px -3px rgba(139, 92, 246, 0.45);
+  transition-property: width, height, border-radius, box-shadow;
+  transition-duration: 540ms, 580ms, 400ms, 300ms;
+  transition-delay: 0ms, 0ms, 140ms, 0ms;
+  transition-timing-function:
+    cubic-bezier(0.76, 0, 0.24, 1),
+    cubic-bezier(0.65, 0, 0.35, 1),
+    cubic-bezier(0.65, 0, 0.35, 1),
+    ease-out;
+  contain: layout style size;
+  will-change: width, height, border-radius;
+}
+
+.pn-intro-capsule--expanded {
+  width: 100dvw;
+  height: 100dvh;
+  border-radius: 0px;
+  box-shadow: 0 0 0 0 rgba(5, 5, 5, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pn-intro-marquee-track {
+    animation: none;
+  }
+
+  .pn-intro-capsule {
+    transition: none;
+  }
+}
