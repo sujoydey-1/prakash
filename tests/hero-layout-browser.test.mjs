@@ -294,6 +294,16 @@ async function inspectHeroGeometry(cdp) {
           'SME & Business Growth',
           'Mentorship and Workshops',
         ];
+        const contactTopmate = contact.querySelector('a[href*="topmate"]')?.getBoundingClientRect();
+        const contactSubmit = contact.querySelector('button[type="submit"]')?.getBoundingClientRect();
+        const contactBtnsCompactOk =
+          Boolean(contactTopmate && contactSubmit) &&
+          Math.abs(contactTopmate.height - 44) <= 1 &&
+          Math.abs(contactSubmit.height - 44) <= 1 &&
+          contactTopmate.width >= 195 &&
+          contactTopmate.width <= 220 &&
+          contactSubmit.width >= 165 &&
+          contactSubmit.width <= 190;
         const footerLinkedIn = footer.querySelector('a[href="https://www.linkedin.com/in/prakash-nimbalkar/"]');
         const footerYouTube = footer.querySelector('a[href="https://www.youtube.com/@startupintellect"]');
         const footerInstagram = footer.querySelector('a[href="https://www.instagram.com/nimbalprakash/"]');
@@ -322,6 +332,7 @@ async function inspectHeroGeometry(cdp) {
         return (
           !contactHasLinkedIn &&
           !contactHasCategoryButtons &&
+          contactBtnsCompactOk &&
           JSON.stringify(selectOpts) === JSON.stringify(expectedOpts) &&
           footerIconsOk &&
           aboutSocialOneRow
@@ -396,6 +407,24 @@ test("Desktop & tablet hero permanently keeps copy left and photograph right sid
       assert.equal(g.journeyCleanTimelineOk, true, `${vp.name}: Journey must show 3 equal cards with logo-only presentation, no years/timeline/chapters, and IICA credential`);
       assert.equal(g.contactAndFooterCleanOk, true, `${vp.name}: Contact must omit categories/LinkedIn, keep 6 select options, and Footer must contain LinkedIn icon link`);
     }
+    // Verify anchor scroll to #contact clears sticky header cleanly (no heading overlap)
+    await cdp.evalExpr(`document.querySelector('header nav a[href="#contact"]')?.click()`);
+    await sleep(650);
+    const contactNavOk = await cdp.evalExpr(`(() => {
+      const h = document.querySelector('header')?.getBoundingClientRect();
+      const ch = document.querySelector('#contact h2')?.getBoundingClientRect();
+      const topmate = document.querySelector('#contact a[href*="topmate"]');
+      const submit = document.querySelector('#contact button[type="submit"]');
+      return {
+        headingClearsHeader: Boolean(h && ch && ch.top >= h.bottom + 8),
+        noClipTopmate: Boolean(topmate && topmate.scrollWidth <= topmate.clientWidth + 1),
+        noClipSubmit: Boolean(submit && submit.scrollWidth <= submit.clientWidth + 1)
+      };
+    })()`);
+    assert.equal(contactNavOk.headingClearsHeader, true, "Contact heading must clear sticky header on anchor navigation");
+    assert.equal(contactNavOk.noClipTopmate, true, "Book a Strategy Call text must not clip");
+    assert.equal(contactNavOk.noClipSubmit, true, "Send Message text must not clip");
+
     assert.deepEqual(cdp.consoleErrors, [], `Console errors: ${cdp.consoleErrors}`);
   });
 });
@@ -508,6 +537,24 @@ test("Mobile hero stacks text first, photograph second, and statistics below acr
       return imgs.length === 7 && imgs.every((img) => img.complete && img.naturalWidth > 0 && img.getBoundingClientRect().height <= 56);
     })()`);
     assert.equal(journeyImgsOk, true, "All 7 Journey + IICA official logos must load cleanly within compact bounds");
+
+    // Verify anchor scroll to #contact clears sticky header cleanly (no heading overlap)
+    await cdp.evalExpr(`document.querySelector('header nav a[href="#contact"]')?.click()`);
+    await sleep(650);
+    const contactNavOk = await cdp.evalExpr(`(() => {
+      const h = document.querySelector('header')?.getBoundingClientRect();
+      const ch = document.querySelector('#contact h2')?.getBoundingClientRect();
+      const topmate = document.querySelector('#contact a[href*="topmate"]');
+      const submit = document.querySelector('#contact button[type="submit"]');
+      return {
+        headingClearsHeader: Boolean(h && ch && ch.top >= h.bottom + 8),
+        noClipTopmate: Boolean(topmate && topmate.scrollWidth <= topmate.clientWidth + 1),
+        noClipSubmit: Boolean(submit && submit.scrollWidth <= submit.clientWidth + 1)
+      };
+    })()`);
+    assert.equal(contactNavOk.headingClearsHeader, true, "Contact heading must clear sticky header on anchor navigation");
+    assert.equal(contactNavOk.noClipTopmate, true, "Book a Strategy Call text must not clip");
+    assert.equal(contactNavOk.noClipSubmit, true, "Send Message text must not clip");
 
     assert.deepEqual(cdp.consoleErrors, [], `Console errors: ${cdp.consoleErrors}`);
   });

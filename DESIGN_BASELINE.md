@@ -56,7 +56,7 @@
 7. **Leadership in Action (`#impact`)**: 4 alternating rows (`Geberit India` supporting Geberit's India launch + `350+` dealers + `Geberit Alpha`, `Ador Fontech`, `Liftoff Program` `270px` photo, `PW Institute of Innovation` `270px` photo) plus compact bottom CTA bar (`Book via Topmate` & `Connect With Me`, both `184×42px` desktop / `44px` mobile height).
 8. **Professional Journey (`#journey`)**: Compact 3-card row on `lg+` (`372×479px` at `1440×900`, `0` timeline spine, `0` visible year badges, `0` chapters, `0` milestone buttons), logo-only tiles (`120×54px`, max logo height `38px`: `Geberit`, `Ador Fontech`, `Wadhwani Foundation`, `NASSCOM`, `MeitY`, `Steinbeis`), `Best Advertising` Middle East experience card (`1996–2000` kept in data only), plus separate **IICA** (`Certified Independent Director · Databank Member`, `July 2026 – Present`) card below.
 9. **Moments (`#moments`)**: 4-column desktop gallery (`200px` card heights), category filters, Escape-dismissible lightbox.
-10. **Contact (`#contact`)**: Left `Work With Me`, `Book a Strategy Call` (`292×48px`), clickable email; right 5-field + 6-option direct inquiry form (`Send Message` `48px`), zero Enquiry Categories and zero social buttons.
+10. **Contact (`#contact`)**: Left `Work With Me`, compact `Book a Strategy Call` (`210×44px`), clickable email; right 5-field + 6-option direct inquiry form (`44px` inputs, `Send Message` `180×44px`, `scroll-mt-[84px]`), zero Enquiry Categories and zero social buttons.
 11. **Footer**: 3-column desktop grid (wordmark/bio `5 cols`, Navigation `3 cols`, Connect `4 cols`: Topmate, LinkedIn Profile, YouTube Channel, Instagram, email), zero boxed `PN` monogram.
 
 ---

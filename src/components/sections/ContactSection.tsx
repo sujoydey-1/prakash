@@ -144,7 +144,7 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="pn-section relative bg-[#050505] text-[#F5F1E8]"
+      className="pn-section relative scroll-mt-[84px] bg-[#050505] text-[#F5F1E8]"
     >
       <div className="pn-container">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] md:items-start md:gap-10 lg:gap-12">
@@ -159,31 +159,31 @@ export function ContactSection() {
               Let&apos;s Build Your Next Stage of Growth.
             </h2>
 
-            <p className="pn-body mt-3.5 text-[#BDB7AE]">
+            <p className="pn-body mt-3 text-[#BDB7AE]">
               If you&apos;re a founder or business owner looking to strengthen
               your growth strategy, acquire customers or scale sustainably,
               let&apos;s work together.
             </p>
 
-            {/* Primary Consultation CTA & Email Address */}
-            <div className="mt-7 space-y-4">
+            {/* Compact Consultation CTA & Email Address */}
+            <div className="mt-5 space-y-4">
               <div>
                 <a
                   href={SITE_CONFIG.links.topmate}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pn-btn-label inline-flex h-[48px] w-full max-w-[292px] items-center justify-center gap-2.5 bg-[#F5F1E8] px-5 text-[12.5px] text-[#111111] transition-all hover:bg-white hover:shadow-[0_0_28px_-4px_rgba(139,92,246,0.55)]"
+                  className="inline-flex h-[44px] w-[210px] items-center justify-center gap-2 whitespace-nowrap rounded-[3px] bg-[#F5F1E8] px-4 text-[12.5px] font-semibold tracking-[0.02em] text-[#111111] transition-colors duration-200 hover:bg-white"
                 >
-                  <Calendar className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+                  <Calendar className="h-[15px] w-[15px] shrink-0" aria-hidden="true" />
                   <span>Book a Strategy Call</span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <ArrowUpRight className="h-[15px] w-[15px] shrink-0" aria-hidden="true" />
                 </a>
               </div>
 
               <div>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="inline-flex items-center gap-2.5 text-[14.5px] text-[#BDB7AE] transition-colors hover:text-[#F5F1E8]"
+                  className="inline-flex items-center gap-2 text-[14.5px] leading-snug text-[#BDB7AE] transition-colors duration-200 hover:text-[#F5F1E8]"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-[#A78BFA]" aria-hidden="true" />
                   <span>{SITE_CONFIG.email}</span>
@@ -192,17 +192,17 @@ export function ContactSection() {
             </div>
           </div>
 
-          {/* Right (~58% desktop): Original Server-Validated Direct Inquiry Form */}
+          {/* Right (~58% desktop): Compact Server-Validated Direct Inquiry Form */}
           <div className="min-w-0">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="border border-[#2A2A2E] bg-[#151517] p-7 lg:p-8"
+              className="border border-[#2A2A2E] bg-[#151517] p-6 sm:p-[26px]"
             >
               <h3 className="pn-subsection-title text-[#F5F1E8]">
                 Send a Direct Inquiry
               </h3>
-              <p className="pn-body-sm mt-1.5 text-[#BDB7AE]">
+              <p className="pn-body-sm mt-1 text-[#BDB7AE]">
                 Share context about your venture, organisation, or event.
               </p>
 
@@ -222,11 +222,11 @@ export function ContactSection() {
                 />
               </div>
 
-              <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-[18px]">
                 <div>
                   <label
                     htmlFor="fullName"
-                    className="pn-form-label block text-[12.5px] text-[#D9D6CF]"
+                    className="pn-form-label block text-[13px] text-[#D9D6CF]"
                   >
                     Full Name *
                   </label>
@@ -240,14 +240,14 @@ export function ContactSection() {
                       setForm((prev) => ({ ...prev, fullName: e.target.value }))
                     }
                     placeholder="Your full name"
-                    className="pn-form-input mt-1.5 h-[46px] w-full border border-[#2A2A2E] bg-[#0F0F10] px-4 text-[#F5F1E8] placeholder:text-[#BDB7AE]/50 focus:border-[#8B5CF6] focus:outline-none"
+                    className="pn-form-input mt-1.5 h-[44px] w-full border border-[#2A2A2E] bg-[#0F0F10] px-3.5 text-[#F5F1E8] placeholder:text-[#BDB7AE]/50 focus:border-[#8B5CF6] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="email"
-                    className="pn-form-label block text-[12.5px] text-[#D9D6CF]"
+                    className="pn-form-label block text-[13px] text-[#D9D6CF]"
                   >
                     Email Address *
                   </label>
@@ -261,14 +261,14 @@ export function ContactSection() {
                       setForm((prev) => ({ ...prev, email: e.target.value }))
                     }
                     placeholder="you@company.com"
-                    className="pn-form-input mt-1.5 h-[46px] w-full border border-[#2A2A2E] bg-[#0F0F10] px-4 text-[#F5F1E8] placeholder:text-[#BDB7AE]/50 focus:border-[#8B5CF6] focus:outline-none"
+                    className="pn-form-input mt-1.5 h-[44px] w-full border border-[#2A2A2E] bg-[#0F0F10] px-3.5 text-[#F5F1E8] placeholder:text-[#BDB7AE]/50 focus:border-[#8B5CF6] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="organisation"
-                    className="pn-form-label block text-[12.5px] text-[#D9D6CF]"
+                    className="pn-form-label block text-[13px] text-[#D9D6CF]"
                   >
                     Organisation
                   </label>
@@ -284,14 +284,14 @@ export function ContactSection() {
                       }))
                     }
                     placeholder="Company, startup, or institution"
-                    className="pn-form-input mt-1.5 h-[46px] w-full border border-[#2A2A2E] bg-[#0F0F10] px-4 text-[#F5F1E8] placeholder:text-[#BDB7AE]/50 focus:border-[#8B5CF6] focus:outline-none"
+                    className="pn-form-input mt-1.5 h-[44px] w-full border border-[#2A2A2E] bg-[#0F0F10] px-3.5 text-[#F5F1E8] placeholder:text-[#BDB7AE]/50 focus:border-[#8B5CF6] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="areaOfInterest"
-                    className="pn-form-label block text-[12.5px] text-[#D9D6CF]"
+                    className="pn-form-label block text-[13px] text-[#D9D6CF]"
                   >
                     Area of Interest *
                   </label>
@@ -305,7 +305,7 @@ export function ContactSection() {
                         areaOfInterest: e.target.value,
                       }))
                     }
-                    className="pn-form-input mt-1.5 h-[46px] w-full border border-[#2A2A2E] bg-[#0F0F10] px-4 text-[#F5F1E8] focus:border-[#8B5CF6] focus:outline-none"
+                    className="pn-form-input mt-1.5 h-[44px] w-full border border-[#2A2A2E] bg-[#0F0F10] px-3.5 text-[#F5F1E8] focus:border-[#8B5CF6] focus:outline-none"
                   >
                     {ENGAGEMENT_CATEGORIES.map((category) => (
                       <option key={category} value={category}>
@@ -318,7 +318,7 @@ export function ContactSection() {
                 <div className="sm:col-span-2">
                   <label
                     htmlFor="message"
-                    className="pn-form-label block text-[12.5px] text-[#D9D6CF]"
+                    className="pn-form-label block text-[13px] text-[#D9D6CF]"
                   >
                     Message *
                   </label>
@@ -332,7 +332,7 @@ export function ContactSection() {
                       setForm((prev) => ({ ...prev, message: e.target.value }))
                     }
                     placeholder="Briefly describe your goals, timeline, and how Prakash can help..."
-                    className="pn-form-input mt-1.5 min-h-[124px] w-full border border-[#2A2A2E] bg-[#0F0F10] px-4 py-3 text-[#F5F1E8] placeholder:text-[#BDB7AE]/50 focus:border-[#8B5CF6] focus:outline-none"
+                    className="pn-form-input mt-1.5 min-h-[124px] w-full border border-[#2A2A2E] bg-[#0F0F10] px-3.5 py-2.5 text-[#F5F1E8] placeholder:text-[#BDB7AE]/50 focus:border-[#8B5CF6] focus:outline-none"
                   />
                 </div>
               </div>
@@ -381,7 +381,7 @@ export function ContactSection() {
                 </div>
               )}
 
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
                 <p className="text-xs text-[#BDB7AE]">
                   By submitting, you agree to the{" "}
                   <Link
@@ -397,9 +397,9 @@ export function ContactSection() {
                 <button
                   type="submit"
                   disabled={status.type === "submitting"}
-                  className="pn-btn-label inline-flex h-[48px] items-center gap-2 bg-[#F5F1E8] px-7 text-[#111111] transition-all hover:bg-white hover:shadow-[0_0_24px_-4px_rgba(139,92,246,0.55)] disabled:opacity-60"
+                  className="inline-flex h-[44px] w-[180px] items-center justify-center gap-2 whitespace-nowrap rounded-[3px] bg-[#F5F1E8] px-4 text-[12.5px] font-semibold tracking-[0.02em] text-[#111111] transition-colors duration-200 hover:bg-white disabled:opacity-60"
                 >
-                  <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Send className="h-[15px] w-[15px] shrink-0" aria-hidden="true" />
                   <span>
                     {status.type === "submitting"
                       ? "Sending..."
