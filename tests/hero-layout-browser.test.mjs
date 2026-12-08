@@ -103,6 +103,25 @@ async function withChromePage(port, fn) {
   }
 }
 
+async function waitForPageReady(cdp) {
+  await sleep(2300);
+  for (let i = 0; i < 30; i++) {
+    const ready = await cdp.evalExpr(`(() => {
+      const heroImg = document.querySelector('#home [data-hero-portrait] img');
+      return (
+        document.readyState === 'complete' &&
+        Boolean(document.querySelector('#home h1')) &&
+        Boolean(document.querySelector('#credibility')) &&
+        Boolean(document.querySelector('footer')) &&
+        Boolean(heroImg && heroImg.complete && heroImg.naturalWidth > 0) &&
+        document.documentElement.dataset.pnIntro !== 'active'
+      );
+    })()`);
+    if (ready) return;
+    await sleep(300);
+  }
+}
+
 async function inspectHeroGeometry(cdp) {
   return cdp.evalExpr(`(() => {
     const grid = document.querySelector('[data-testid="hero-two-col-grid"]');
@@ -431,7 +450,7 @@ test("Desktop & tablet hero permanently keeps copy left and photograph right sid
         mobile: false,
       });
       await cdp.send("Page.navigate", { url: `${BASE_URL}/` });
-      await sleep(2650);
+      await waitForPageReady(cdp);
 
       const g = await inspectHeroGeometry(cdp);
       assert.equal(g.overflow, false, `${vp.name} horizontal overflow`);
@@ -552,7 +571,7 @@ test("Mobile & compact tablet hero keeps intro text left, portrait right, and cl
         mobile: false,
       });
       await cdp.send("Page.navigate", { url: `${BASE_URL}/` });
-      await sleep(2650);
+      await waitForPageReady(cdp);
 
       const g = await inspectHeroGeometry(cdp);
       assert.equal(g.overflow, false, `${vp.name} horizontal overflow`);
@@ -585,7 +604,7 @@ test("Mobile & compact tablet hero keeps intro text left, portrait right, and cl
         mobile: true,
       });
       await cdp.send("Page.navigate", { url: `${BASE_URL}/` });
-      await sleep(2650);
+      await waitForPageReady(cdp);
 
       const g = await inspectHeroGeometry(cdp);
       assert.equal(g.overflow, false, `${vp.name} mobile horizontal overflow`);
