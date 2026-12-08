@@ -283,6 +283,20 @@
 | 179 | Prakash Nimbalkar Wadhwani Foundation | Navigational / Institutional | Priority 5 — Institutional & Educational | Ecosystem, Journey (`Card 3`), `#person` | Visible in Ecosystem marquee & Journey Card 3 + schema `affiliation` | Keep factual ecosystem mentoring context | Live / Covered |
 | 180 | Prakash Nimbalkar MeitY startup mentoring | Navigational / Institutional | Priority 5 — Institutional & Educational | Ecosystem, Journey (`Card 3`), `#person` | Visible `MeitY` logo in Ecosystem & Journey + schema `affiliation` | Keep factual ecosystem mentoring context | Live / Covered |
 
+### Supplementary Early-Career Brand & Advertising Targets (`S1–S7`)
+
+> Added following client update to Card 1 (`THE FOUNDATION`). Preserves exact distinction: worked on advertising initiatives via `Best Advertising` (not direct employment at those brands).
+
+| ID | Keyword | Search Intent | Priority | Website Section | Existing Coverage | Recommended Improvements | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S1 | Prakash Nimbalkar advertising experience | Navigational / Professional | Priority 3 — Corporate Credentials | Journey (`Card 1 — Best Advertising`) | Exact match (`advertising, marketing and brand communication` at Best Advertising) | Maintain factual phrasing | Live / Covered |
+| S2 | Prakash Nimbalkar Middle East experience | Navigational / Professional | Priority 3 — Corporate Credentials | Journey (`Card 1 — THE FOUNDATION`) | Exact visible match (`Best Advertising in the Middle East`) | Preserve Middle East context accurately | Live / Covered |
+| S3 | Prakash Nimbalkar Bombay Dyeing | Navigational / Professional | Priority 3 — Corporate Credentials | Journey (`Card 1`) | Visible description + official Bombay Dyeing logo tile (`advertising initiatives`) | Keep advertising-initiative attribution accurate | Live / Covered |
+| S4 | Prakash Nimbalkar Allen Solly | Navigational / Professional | Priority 3 — Corporate Credentials | Journey (`Card 1`) | Visible description + official Allen Solly logo tile (`advertising initiatives`) | Keep advertising-initiative attribution accurate | Live / Covered |
+| S5 | Prakash Nimbalkar Peter England | Navigational / Professional | Priority 3 — Corporate Credentials | Journey (`Card 1`) | Visible description + official Peter England logo tile (`advertising initiatives`) | Keep advertising-initiative attribution accurate | Live / Covered |
+| S6 | International advertising experience | Professional | Priority 3 — Corporate Credentials | Journey (`Card 1`) | Supported via `Best Advertising in the Middle East` | Include naturally in future career reflection essays | Live / Covered |
+| S7 | Brand communication experience | Professional / Commercial | Priority 4 — Business Expertise | Journey (`Card 1`), Expertise (`02`) | Exact phrase (`advertising, marketing and brand communication`) | Connect into future Branding Insights post | Live / Covered |
+
 ---
 
 ## 3. Recommended Future Original Content Plan (`src/data/articles.ts`)

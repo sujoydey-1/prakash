@@ -12,6 +12,24 @@ export interface OrganisationLogoAsset {
  * verified official logo asset fall back cleanly to typographic display.
  */
 export const ORGANISATION_LOGOS: Record<string, OrganisationLogoAsset> = {
+  "Bombay Dyeing": {
+    name: "Bombay Dyeing",
+    logoSrc: "/logos/bombay-dyeing.webp",
+    alt: "Bombay Dyeing official brand logo",
+    surface: "light",
+  },
+  "Allen Solly": {
+    name: "Allen Solly",
+    logoSrc: "/logos/allen-solly.webp",
+    alt: "Allen Solly official brand logo",
+    surface: "light",
+  },
+  "Peter England": {
+    name: "Peter England",
+    logoSrc: "/logos/peter-england.svg",
+    alt: "Peter England official brand logo",
+    surface: "light",
+  },
   "PW Institute of Innovation": {
     name: "PW Institute of Innovation",
     logoSrc: "/logos/pw-institute-of-innovation.webp",

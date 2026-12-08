@@ -135,7 +135,9 @@ export function JourneySection() {
                         className={`grid gap-2.5 sm:gap-3 ${
                           entry.organisations.length === 4
                             ? "grid-cols-2 md:grid-cols-4 lg:grid-cols-2"
-                            : "grid-cols-2"
+                            : entry.organisations.length === 3
+                              ? "grid-cols-2 min-[400px]:grid-cols-3"
+                              : "grid-cols-2"
                         }`}
                       >
                         {entry.organisations.map((org) => (

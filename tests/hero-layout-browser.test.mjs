@@ -288,7 +288,7 @@ async function inspectHeroGeometry(cdp) {
         const gridTxt = grid.textContent || '';
         const noYearsInCards = !/1996|2000|2008|2017|Present/i.test(gridTxt);
         const noChapters = !/Chapter 0[1-4]|View Milestones|Hide Milestones|Concurrent Engagements/i.test(j.textContent || '');
-        const hasMiddleEast = gridTxt.includes('Building the Foundation in the Middle East.');
+        const hasMiddleEast = gridTxt.includes('Building the Foundation in the Middle East.') && gridTxt.includes('Best Advertising');
         const hasGeberitLaunch = /Geberit(?:'|’)?s launch in India/i.test(gridTxt);
         const hasEmpowering = gridTxt.includes('Empowering Founders. Building Businesses.');
         const hasIica = (j.textContent || '').includes('Indian Institute of Corporate Affairs') && (j.textContent || '').includes('July 2026');
@@ -300,10 +300,16 @@ async function inspectHeroGeometry(cdp) {
             rects[0].right < rects[1].left &&
             rects[1].right < rects[2].left &&
             rects.every((r) => Math.abs(r.height - rects[0].height) <= 2));
+        const card0Imgs = [...cards[0].querySelectorAll('img')];
+        const card0SingleRowDesktop =
+          window.innerWidth < 1024 ||
+          (card0Imgs.length === 3 &&
+            card0Imgs.every((img) => Math.abs(img.parentElement.getBoundingClientRect().top - card0Imgs[0].parentElement.getBoundingClientRect().top) < 4));
         const logoCountOk =
+          card0Imgs.length === 3 &&
           cards[1].querySelectorAll('img').length === 2 &&
           cards[2].querySelectorAll('img').length === 4;
-        return noYearsInCards && noChapters && hasMiddleEast && hasGeberitLaunch && hasEmpowering && hasIica && desktopRowOk && logoCountOk && j.querySelectorAll('button').length === 0;
+        return noYearsInCards && noChapters && hasMiddleEast && hasGeberitLaunch && hasEmpowering && hasIica && desktopRowOk && card0SingleRowDesktop && logoCountOk && j.querySelectorAll('button').length === 0;
       })(),
       contactAndFooterCleanOk: (() => {
         const contact = document.querySelector('#contact');
@@ -622,9 +628,9 @@ test("Mobile & compact tablet hero keeps intro text left, portrait right, and cl
     await sleep(400);
     const journeyImgsOk = await cdp.evalExpr(`(() => {
       const imgs = [...document.querySelectorAll('#journey img')];
-      return imgs.length === 7 && imgs.every((img) => img.complete && img.naturalWidth > 0 && img.getBoundingClientRect().height <= 56);
+      return imgs.length === 10 && imgs.every((img) => img.complete && img.naturalWidth > 0 && img.getBoundingClientRect().height <= 56);
     })()`);
-    assert.equal(journeyImgsOk, true, "All 7 Journey + IICA official logos must load cleanly within compact bounds");
+    assert.equal(journeyImgsOk, true, "All 10 Journey + IICA official logos must load cleanly within compact bounds");
 
     // Verify anchor scroll to #contact clears sticky header cleanly (no heading overlap)
     await cdp.evalExpr(`document.querySelector('header nav a[href="#contact"]')?.click()`);

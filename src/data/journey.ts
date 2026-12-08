@@ -27,11 +27,22 @@ export const JOURNEY_ENTRIES: JourneyEntry[] = [
     period: "1996 – 2000",
     title: "Building the Foundation in the Middle East.",
     description:
-      "Developed a strong foundation in advertising, marketing, brand communication and business development in the Middle East, gaining valuable experience in competitive international markets.",
+      "Built a strong foundation in advertising, marketing and brand communication through his experience at Best Advertising in the Middle East, working on advertising initiatives for leading brands including Bombay Dyeing, Allen Solly and Peter England.",
     organisations: [
       {
-        name: "Best Advertising",
-        context: "Best Advertising — Regional marketing and advertising experience",
+        name: "Bombay Dyeing",
+        context:
+          "Bombay Dyeing — Brand advertising initiatives at Best Advertising",
+      },
+      {
+        name: "Allen Solly",
+        context:
+          "Allen Solly — Brand advertising initiatives at Best Advertising",
+      },
+      {
+        name: "Peter England",
+        context:
+          "Peter England — Brand advertising initiatives at Best Advertising",
       },
     ],
   },
