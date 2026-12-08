@@ -43,7 +43,7 @@ export const SITE_CONFIG = {
   shortName: "PN",
   title: "Prakash Nimbalkar | Business Coach & Startup Mentor",
   description:
-    "Prakash Nimbalkar is a business coach, startup mentor and strategic advisor with 25+ years of corporate experience and 1,000+ startups mentored.",
+    "Prakash Nimbalkar, business coach, startup mentor, strategic advisor and Certified Independent Director, with 25+ years of corporate experience.",
   ogTitle: "Prakash Nimbalkar | Business Coach & Startup Mentor",
   ogDescription:
     "Helping founders build revenue, strengthen growth strategies and scale sustainably.",
@@ -60,12 +60,14 @@ export const SITE_CONFIG = {
   },
   seoKeywords: [
     "Startup Strategy",
-    "Business Growth",
-    "Go-To-Market Strategy",
-    "Customer Acquisition",
     "Founder Advisory",
-    "Marketing and Branding",
+    "Business Coaching",
+    "Go-To-Market Strategy",
+    "Customer Acquisition Strategy",
+    "Marketing Strategy",
+    "Brand Development",
     "Channel Development",
+    "Sales Strategy",
     "Business Diversification",
     "Entrepreneurship Education",
     "Corporate Leadership",

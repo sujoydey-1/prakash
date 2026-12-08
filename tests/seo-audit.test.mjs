@@ -18,7 +18,7 @@ test("Built homepage HTML enforces technical SEO metadata, canonical URL, and he
   );
   assert.match(
     html,
-    /<meta name="description" content="Prakash Nimbalkar is a business coach, startup mentor and strategic advisor with 25\+ years of corporate experience and 1,000\+ startups mentored\."/,
+    /<meta name="description" content="Prakash Nimbalkar, business coach, startup mentor, strategic advisor and Certified Independent Director, with 25\+ years of corporate experience\."/,
     "Homepage meta description must match concise approved summary"
   );
   assert.equal(
@@ -77,6 +77,20 @@ test("Built homepage JSON-LD implements valid Person, WebSite, and ProfilePage e
   assert.equal(person["@type"], "Person");
   assert.equal(person.name, "Prakash Nimbalkar");
   assert.equal(person.image?.url, "https://prakashnimbalkar.com/images/prakash-hero-final.webp");
+  assert.deepEqual(person.knowsAbout, [
+    "Startup Strategy",
+    "Founder Advisory",
+    "Business Coaching",
+    "Go-To-Market Strategy",
+    "Customer Acquisition Strategy",
+    "Marketing Strategy",
+    "Brand Development",
+    "Channel Development",
+    "Sales Strategy",
+    "Business Diversification",
+    "Entrepreneurship Education",
+    "Corporate Leadership",
+  ]);
   assert.deepEqual(person.sameAs, [
     "https://www.linkedin.com/in/prakash-nimbalkar/",
     "https://topmate.io/prakash_nimbalkar/",
