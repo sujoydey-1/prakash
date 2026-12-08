@@ -105,18 +105,20 @@ async function withChromePage(port, fn) {
 
 async function waitForPageReady(cdp) {
   await sleep(2300);
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 60; i++) {
     const ready = await cdp.evalExpr(`(() => {
       const heroImg = document.querySelector('#home [data-hero-portrait] img');
       return (
         document.readyState === 'complete' &&
         Boolean(document.querySelector('#home h1')) &&
         Boolean(document.querySelector('#credibility')) &&
+        Boolean(document.querySelector('#about .pn-body p')) &&
+        Boolean(document.querySelector('#contact input#fullName')) &&
         Boolean(document.querySelector('footer')) &&
         Boolean(heroImg && heroImg.complete && heroImg.naturalWidth > 0) &&
         document.documentElement.dataset.pnIntro !== 'active'
       );
-    })()`);
+    })()`).catch(() => false);
     if (ready) return;
     await sleep(300);
   }
