@@ -69,7 +69,7 @@ function ServiceDetailsContent({
               onEnquire(area.contactCategory);
               scrollToSection(e, "contact");
             }}
-            className="pn-btn-label inline-flex min-h-[34px] items-center gap-1.5 whitespace-nowrap text-[#F5F1E8] transition-colors duration-200 hover:text-[#A78BFA]"
+            className="pn-btn-label inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap text-[#F5F1E8] transition-colors duration-200 hover:text-[#A78BFA] md:min-h-[34px]"
           >
             <span>
               Enquire
@@ -82,7 +82,7 @@ function ServiceDetailsContent({
             type="button"
             onClick={onClose}
             aria-label={`Close ${area.title} services`}
-            className="inline-flex h-9 w-9 items-center justify-center border border-[#2A2A2E] bg-[#0F0F10] text-[#BDB7AE] transition-colors duration-200 hover:border-[#8B5CF6] hover:text-[#F5F1E8] sm:h-8 sm:w-8"
+            className="inline-flex h-11 w-11 items-center justify-center border border-[#2A2A2E] bg-[#0F0F10] text-[#BDB7AE] transition-colors duration-200 hover:border-[#8B5CF6] hover:text-[#F5F1E8] md:h-8 md:w-8"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -168,6 +168,15 @@ export function ExpertiseSection() {
     return () => mq.removeEventListener("change", sync);
   }, []);
 
+  useEffect(() => {
+    if (!activeServiceId) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveServiceId(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeServiceId]);
+
   const toggleCard = (id: string) => {
     setActiveServiceId((prev) => (prev === id ? null : id));
   };
@@ -235,7 +244,7 @@ export function ExpertiseSection() {
                   onClick={() => toggleCard(area.id)}
                   aria-expanded={isExpanded}
                   aria-controls={isExpanded ? panelId : undefined}
-                  className="pn-btn-label inline-flex min-h-[36px] items-center gap-1.5 py-1.5 text-[#F5F1E8] transition-colors duration-200 hover:text-[#A78BFA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B5CF6]"
+                  className="pn-btn-label inline-flex min-h-[44px] items-center gap-1.5 py-1.5 text-[#F5F1E8] transition-colors duration-200 hover:text-[#A78BFA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B5CF6] md:min-h-[36px]"
                 >
                   <span>{isExpanded ? "Hide Services" : "View Services"}</span>
                   <ChevronDown
@@ -252,7 +261,7 @@ export function ExpertiseSection() {
                     handleEnquire(area.contactCategory);
                     scrollToSection(e, "contact");
                   }}
-                  className="pn-btn-label inline-flex min-h-[36px] items-center gap-1.5 py-1.5 font-medium text-[#D9D6CF] transition-colors duration-200 hover:text-[#A78BFA]"
+                  className="pn-btn-label inline-flex min-h-[44px] items-center gap-1.5 py-1.5 font-medium text-[#D9D6CF] transition-colors duration-200 hover:text-[#A78BFA] md:min-h-[36px]"
                 >
                   <span>Enquire</span>
                   <ArrowUpRight

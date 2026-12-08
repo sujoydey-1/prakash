@@ -56,7 +56,7 @@ export function Footer() {
                   <Link
                     href={item.href}
                     prefetch={false}
-                    className="inline-block leading-snug transition-colors hover:text-[#F5F1E8]"
+                    className="inline-block py-1 leading-snug transition-colors hover:text-[#F5F1E8] md:py-0"
                   >
                     {item.label}
                   </Link>

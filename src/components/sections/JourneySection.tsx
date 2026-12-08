@@ -211,7 +211,7 @@ export function JourneySection() {
                         href={cred.referenceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="pn-btn-label inline-flex items-center gap-1 font-medium text-[#F5F1E8] transition-colors hover:text-[#A78BFA]"
+                        className="pn-btn-label inline-flex min-h-[44px] items-center gap-1 font-medium text-[#F5F1E8] transition-colors hover:text-[#A78BFA] md:min-h-0"
                       >
                         <span>Institution Profile</span>
                         <ArrowUpRight className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />

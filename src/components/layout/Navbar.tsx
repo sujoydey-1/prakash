@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
@@ -14,6 +14,9 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
   const navItems: NavItem[] = useMemo(
     () =>
@@ -73,15 +76,42 @@ export function Navbar() {
 
   useEffect(() => {
     if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const firstLink = drawerRef.current?.querySelector<HTMLElement>("a");
+    firstLink?.focus({ preventScroll: true });
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const onOutsidePointer = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setMobileOpen(false);
+      }
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 768) {
+        setMobileOpen(false);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onOutsidePointer);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onOutsidePointer);
+      window.removeEventListener("resize", onResize);
+    };
   }, [mobileOpen]);
 
   return (
     <header
+      ref={headerRef}
       className={`fixed left-0 right-0 top-0 z-50 transition-all duration-500 ${
         scrolled
           ? "border-b border-[#2A2A2E] bg-[#050505]/92 py-2.5 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-md"
@@ -179,9 +209,10 @@ export function Navbar() {
           )}
 
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 items-center justify-center border border-[#2A2A2E] bg-[#151517] text-[#F5F1E8] transition-colors hover:border-[#8B5CF6] sm:h-10 sm:w-10 md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center border border-[#2A2A2E] bg-[#151517] text-[#F5F1E8] transition-colors hover:border-[#8B5CF6] md:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -198,8 +229,9 @@ export function Navbar() {
       {/* Mobile Menu Drawer */}
       {mobileOpen && (
         <div
+          ref={drawerRef}
           id="mobile-navigation-drawer"
-          className="border-b border-[#2A2A2E] bg-[#050505]/98 px-6 pb-8 pt-4 backdrop-blur-lg md:hidden"
+          className="max-h-[calc(100dvh-68px)] overflow-y-auto border-b border-[#2A2A2E] bg-[#050505]/98 px-6 pb-8 pt-4 backdrop-blur-lg md:hidden"
         >
             <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
               {navItems.map((item) => {

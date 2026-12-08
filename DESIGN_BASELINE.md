@@ -40,10 +40,10 @@
 - **Container (`.pn-container`):** `max-width: 1600px`, responsive padding-inline: `0.9375rem` (`15px` small mobile), `1.125rem` (`18px` at `375px+`), `1.75rem` (`28px` at `600px+`), `2.25rem` (`36px` at `900px+`), `2.75rem` (`44px` at `1024px+`), `3.5rem` (`56px` at `1280px+`), and `4.5rem` (`72px` at `1680px+`).
 - **Sticky Header:** `~66px` tall desktop (`md:` `768px+` shows full horizontal nav links + `Work With Me` CTA; `< 768px` uses compact mobile trigger drawer).
 - **Breakpoints Verified Across Operating Systems (`macOS` / `Windows` / `Tablet` / `Mobile`):**
-  - `>= 1024px` (`lg:`): Desktop / laptop (`3840×2160`, `2560×1440`, `1920×1080`, `1600×900`, `1536×864`, `1440×900`, `1366×1024`, `1366×768`, `1280×800`, `1280×720`, `1194×834`, `1180×820`, `1152×720`, `1024×1366`, `1024×768`). Uses CSS viewport width — never physical DPI or `zoom` hacks.
+  - `>= 1024px` (`lg:`): Desktop / laptop (`3840×2160`, `2560×1440`, `1920×1080`, `1600×900`, `1536×864`, `1440×900`, `1366×1024`, `1366×768`, `1280×800`, `1280×720`, `1194×834`, `1180×820`, `1152×720`, `1024×1366`, `1024×768`, `1024×600`). Uses CSS viewport width — never physical DPI or `zoom` hacks.
   - `768px–1023px` (`md:`): Tablet (`768×1024`, `820×1180`, `834×1194`, `960×720` scaled). Keeps Hero 2-col, About 2-col, Challenges 2×3, Expertise 2×2, Impact alternating rows, Journey 2+1 balanced grid, Contact 2-col, Footer 3-col.
-  - `560px–767px`: Compact Tablet (`600×960`, `960×600`). Keeps Hero 2-col (full copy left + `235px` portrait right), About 2-col, Challenges 2×3, Moments 2-col, Footer 2-col Navigation + Connect, compact mobile drawer trigger (`>= 44×44px`).
-  - `< 560px`: Mobile (`320×568` through `440×956`). Hero keeps two-column Intro (left) + cropped portrait (`<= 168px`, right) with secondary paragraph & CTA spanning cleanly below; Credibility strip renders 3 compact columns (`360px+`); Founder Challenges renders 2×3 (`360px+`, single column `< 360px`); zero horizontal overflow (`scrollWidth <= innerWidth`).
+  - `560px–767px`: Compact Tablet (`600×960`, `960×600`). Keeps Hero 2-col (full copy left + `235px` portrait right), About 2-col, Challenges 2×3, Moments 2-col, Footer 2-col Navigation + Connect, compact mobile drawer trigger (`>= 44×44px` with scroll lock, Escape, outside-click & `100dvh` overflow scroll).
+  - `< 560px`: Mobile (`320×568` through `480×900`). Hero keeps two-column Intro (left) + cropped portrait (`<= 168px`, right) with secondary paragraph & CTA spanning cleanly below; Credibility strip renders 3 compact columns (`360px+`); Founder Challenges renders 2×3 (`360px+`, single column `< 360px`); interactive controls maintain `>= 44px` touch height; zero horizontal overflow (`scrollWidth <= innerWidth`).
 
 ---
 

@@ -131,6 +131,7 @@ async function inspectHeroGeometry(cdp) {
     const intro = document.querySelector('#home [data-hero-intro]');
     const follow = document.querySelector('#home [data-hero-follow]');
     const portrait = document.querySelector('#home [data-hero-portrait]');
+    const portraitFigure = portrait ? portrait.querySelector('figure') : null;
     const h1 = document.querySelector('#home h1');
     const header = document.querySelector('header');
     const cred = document.querySelector('#credibility');
@@ -141,6 +142,7 @@ async function inspectHeroGeometry(cdp) {
     const iRect = intro ? intro.getBoundingClientRect() : null;
     const fRect = follow ? follow.getBoundingClientRect() : null;
     const pRect = portrait ? portrait.getBoundingClientRect() : null;
+    const pfRect = portraitFigure ? portraitFigure.getBoundingClientRect() : null;
     const crRect = cred ? cred.getBoundingClientRect() : null;
     const hRect = header ? header.getBoundingClientRect() : null;
     const h1Rect = h1 ? h1.getBoundingClientRect() : null;
@@ -154,6 +156,7 @@ async function inspectHeroGeometry(cdp) {
       introRect: iRect ? { left: Math.round(iRect.left), right: Math.round(iRect.right), top: Math.round(iRect.top), bottom: Math.round(iRect.bottom), width: Math.round(iRect.width) } : null,
       followRect: fRect ? { left: Math.round(fRect.left), right: Math.round(fRect.right), top: Math.round(fRect.top), bottom: Math.round(fRect.bottom), width: Math.round(fRect.width) } : null,
       portraitRect: pRect ? { left: Math.round(pRect.left), right: Math.round(pRect.right), top: Math.round(pRect.top), bottom: Math.round(pRect.bottom), width: Math.round(pRect.width), height: Math.round(pRect.height) } : null,
+      portraitFigureWidth: pfRect ? Math.round(pfRect.width) : 0,
       gridRect: gRect ? { top: Math.round(gRect.top), bottom: Math.round(gRect.bottom) } : null,
       credRect: crRect ? { top: Math.round(crRect.top), bottom: Math.round(crRect.bottom) } : null,
       headerBottom: hRect ? Math.round(hRect.bottom) : 0,
@@ -439,6 +442,7 @@ const TWO_COLUMN_VIEWPORTS = [
   { name: "1152x720-zoom125", width: 1152, height: 720 },
   { name: "1024x1366", width: 1024, height: 1366 },
   { name: "1024x768", width: 1024, height: 768 },
+  { name: "1024x600-compact-laptop", width: 1024, height: 600 },
   { name: "960x720-zoom150", width: 960, height: 720 },
   { name: "834x1194", width: 834, height: 1194 },
   { name: "820x1180", width: 820, height: 1180 },
@@ -451,6 +455,7 @@ const COMPACT_TABLET_VIEWPORTS = [
 ];
 
 const MOBILE_VIEWPORTS = [
+  { name: "480x900", width: 480, height: 900 },
   { name: "440x956", width: 440, height: 956 },
   { name: "430x932", width: 430, height: 932 },
   { name: "412x915", width: 412, height: 915 },
@@ -635,8 +640,8 @@ test("Mobile & compact tablet hero keeps intro text left, portrait right, and cl
       assert.equal(g.h1Overflow, false, `${vp.name} h1 must not overflow left track`);
       assert.equal(g.impactCtasOk, true, `${vp.name}: mobile Impact CTAs must keep >=44px touch height and equal widths`);
       assert.ok(
-        g.portraitRect.width >= 100 && g.portraitRect.width <= 176,
-        `${vp.name}: mobile hero portrait width (${g.portraitRect.width}px) should stay compact on the right`
+        g.portraitFigureWidth >= 100 && g.portraitFigureWidth <= 175,
+        `${vp.name}: mobile hero portrait figure width (${g.portraitFigureWidth}px) should stay compact on the right`
       );
       assert.ok(
         g.introRect.right < g.portraitRect.left,
@@ -658,15 +663,30 @@ test("Mobile & compact tablet hero keeps intro text left, portrait right, and cl
       assert.equal(g.contactMobileStackedOk, true, `${vp.name}: Mobile Contact must stack form first and ivory consultation panel below`);
     }
 
-    // Verify mobile hamburger drawer opens, navigates cleanly, and closes (at 390x844)
+    // Verify mobile hamburger drawer opens (44x44+ touch target & scroll lock), closes via Escape, and closes on link navigation
     await cdp.evalExpr(`document.querySelector('button[aria-controls="mobile-navigation-drawer"]')?.click()`);
     await sleep(220);
     const mobileMenuOpened = await cdp.evalExpr(`({
       expanded: document.querySelector('button[aria-controls="mobile-navigation-drawer"]')?.getAttribute('aria-expanded'),
-      drawerVisible: Boolean(document.getElementById('mobile-navigation-drawer'))
+      drawerVisible: Boolean(document.getElementById('mobile-navigation-drawer')),
+      bodyOverflow: document.body.style.overflow,
+      btnHeight: Math.round(document.querySelector('button[aria-controls="mobile-navigation-drawer"]')?.getBoundingClientRect().height || 0)
     })`);
     assert.equal(mobileMenuOpened.expanded, "true", "Mobile hamburger menu must open on click");
     assert.equal(mobileMenuOpened.drawerVisible, true, "Mobile navigation drawer must render cleanly");
+    assert.equal(mobileMenuOpened.bodyOverflow, "hidden", "Opening mobile drawer must lock background scroll");
+    assert.ok(mobileMenuOpened.btnHeight >= 44, "Mobile hamburger button must stay >= 44px");
+    await cdp.evalExpr(`window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
+    await sleep(180);
+    const closedByEscape = await cdp.evalExpr(`({
+      expanded: document.querySelector('button[aria-controls="mobile-navigation-drawer"]')?.getAttribute('aria-expanded'),
+      bodyOverflow: document.body.style.overflow
+    })`);
+    assert.equal(closedByEscape.expanded, "false", "Pressing Escape must close mobile drawer");
+    assert.equal(closedByEscape.bodyOverflow, "", "Closing mobile drawer must restore body scroll");
+
+    await cdp.evalExpr(`document.querySelector('button[aria-controls="mobile-navigation-drawer"]')?.click()`);
+    await sleep(180);
     await cdp.evalExpr(`document.querySelector('#mobile-navigation-drawer a[href="#journey"]')?.click()`);
     await sleep(320);
     const mobileMenuClosed = await cdp.evalExpr(

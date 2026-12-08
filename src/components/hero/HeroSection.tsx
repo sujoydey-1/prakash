@@ -114,7 +114,7 @@ export function HeroSection() {
                 <a
                   href={HERO_CONTENT.secondaryCta.href}
                   onClick={(e) => scrollToSection(e, "about")}
-                  className="pn-btn-label group inline-flex min-h-[38px] items-center gap-1.5 border-b border-[#2A2A2E] py-1 text-[11px] text-[#F5F1E8]/90 transition-colors duration-200 hover:border-[#A78BFA] hover:text-[#F5F1E8] sm:gap-2 sm:text-[12px]"
+                  className="pn-btn-label group inline-flex min-h-[44px] items-center gap-1.5 border-b border-[#2A2A2E] py-1 text-[11px] text-[#F5F1E8]/90 transition-colors duration-200 hover:border-[#A78BFA] hover:text-[#F5F1E8] sm:gap-2 sm:text-[12px] md:min-h-[38px]"
                 >
                   <span>{HERO_CONTENT.secondaryCta.label}</span>
                   <ArrowDownRight

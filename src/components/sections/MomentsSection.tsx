@@ -29,11 +29,16 @@ export function MomentsSection() {
 
   useEffect(() => {
     if (!lightboxItem) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLightboxItem(null);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [lightboxItem]);
 
   return (
@@ -70,7 +75,7 @@ export function MomentsSection() {
                     key={opt}
                     type="button"
                     onClick={() => setFilter(opt)}
-                    className={`whitespace-nowrap border px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.12em] transition-all ${
+                    className={`min-h-[44px] whitespace-nowrap border px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.12em] transition-all md:min-h-0 ${
                       active
                         ? "border-[#F5F1E8] bg-[#F5F1E8] text-[#111111]"
                         : "border-[#2A2A2E] bg-[#151517] text-[#BDB7AE] hover:border-[#8B5CF6] hover:text-[#F5F1E8]"
@@ -107,7 +112,7 @@ export function MomentsSection() {
                     type="button"
                     onClick={() => setLightboxItem(item)}
                     aria-label={`Expand photograph: ${item.title}`}
-                    className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center border border-[#2A2A2E] bg-[#050505]/80 text-[#F5F1E8] backdrop-blur-sm transition-colors hover:border-[#8B5CF6] hover:text-[#A78BFA]"
+                    className="absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center border border-[#2A2A2E] bg-[#050505]/80 text-[#F5F1E8] backdrop-blur-sm transition-colors hover:border-[#8B5CF6] hover:text-[#A78BFA] md:h-9 md:w-9"
                   >
                     <Expand className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -141,13 +146,13 @@ export function MomentsSection() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl border border-[#2A2A2E] bg-[#0F0F10] p-4 shadow-[0_24px_80px_-15px_rgba(139,92,246,0.3)] sm:p-6"
+            className="relative max-h-[calc(100dvh-2rem)] w-full max-w-4xl overflow-y-auto border border-[#2A2A2E] bg-[#0F0F10] p-4 shadow-[0_24px_80px_-15px_rgba(139,92,246,0.3)] sm:p-6"
           >
               <button
                 type="button"
                 onClick={() => setLightboxItem(null)}
                 aria-label="Close photograph lightbox"
-                className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center border border-[#2A2A2E] bg-[#050505]/90 text-[#F5F1E8] hover:border-[#8B5CF6]"
+                className="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center border border-[#2A2A2E] bg-[#050505]/90 text-[#F5F1E8] hover:border-[#8B5CF6] md:h-10 md:w-10"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
