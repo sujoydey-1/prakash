@@ -19,11 +19,11 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-gradient-to-b from-[#0F0F10]/65 via-transparent to-transparent"
       />
 
-      <div className="pn-container relative max-[359px]:px-4">
+      <div className="pn-container relative">
         {/* Permanent Two-Column Editorial Grid: Portrait stays on the RIGHT across mobile, tablet, and desktop */}
         <div
           data-testid="hero-two-col-grid"
-          className="grid grid-cols-[minmax(0,1.42fr)_minmax(0,1fr)] items-center gap-x-3 gap-y-4 min-[410px]:gap-x-4 min-[560px]:grid-cols-[minmax(0,1.38fr)_minmax(0,1fr)] min-[560px]:gap-x-6 min-[560px]:gap-y-0 md:gap-8 lg:gap-12"
+          className="grid grid-cols-[minmax(0,1.42fr)_minmax(0,1fr)] items-center gap-x-3 gap-y-4 min-[390px]:gap-x-3.5 min-[560px]:grid-cols-[minmax(0,1.38fr)_minmax(0,1fr)] min-[560px]:gap-x-6 min-[560px]:gap-y-0 md:gap-8 lg:gap-12"
         >
           {/* LEFT COLUMN (~58–60%): Editorial Copy, Identity & Conversion (contents on <560px lets CTA row span full width below) */}
           <div data-hero-copy className="contents min-w-0 min-[560px]:block">
@@ -75,7 +75,7 @@ export function HeroSection() {
             <div data-hero-follow className="col-span-2 row-start-2 min-w-0 min-[560px]:col-auto min-[560px]:row-auto">
               <p
                 data-hero-stagger="1"
-                className="pn-body max-w-lg text-[14px] leading-[1.55] text-[#BDB7AE] min-[560px]:mt-4 min-[560px]:text-[15px] md:mt-5 md:text-[clamp(15px,1.1vw,16.5px)] md:leading-[1.62]"
+                className="pn-body max-w-xl text-[14px] leading-[1.55] text-[#BDB7AE] min-[560px]:mt-4 min-[560px]:text-[15px] md:mt-5 md:text-[clamp(15px,1.1vw,16.5px)] md:leading-[1.62] lg:max-w-[600px]"
               >
                 {HERO_CONTENT.description}
               </p>
@@ -128,7 +128,7 @@ export function HeroSection() {
 
           {/* RIGHT COLUMN (~40–42%): Authentic Static Editorial Photograph (3:4) */}
           <div data-hero-portrait className="col-start-2 row-start-1 min-w-0">
-            <figure className="ml-auto w-full max-w-[168px] min-[560px]:max-w-[235px] md:max-w-[310px] lg:max-w-[340px] xl:max-w-[355px]">
+            <figure className="ml-auto w-full max-w-[168px] min-[560px]:max-w-[235px] md:max-w-[310px] lg:mx-auto lg:max-w-[355px] xl:max-w-[374px]">
               <div className="relative border border-[#2A2A2E] bg-[#0F0F10] p-1 shadow-[0_24px_64px_-24px_rgba(0,0,0,0.9)] sm:p-1.5">
                 {/* Subtle violet top-edge hairline accent */}
                 <div
@@ -142,7 +142,7 @@ export function HeroSection() {
                     alt={HERO_CONTENT.portrait.alt}
                     fill
                     priority
-                    sizes="(min-width: 1280px) 355px, (min-width: 1024px) 340px, (min-width: 768px) 310px, (min-width: 560px) 235px, 168px"
+                    sizes="(min-width: 1280px) 374px, (min-width: 1024px) 355px, (min-width: 768px) 310px, (min-width: 560px) 235px, 168px"
                     className="object-cover object-center"
                   />
                   {/* Subtle edge vignette anchored to bottom frame */}

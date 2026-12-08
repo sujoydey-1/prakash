@@ -69,19 +69,43 @@
   .pn-container {
     margin-inline: auto;
     width: 100%;
-    max-width: 1260px;
-    padding-inline: 1.5rem;
+    max-width: 1600px;
+    padding-inline: 0.9375rem;
   }
 
-  @media (min-width: 640px) {
+  @media (min-width: 375px) {
     .pn-container {
-      padding-inline: 2rem;
+      padding-inline: 1.125rem;
+    }
+  }
+
+  @media (min-width: 600px) {
+    .pn-container {
+      padding-inline: 1.75rem;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .pn-container {
+      padding-inline: 2.25rem;
     }
   }
 
   @media (min-width: 1024px) {
     .pn-container {
-      padding-inline: 3rem;
+      padding-inline: 2.75rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .pn-container {
+      padding-inline: 3.5rem;
+    }
+  }
+
+  @media (min-width: 1680px) {
+    .pn-container {
+      padding-inline: 4.5rem;
     }
   }
 

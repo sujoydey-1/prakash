@@ -143,6 +143,23 @@ async function inspectHeroGeometry(cdp) {
       navVisible: Boolean(header?.querySelector('nav[aria-label="Primary navigation"]') && getComputedStyle(header.querySelector('nav[aria-label="Primary navigation"]')).display !== 'none'),
       hamburgerHidden: Boolean(header?.querySelector('button[aria-controls="mobile-navigation-drawer"]') && getComputedStyle(header.querySelector('button[aria-controls="mobile-navigation-drawer"]')).display === 'none'),
       ctaHeight: Math.round((document.querySelector('#home a[href*="topmate"]')?.getBoundingClientRect().height) || 0),
+      navHeroCredAligned: (() => {
+        const navC = document.querySelector('header .pn-container');
+        const heroC = document.querySelector('#home .pn-container');
+        const ecoC = document.querySelector('#ecosystem .pn-container');
+        if (!navC || !heroC || !ecoC || !crRect) return false;
+        const nr = navC.getBoundingClientRect();
+        const hr = heroC.getBoundingClientRect();
+        const er = ecoC.getBoundingClientRect();
+        const maxW = getComputedStyle(heroC).maxWidth;
+        return (
+          maxW === '1600px' &&
+          Math.abs(nr.left - hr.left) <= 1.5 &&
+          Math.abs(nr.right - hr.right) <= 1.5 &&
+          Math.abs(hr.left - er.left) <= 1.5 &&
+          Math.abs(hr.left - crRect.left + parseFloat(getComputedStyle(heroC).paddingLeft)) <= 1.5
+        );
+      })(),
       aboutTwoCol: (() => {
         const imgs = document.querySelectorAll('#about figure');
         const cols = document.querySelectorAll('#about .grid > div');
@@ -352,6 +369,7 @@ async function inspectHeroGeometry(cdp) {
 }
 
 const TWO_COLUMN_VIEWPORTS = [
+  { name: "2560x1440", width: 2560, height: 1440 },
   { name: "1920x1080", width: 1920, height: 1080 },
   { name: "1440x900", width: 1440, height: 900 },
   { name: "1366x768", width: 1366, height: 768 },
@@ -416,6 +434,7 @@ test("Desktop & tablet hero permanently keeps copy left and photograph right sid
         g.gridTop >= g.headerBottom - 1,
         `${vp.name}: hero content (${g.gridTop}) must start cleanly below header (${g.headerBottom})`
       );
+      assert.equal(g.navHeroCredAligned, true, `${vp.name}: Navigation, Hero, Credibility, and Ecosystem containers must share 1600px max-width and aligned edges`);
       assert.equal(g.aboutTwoCol, true, `${vp.name}: About section must be side-by-side two columns`);
       assert.equal(g.challengesGridOk, true, `${vp.name}: Founder Challenges must render uniform 2x3 grid in logical sequence`);
       assert.equal(g.expertiseBalanced, true, `${vp.name}: Expertise section must render 2x2 balanced card grid`);
