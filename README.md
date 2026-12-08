@@ -9,7 +9,8 @@ Flagship personal brand, business coaching, startup mentoring, and strategic adv
 
 ## Architecture & Content Editing
 Factual copy, links, and section visibility live cleanly under `src/data/` and `src/config/`:
-- `src/data/site-config.ts` — Identity metadata, SEO keywords, navigation, and verified external profiles (Topmate, LinkedIn, YouTube, Instagram, Email)
+- `src/data/site-config.ts` — Identity metadata, canonical origin, concise 12-item entity `knowsAbout` topics, navigation, and verified external profiles (Topmate, LinkedIn, YouTube, Instagram, Email)
+- `docs/SEO_KEYWORD_STRATEGY.md` — Internal 180-keyword research & content planning database across 12 categories (`001–180`) + 12 future article outlines (kept outside `public/`)
 - `src/data/profile.ts` — Static two-column Hero copy, `/images/prakash-hero-final.webp` (`3:4`), approved metrics (`1,000+` Startups Mentored, `25+` Years of Corporate Experience, `10+` Years in the Startup Ecosystem), Founder Challenges (6 cards), and About Me copy
 - `src/data/expertise.ts` — Four interactive advisory & coaching categories (`Startup Strategy`, `Go-To-Market, Marketing & Branding`, `Founder Advisory`, `SMEs & Growing Businesses`) in a `2 × 2` desktop grid with single-expansion row drawers and Contact dropdown preselection (`Go-To-Market, Marketing & Branding` mapped cleanly to `"Go-To-Market Strategy"`)
 - `src/data/impact.ts` — Four Leadership in Action highlights (`Geberit India` supporting Geberit's India launch, 350+ dealers, and Geberit Alpha launch; `Ador Fontech`; `Liftoff Program`; `PW Institute of Innovation`) plus reserved unpublished `Investor's Dilemma` draft (`published: false`)
@@ -24,7 +25,7 @@ See [`AGENTS.md`](./AGENTS.md) for permanent client architecture protection, typ
 
 ## Permanent Architecture Protections
 - **Signature Opening Animation**: `SignatureIntro` (`src/components/intro/SignatureIntro.tsx`, `src/components/intro/signature-intro.css`, `src/config/intro.config.ts`) is mounted persistently in `src/app/layout.tsx` (`INTRO_ENABLED = true`, `INTRO_REPLAY_ON_REFRESH = true`), supports `prefers-reduced-motion`, `Escape` / **Skip Intro**, and replay-on-refresh without replaying during internal navigation.
-- **Static Two-Column Hero**: `src/components/hero/HeroSection.tsx` maintains editorial copy left (`minmax(0, 1.38fr)`) and `/images/prakash-hero-final.webp` right (`minmax(0, 1fr)`) on tablet and desktop (`md:` 768px+), with the `#credibility` strip full-width below.
+- **Static Two-Column Hero & Responsive Container (`1600px`)**: `src/components/hero/HeroSection.tsx` maintains editorial copy left and `/images/prakash-hero-final.webp` (`3:4`) portrait right across mobile (`320px+`), compact tablet (`560px+`), tablet (`768px+`), and desktop (`1024px+`), inside `.pn-container` (`max-width: 1600px`, single-layer horizontal padding `15px`→`72px` in `src/app/globals.css`), with `#credibility` full-width below (`3` columns on `360px+`).
 - **Full-Width Single-Line Marquees**: `CinematicLogoMarquee` auto-starts RTL continuous motion, pauses seamlessly on fine-pointer hover (`@media (hover: hover) and (pointer: fine)` CSS `animation-play-state: paused`), shows zero visible Pause/Resume buttons, and preserves `sr-only` keyboard controls + `prefers-reduced-motion`.
 - **Social Media Integration**: Verified LinkedIn, YouTube, and Instagram links appear in **About Me** (`CONNECT & EXPLORE`) and **Footer** (`Connect`), keeping `#contact` restricted to Topmate consultation, email, and the 6-option direct inquiry form.
 
@@ -45,13 +46,15 @@ npm run lint
 npm run build
 npm run test:intro
 npm run test:content
+npm run test:seo
 npm run start -- --port 3000
 TEST_BASE_URL=http://127.0.0.1:3000 npm run test:intro:browser
 TEST_BASE_URL=http://127.0.0.1:3000 npm run test:hero:browser
+TEST_BASE_URL=http://127.0.0.1:3000 npm run test:contact
 ```
 
-## Deploying to Vercel & Hostinger DNS
-1. Push repository to GitHub (excluding `.env*`, `/pic /`, `/reference /`, `/archive-animation-backup/`).
-2. Import project in Vercel (Next.js framework auto-detected; `vercel.json` pins region `bom1` Mumbai and security headers).
-3. Configure `NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL` (and optional `NEXT_PUBLIC_GA_MEASUREMENT_ID`) in Vercel Project Settings.
-4. Deploy and verify `prakashnimbalkar.com`, `sitemap.xml`, `robots.txt`, Open Graph preview, and live `/api/contact` delivery.
+## Deploying to Vercel, Custom Domain & Google Search Console
+1. Push branches to GitHub (excluding `.env*`, `/pic /`, `/reference /`, `/archive-animation-backup/`).
+2. In Vercel Project Domains, set `prakashnimbalkar.com` as **Primary** and configure `www.prakashnimbalkar.com` → `https://prakashnimbalkar.com/` (`308 Permanent`) to match `<link rel="canonical">` and `sitemap.xml`.
+3. Configure `NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL` (and optional `NEXT_PUBLIC_GA_MEASUREMENT_ID`) in Vercel Project Settings (`VERCEL_ENV=preview` keeps previews `noindex` automatically).
+4. After deploying to `main`, verify domain property in Google Search Console via Hostinger DNS `TXT` record, submit `https://prakashnimbalkar.com/sitemap.xml`, inspect live homepage indexing, and verify `/api/contact`.

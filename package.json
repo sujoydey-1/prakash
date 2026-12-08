@@ -12,7 +12,8 @@
     "test:intro:browser": "node --test tests/intro-browser.test.mjs",
     "test:hero:browser": "node --test tests/hero-layout-browser.test.mjs",
     "test:content": "node --test tests/content-audit.test.mjs",
-    "test:seo": "node --test tests/seo-audit.test.mjs"
+    "test:seo": "node --test tests/seo-audit.test.mjs",
+    "test:contact": "node --test tests/contact-form.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.503.0",
