@@ -728,8 +728,12 @@ test("Mobile & compact tablet hero keeps intro text left, portrait right, and cl
     assert.equal(closedCount, 0, "Clicking Hide Services should collapse all cards");
 
     // Verify every img inside #journey loads cleanly after scrolling into view
-    await cdp.evalExpr(`document.querySelector('#journey')?.scrollIntoView({ behavior: 'instant', block: 'center' })`);
-    await sleep(400);
+    await cdp.evalExpr(`(async () => {
+      document.querySelector('#journey')?.scrollIntoView({ behavior: 'instant', block: 'center' });
+      const imgs = [...document.querySelectorAll('#journey img')];
+      await Promise.all(imgs.map((i) => i.complete ? null : new Promise((r) => { i.onload = r; i.onerror = r; })));
+    })()`);
+    await sleep(150);
     const journeyImgsOk = await cdp.evalExpr(`(() => {
       const imgs = [...document.querySelectorAll('#journey img')];
       return imgs.length === 10 && imgs.every((img) => img.complete && img.naturalWidth > 0 && img.getBoundingClientRect().height <= 56);
