@@ -13,10 +13,41 @@ import { MomentsSection } from "@/components/sections/MomentsSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { InsightsSection } from "@/components/sections/InsightsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { SITE_CONFIG } from "@/data/site-config";
 
 export default function HomePage() {
+  const origin = SITE_CONFIG.url.replace(/\/$/, "");
+  const homePageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": ["ProfilePage", "WebPage"],
+    "@id": `${origin}/#profilepage`,
+    url: `${origin}/`,
+    name: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    inLanguage: "en-IN",
+    isPartOf: {
+      "@id": `${origin}/#website`,
+    },
+    mainEntity: {
+      "@id": `${origin}/#person`,
+    },
+    about: {
+      "@id": `${origin}/#person`,
+    },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${origin}/images/prakash-hero-final.webp`,
+      width: 1600,
+      height: 2133,
+    },
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageJsonLd) }}
+      />
       <Navbar />
       <main id="main-content">
         <HeroSection />
