@@ -208,8 +208,8 @@ test("Contact UI enforces validation, Expertise preselection, loading state, and
     // 6. Privacy link + Topmate + mailto + Footer social links intact
     const linksOk = await cdp.evalExpr(`(() => {
       const privacyHref = document.querySelector('#contact a[href="/privacy"]')?.getAttribute('href');
-      const topmateHref = document.querySelector('#contact a[href*="topmate"]')?.getAttribute('href');
-      const mailHref = document.querySelector('#contact a[href^="mailto:"]')?.getAttribute('href');
+      const topmateHref = document.querySelector('#contact [data-testid="contact-ivory-panel"] a[href*="topmate"]')?.getAttribute('href');
+      const mailHref = document.querySelector('#contact [data-testid="contact-ivory-panel"] a[href^="mailto:"]')?.getAttribute('href');
       const connectBtn = document.querySelector('#impact [data-testid="impact-cta-group"] a[href="#contact"]')?.getAttribute('href');
       return { privacyHref, topmateHref, mailHref, connectBtn };
     })()`);

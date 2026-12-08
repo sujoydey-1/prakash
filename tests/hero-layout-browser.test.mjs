@@ -270,11 +270,22 @@ async function inspectHeroGeometry(cdp) {
         return compactHeights;
       })(),
       contactTwoCol: (() => {
-        const cols = document.querySelectorAll('#contact .grid > div');
+        const split = document.querySelector('#contact [data-testid="contact-split-grid"]');
+        const cols = split ? [...split.children] : [];
         if (cols.length < 2) return false;
         const a = cols[0].getBoundingClientRect();
         const b = cols[1].getBoundingClientRect();
-        return a.right < b.left;
+        const formFirst = Boolean(cols[0].querySelector('form'));
+        const panelSecond = Boolean(cols[1].querySelector('[data-testid="contact-ivory-panel"]'));
+        return formFirst && panelSecond && a.right < b.left && a.width > b.width;
+      })(),
+      contactMobileStackedOk: (() => {
+        const split = document.querySelector('#contact [data-testid="contact-split-grid"]');
+        const cols = split ? [...split.children] : [];
+        if (cols.length < 2) return false;
+        const a = cols[0].getBoundingClientRect();
+        const b = cols[1].getBoundingClientRect();
+        return Boolean(cols[0].querySelector('form')) && Boolean(cols[1].querySelector('[data-testid="contact-ivory-panel"]')) && a.bottom <= b.top + 2;
       })(),
       footerThreeCol: (() => {
         const cols = document.querySelectorAll('footer .grid > div');
@@ -349,14 +360,18 @@ async function inspectHeroGeometry(cdp) {
         ];
         const contactTopmate = contact.querySelector('a[href*="topmate"]')?.getBoundingClientRect();
         const contactSubmit = contact.querySelector('button[type="submit"]')?.getBoundingClientRect();
+        const contactCopyOk =
+          (contact.textContent || '').includes('Ready to Build Your Next Stage of Growth?') &&
+          (contact.textContent || '').includes('Great Businesses Begin With the Right Conversations.') &&
+          (contact.textContent || '').includes('Experience meets execution.');
         const contactBtnsCompactOk =
           Boolean(contactTopmate && contactSubmit) &&
-          Math.abs(contactTopmate.height - 44) <= 1 &&
-          Math.abs(contactSubmit.height - 44) <= 1 &&
-          contactTopmate.width >= 195 &&
+          Math.abs(contactTopmate.height - 44) <= 2 &&
+          Math.abs(contactSubmit.height - 44) <= 2 &&
+          contactTopmate.width >= 200 &&
           contactTopmate.width <= 220 &&
-          contactSubmit.width >= 165 &&
-          contactSubmit.width <= 190;
+          contactSubmit.width >= 160 &&
+          contactSubmit.width <= 185;
         const footerLinkedIn = footer.querySelector('a[href="https://www.linkedin.com/in/prakash-nimbalkar/"]');
         const footerYouTube = footer.querySelector('a[href="https://www.youtube.com/@startupintellect"]');
         const footerInstagram = footer.querySelector('a[href="https://www.instagram.com/nimbalprakash/"]');
@@ -385,10 +400,11 @@ async function inspectHeroGeometry(cdp) {
         return (
           !contactHasLinkedIn &&
           !contactHasCategoryButtons &&
+          contactCopyOk &&
           contactBtnsCompactOk &&
           JSON.stringify(selectOpts) === JSON.stringify(expectedOpts) &&
           footerIconsOk &&
-        aboutSocialOneRow
+          aboutSocialOneRow
         );
       })(),
       allVisibleImgsOk: (() => {
@@ -636,6 +652,7 @@ test("Mobile & compact tablet hero keeps intro text left, portrait right, and cl
         `${vp.name}: statistics (${g.credRect.top}) must sit cleanly below complete hero grid (${g.gridRect.bottom})`
       );
       assert.equal(g.allVisibleImgsOk, true, `${vp.name}: All mobile visible images must load cleanly`);
+      assert.equal(g.contactMobileStackedOk, true, `${vp.name}: Mobile Contact must stack form first and ivory consultation panel below`);
     }
 
     // Verify mobile hamburger drawer opens, navigates cleanly, and closes (at 390x844)
