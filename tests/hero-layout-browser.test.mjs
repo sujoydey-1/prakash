@@ -661,7 +661,7 @@ test("Mobile & compact tablet hero keeps intro text left, portrait right, and cl
     });
     await sleep(300);
     await cdp.send("Page.reload", { ignoreCache: true });
-    await sleep(2650);
+    await waitForPageReady(cdp);
 
     const desktopAfterResize = await inspectHeroGeometry(cdp);
     assert.ok(
