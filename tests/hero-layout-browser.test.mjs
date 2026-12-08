@@ -367,7 +367,16 @@ async function inspectHeroGeometry(cdp) {
           contactBtnsCompactOk &&
           JSON.stringify(selectOpts) === JSON.stringify(expectedOpts) &&
           footerIconsOk &&
-          aboutSocialOneRow
+        aboutSocialOneRow
+        );
+      })(),
+      allVisibleImgsOk: (() => {
+        const imgs = [...document.querySelectorAll('img')].filter(
+          (img) => !img.closest('[aria-hidden="true"]') && img.loading !== 'lazy'
+        );
+        return (
+          imgs.length >= 10 &&
+          imgs.every((img) => img.complete && img.naturalWidth > 0 && img.naturalHeight > 0)
         );
       })(),
     };
@@ -375,11 +384,19 @@ async function inspectHeroGeometry(cdp) {
 }
 
 const TWO_COLUMN_VIEWPORTS = [
+  { name: "3840x2160", width: 3840, height: 2160 },
   { name: "2560x1440", width: 2560, height: 1440 },
   { name: "1920x1080", width: 1920, height: 1080 },
+  { name: "1600x900", width: 1600, height: 900 },
+  { name: "1536x864-zoom125", width: 1536, height: 864 },
   { name: "1440x900", width: 1440, height: 900 },
+  { name: "1366x1024-landscape", width: 1366, height: 1024 },
   { name: "1366x768", width: 1366, height: 768 },
   { name: "1280x800", width: 1280, height: 800 },
+  { name: "1280x720-zoom150", width: 1280, height: 720 },
+  { name: "1194x834-landscape", width: 1194, height: 834 },
+  { name: "1180x820-landscape", width: 1180, height: 820 },
+  { name: "1152x720-zoom125", width: 1152, height: 720 },
   { name: "1024x1366", width: 1024, height: 1366 },
   { name: "1024x768", width: 1024, height: 768 },
   { name: "960x720-zoom150", width: 960, height: 720 },
@@ -394,6 +411,7 @@ const COMPACT_TABLET_VIEWPORTS = [
 ];
 
 const MOBILE_VIEWPORTS = [
+  { name: "440x956", width: 440, height: 956 },
   { name: "430x932", width: 430, height: 932 },
   { name: "412x915", width: 412, height: 915 },
   { name: "393x852", width: 393, height: 852 },
@@ -453,7 +471,25 @@ test("Desktop & tablet hero permanently keeps copy left and photograph right sid
       assert.equal(g.marqueeCleanAutoOk, true, `${vp.name}: Both marquees must auto-run cleanly with zero visible playback buttons`);
       assert.equal(g.journeyCleanTimelineOk, true, `${vp.name}: Journey must show 3 equal cards with logo-only presentation, no years/timeline/chapters, and IICA credential`);
       assert.equal(g.contactAndFooterCleanOk, true, `${vp.name}: Contact must omit categories/LinkedIn, keep 6 select options, and Footer must contain LinkedIn icon link`);
+      assert.equal(g.allVisibleImgsOk, true, `${vp.name}: All visible photographs and logos must load without broken images`);
     }
+    // Scroll through lazy sections (#about, #impact, #journey, #moments) and verify EVERY image across the page loads cleanly
+    await cdp.evalExpr(`(async () => {
+      for (const id of ['about', 'impact', 'journey', 'moments']) {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'center' });
+        await new Promise(r => setTimeout(r, 150));
+      }
+      const imgs = [...document.querySelectorAll('img')].filter(i => !i.closest('[aria-hidden="true"]'));
+      await Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.onload = r; i.onerror = r; })));
+    })()`);
+    const allPageImgs = await cdp.evalExpr(`(() => {
+      const imgs = [...document.querySelectorAll('img')].filter(i => !i.closest('[aria-hidden="true"]'));
+      const broken = imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src') || i.alt);
+      return { count: imgs.length, broken };
+    })()`);
+    assert.ok(allPageImgs.count >= 20, `Expected at least 20 visible images, got ${allPageImgs.count}`);
+    assert.deepEqual(allPageImgs.broken, [], `Broken page images: ${allPageImgs.broken.join(', ')}`);
+
     // Verify anchor scroll to #contact clears sticky header cleanly (no heading overlap)
     await cdp.evalExpr(`document.querySelector('header nav a[href="#contact"]')?.click()`);
     await sleep(650);
@@ -471,6 +507,36 @@ test("Desktop & tablet hero permanently keeps copy left and photograph right sid
     assert.equal(contactNavOk.headingClearsHeader, true, "Contact heading must clear sticky header on anchor navigation");
     assert.equal(contactNavOk.noClipTopmate, true, "Book a Strategy Call text must not clip");
     assert.equal(contactNavOk.noClipSubmit, true, "Send Message text must not clip");
+
+    // Verify Moments category filters and accessible Lightbox modal open & close
+    await cdp.evalExpr(`document.querySelector('#moments')?.scrollIntoView({ behavior: 'instant', block: 'center' })`);
+    await sleep(250);
+    await cdp.evalExpr(`Array.from(document.querySelectorAll('#moments [role="group"] button')).find(b => b.textContent.trim() !== 'All')?.click()`);
+    await sleep(180);
+    const filteredMomentsCount = await cdp.evalExpr(`document.querySelectorAll('#moments figure').length`);
+    assert.ok(filteredMomentsCount >= 1 && filteredMomentsCount < 4, "Moments category filter must narrow gallery items");
+    await cdp.evalExpr(`Array.from(document.querySelectorAll('#moments [role="group"] button')).find(b => b.textContent.trim() === 'All')?.click()`);
+    await sleep(180);
+    await cdp.evalExpr(`document.querySelector('#moments button[aria-label^="Expand photograph:"]')?.click()`);
+    await sleep(220);
+    const lightboxOpened = await cdp.evalExpr(`Boolean(document.querySelector('#moments [role="dialog"][aria-modal="true"]'))`);
+    assert.equal(lightboxOpened, true, "Moments lightbox modal must open on Expand button click");
+    await cdp.evalExpr(`document.querySelector('#moments button[aria-label="Close photograph lightbox"]')?.click()`);
+    await sleep(180);
+    const lightboxClosed = await cdp.evalExpr(`Boolean(document.querySelector('#moments [role="dialog"]'))`);
+    assert.equal(lightboxClosed, false, "Moments lightbox modal must close cleanly");
+
+    // Verify /privacy route loads cleanly with zero overflow or broken semantics
+    await cdp.send("Page.navigate", { url: `${BASE_URL}/privacy` });
+    await sleep(1400);
+    const privacyOk = await cdp.evalExpr(`({
+      hasH1: Boolean(document.querySelector('h1')),
+      overflow: document.documentElement.scrollWidth > window.innerWidth,
+      textLen: (document.body.innerText || '').trim().length
+    })`);
+    assert.equal(privacyOk.hasH1, true, "/privacy must render a heading");
+    assert.equal(privacyOk.overflow, false, "/privacy must have zero horizontal overflow");
+    assert.ok(privacyOk.textLen > 200, "/privacy must render full policy copy");
 
     assert.deepEqual(cdp.consoleErrors, [], `Console errors: ${cdp.consoleErrors}`);
   });
@@ -548,7 +614,24 @@ test("Mobile & compact tablet hero keeps intro text left, portrait right, and cl
         g.credRect.top >= g.gridRect.bottom - 1,
         `${vp.name}: statistics (${g.credRect.top}) must sit cleanly below complete hero grid (${g.gridRect.bottom})`
       );
+      assert.equal(g.allVisibleImgsOk, true, `${vp.name}: All mobile visible images must load cleanly`);
     }
+
+    // Verify mobile hamburger drawer opens, navigates cleanly, and closes (at 390x844)
+    await cdp.evalExpr(`document.querySelector('button[aria-controls="mobile-navigation-drawer"]')?.click()`);
+    await sleep(220);
+    const mobileMenuOpened = await cdp.evalExpr(`({
+      expanded: document.querySelector('button[aria-controls="mobile-navigation-drawer"]')?.getAttribute('aria-expanded'),
+      drawerVisible: Boolean(document.getElementById('mobile-navigation-drawer'))
+    })`);
+    assert.equal(mobileMenuOpened.expanded, "true", "Mobile hamburger menu must open on click");
+    assert.equal(mobileMenuOpened.drawerVisible, true, "Mobile navigation drawer must render cleanly");
+    await cdp.evalExpr(`document.querySelector('#mobile-navigation-drawer a[href="#journey"]')?.click()`);
+    await sleep(320);
+    const mobileMenuClosed = await cdp.evalExpr(
+      `document.querySelector('button[aria-controls="mobile-navigation-drawer"]')?.getAttribute('aria-expanded')`
+    );
+    assert.equal(mobileMenuClosed, "false", "Mobile drawer must close after anchor link selection");
 
     // Verify dynamic resize transition: mobile -> desktop -> hard reload
     await cdp.send("Emulation.setDeviceMetricsOverride", {
@@ -632,6 +715,23 @@ test("Mobile & compact tablet hero keeps intro text left, portrait right, and cl
     })()`);
     assert.equal(journeyImgsOk, true, "All 10 Journey + IICA official logos must load cleanly within compact bounds");
 
+    // Scroll through lazy sections (#about, #impact, #journey, #moments) and verify EVERY image across the page loads cleanly
+    await cdp.evalExpr(`(async () => {
+      for (const id of ['about', 'impact', 'journey', 'moments']) {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'center' });
+        await new Promise(r => setTimeout(r, 150));
+      }
+      const imgs = [...document.querySelectorAll('img')].filter(i => !i.closest('[aria-hidden="true"]'));
+      await Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.onload = r; i.onerror = r; })));
+    })()`);
+    const allPageImgs = await cdp.evalExpr(`(() => {
+      const imgs = [...document.querySelectorAll('img')].filter(i => !i.closest('[aria-hidden="true"]'));
+      const broken = imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src') || i.alt);
+      return { count: imgs.length, broken };
+    })()`);
+    assert.ok(allPageImgs.count >= 20, `Expected at least 20 visible images, got ${allPageImgs.count}`);
+    assert.deepEqual(allPageImgs.broken, [], `Broken page images: ${allPageImgs.broken.join(', ')}`);
+
     // Verify anchor scroll to #contact clears sticky header cleanly (no heading overlap)
     await cdp.evalExpr(`document.querySelector('header nav a[href="#contact"]')?.click()`);
     await sleep(650);
@@ -649,6 +749,36 @@ test("Mobile & compact tablet hero keeps intro text left, portrait right, and cl
     assert.equal(contactNavOk.headingClearsHeader, true, "Contact heading must clear sticky header on anchor navigation");
     assert.equal(contactNavOk.noClipTopmate, true, "Book a Strategy Call text must not clip");
     assert.equal(contactNavOk.noClipSubmit, true, "Send Message text must not clip");
+
+    // Verify Moments category filters and accessible Lightbox modal open & close
+    await cdp.evalExpr(`document.querySelector('#moments')?.scrollIntoView({ behavior: 'instant', block: 'center' })`);
+    await sleep(250);
+    await cdp.evalExpr(`Array.from(document.querySelectorAll('#moments [role="group"] button')).find(b => b.textContent.trim() !== 'All')?.click()`);
+    await sleep(180);
+    const filteredMomentsCount = await cdp.evalExpr(`document.querySelectorAll('#moments figure').length`);
+    assert.ok(filteredMomentsCount >= 1 && filteredMomentsCount < 4, "Moments category filter must narrow gallery items");
+    await cdp.evalExpr(`Array.from(document.querySelectorAll('#moments [role="group"] button')).find(b => b.textContent.trim() === 'All')?.click()`);
+    await sleep(180);
+    await cdp.evalExpr(`document.querySelector('#moments button[aria-label^="Expand photograph:"]')?.click()`);
+    await sleep(220);
+    const lightboxOpened = await cdp.evalExpr(`Boolean(document.querySelector('#moments [role="dialog"][aria-modal="true"]'))`);
+    assert.equal(lightboxOpened, true, "Moments lightbox modal must open on Expand button click");
+    await cdp.evalExpr(`document.querySelector('#moments button[aria-label="Close photograph lightbox"]')?.click()`);
+    await sleep(180);
+    const lightboxClosed = await cdp.evalExpr(`Boolean(document.querySelector('#moments [role="dialog"]'))`);
+    assert.equal(lightboxClosed, false, "Moments lightbox modal must close cleanly");
+
+    // Verify /privacy route loads cleanly with zero overflow or broken semantics
+    await cdp.send("Page.navigate", { url: `${BASE_URL}/privacy` });
+    await sleep(1400);
+    const privacyOk = await cdp.evalExpr(`({
+      hasH1: Boolean(document.querySelector('h1')),
+      overflow: document.documentElement.scrollWidth > window.innerWidth,
+      textLen: (document.body.innerText || '').trim().length
+    })`);
+    assert.equal(privacyOk.hasH1, true, "/privacy must render a heading");
+    assert.equal(privacyOk.overflow, false, "/privacy must have zero horizontal overflow");
+    assert.ok(privacyOk.textLen > 200, "/privacy must render full policy copy");
 
     assert.deepEqual(cdp.consoleErrors, [], `Console errors: ${cdp.consoleErrors}`);
   });
