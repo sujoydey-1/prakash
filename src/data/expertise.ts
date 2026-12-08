@@ -4,18 +4,18 @@ export interface ExpertiseArea {
   title: string;
   summary: string;
   services: string[];
+  /**
+   * Maps each Expertise card to the canonical Area of Interest dropdown option in #contact.
+   * Merged category "Go-To-Market, Marketing & Branding" maps to "Go-To-Market Strategy"
+   * while preserving all 6 original Contact form dropdown options.
+   */
   contactCategory:
     | "Startup Strategy"
     | "Go-To-Market Strategy"
     | "Marketing & Branding"
     | "Founder Advisory"
     | "SME & Business Growth";
-  iconName:
-    | "Compass"
-    | "Target"
-    | "Megaphone"
-    | "Users"
-    | "TrendingUp";
+  iconName: "Compass" | "Target" | "Users" | "TrendingUp";
 }
 
 export const EXPERTISE_HEADER = {
@@ -31,57 +31,46 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
     number: "01",
     title: "Startup Strategy",
     summary:
-      "Helping founders build strong business foundations and identify sustainable growth opportunities.",
+      "Helping founders build strong business foundations, validate opportunities and develop sustainable growth strategies.",
     services: [
       "Business Model Validation",
       "Revenue Model Design",
       "Market Entry Strategy",
-      "Competitive Positioning",
+      "Competition Analysis",
       "Growth Planning",
     ],
     contactCategory: "Startup Strategy",
     iconName: "Compass",
   },
   {
-    id: "go-to-market-strategy",
+    id: "go-to-market-marketing-branding",
     number: "02",
-    title: "Go-To-Market Strategy",
+    title: "Go-To-Market, Marketing & Branding",
     summary:
-      "Helping businesses identify the right customers, build effective acquisition strategies and create repeatable sales processes.",
+      "Helping businesses identify the right customers, establish effective market positioning, develop acquisition strategies and build scalable sales and marketing systems.",
     services: [
       "Customer Discovery",
       "Target Market Selection",
       "Pricing Strategy",
       "Sales Funnel Design",
       "Lead Generation Framework",
-      "Customer Acquisition Planning",
-    ],
-    contactCategory: "Go-To-Market Strategy",
-    iconName: "Target",
-  },
-  {
-    id: "marketing-and-branding",
-    number: "03",
-    title: "Marketing & Branding",
-    summary:
-      "Helping businesses establish clear market positioning and develop effective marketing strategies.",
-    services: [
+      "Customer Acquisition Strategy",
       "Brand Positioning",
       "Marketing Strategy",
       "Content Strategy",
       "Digital Marketing Direction",
       "Founder Personal Branding",
-      "Channel Marketing",
+      "Channel Development",
     ],
-    contactCategory: "Marketing & Branding",
-    iconName: "Megaphone",
+    contactCategory: "Go-To-Market Strategy",
+    iconName: "Target",
   },
   {
     id: "founder-advisory",
-    number: "04",
+    number: "03",
     title: "Founder Advisory",
     summary:
-      "Providing strategic guidance, leadership development and execution support to founders.",
+      "Supporting entrepreneurs in strategic decision-making, leadership development and effective business execution.",
     services: [
       "Strategic Decision Making",
       "Growth Challenges",
@@ -95,12 +84,13 @@ export const EXPERTISE_AREAS: ExpertiseArea[] = [
   },
   {
     id: "smes-and-growing-businesses",
-    number: "05",
+    number: "04",
     title: "SMEs & Growing Businesses",
     summary:
-      "Supporting established and growing businesses in developing scalable strategies for expansion and revenue growth.",
+      "Helping established and growing businesses explore new opportunities, diversify their operations, strengthen distribution networks and achieve sustainable revenue growth.",
     services: [
       "Business Expansion Strategy",
+      "Business Diversification Strategy",
       "Channel Development",
       "Dealer & Partner Network Growth",
       "Marketing Transformation",

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
 import { PerspectiveTiltCard } from "@/components/ui/PerspectiveTiltCard";
 import "./cinematic-logo-marquee.css";
 
@@ -52,14 +51,14 @@ function MarqueeCard({
   return (
     <PerspectiveTiltCard
       maxTiltDeg={2.4}
-      className="w-[210px] shrink-0 sm:w-[236px] lg:w-[256px]"
+      className="w-[196px] shrink-0 sm:w-[214px] lg:w-[232px]"
     >
       <div
         role={isClone ? undefined : "group"}
         aria-label={isClone ? undefined : cardLabel}
         title={isClone ? undefined : cardLabel}
         tabIndex={isClone ? -1 : 0}
-        className="group relative flex h-[100px] items-center justify-center overflow-hidden rounded-[8px] border border-[#2A2A2E] bg-[#0B0B0D] p-2.5 shadow-[0_14px_30px_-16px_rgba(0,0,0,0.75)] transition-all duration-300 hover:-translate-y-1 hover:border-[#8B5CF6]/70 hover:shadow-[0_18px_36px_-14px_rgba(139,92,246,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B5CF6] sm:h-[112px] lg:h-[120px]"
+        className="group relative flex h-[88px] items-center justify-center overflow-hidden rounded-[8px] border border-[#2A2A2E] bg-[#0B0B0D] p-2.5 shadow-[0_14px_30px_-16px_rgba(0,0,0,0.75)] transition-all duration-300 hover:-translate-y-1 hover:border-[#8B5CF6]/70 hover:shadow-[0_18px_36px_-14px_rgba(139,92,246,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B5CF6] sm:h-[96px] lg:h-[104px]"
       >
         {item.logoSrc ? (
           item.showInlineLabel ? (
@@ -91,7 +90,7 @@ function MarqueeCard({
                 alt={isClone ? "" : displayAlt}
                 loading="eager"
                 draggable={false}
-                className="max-h-[54px] w-auto max-w-[164px] select-none object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:max-h-[60px] sm:max-w-[188px] lg:max-h-[66px] lg:max-w-[208px]"
+                className="max-h-[48px] w-auto max-w-[148px] select-none object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:max-h-[54px] sm:max-w-[164px] lg:max-h-[58px] lg:max-w-[180px]"
               />
             </div>
           )
@@ -110,18 +109,19 @@ function MarqueeCard({
 function MarqueeRow({
   row,
   paused,
-  inView,
+  touchPaused,
+  onTouchToggle,
   reducedMotion,
 }: {
   row: MarqueeRowConfig;
   paused: boolean;
-  inView: boolean;
+  touchPaused: boolean;
+  onTouchToggle: (e: React.PointerEvent<HTMLDivElement>) => void;
   reducedMotion: boolean;
 }) {
   const seqRef = useRef<HTMLDivElement>(null);
   const estimatedShift = Math.max(1200, row.items.length * 280);
   const [shiftPx, setShiftPx] = useState<number>(estimatedShift);
-  const [hovered, setHovered] = useState(false);
 
   useLayoutEffect(() => {
     if (reducedMotion) return;
@@ -158,13 +158,12 @@ function MarqueeRow({
     14,
     Math.round((shiftPx / speedPxPerSec) * 10) / 10
   );
-  const effectivePaused = paused || hovered || !inView;
+  const effectivePaused = paused || touchPaused;
 
   return (
     <div
-      className="clm-viewport clm-perspective-wrap w-full overflow-x-clip py-2"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      className="clm-viewport clm-perspective-wrap w-full overflow-x-clip py-1"
+      onPointerDown={onTouchToggle}
     >
       <div
         className="clm-edge-mask clm-stage w-full"
@@ -222,7 +221,7 @@ export function CinematicLogoMarquee({
 }: CinematicLogoMarqueeProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [internalPaused, setInternalPaused] = useState(false);
-  const [inView, setInView] = useState(true);
+  const [touchPaused, setTouchPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const isControlled = typeof controlledPaused === "boolean";
@@ -236,6 +235,12 @@ export function CinematicLogoMarquee({
     }
   };
 
+  const handleTouchToggle = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "touch") {
+      setTouchPaused((prev) => !prev);
+    }
+  };
+
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => setReducedMotion(mq.matches);
@@ -244,66 +249,57 @@ export function CinematicLogoMarquee({
     return () => mq.removeEventListener("change", sync);
   }, []);
 
+  // Automatically clear temporary touch inspect-pause when tapping outside or scrolling
   useEffect(() => {
-    const node = containerRef.current;
-    if (!node || typeof IntersectionObserver === "undefined") return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (entry) setInView(entry.isIntersecting);
-      },
-      { rootMargin: "160px 0px" }
-    );
-    io.observe(node);
-    return () => io.disconnect();
-  }, []);
+    if (!touchPaused) return;
+    const onOutsidePointer = (ev: PointerEvent) => {
+      if (containerRef.current && !containerRef.current.contains(ev.target as Node)) {
+        setTouchPaused(false);
+      }
+    };
+    const onScroll = () => setTouchPaused(false);
+    window.addEventListener("pointerdown", onOutsidePointer, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("pointerdown", onOutsidePointer);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [touchPaused]);
 
   return (
     <div
       ref={containerRef}
       role="region"
       aria-label={ariaLabel}
-      className="group/clm relative w-full"
+      className="relative w-full"
     >
+      {/* Visually hidden keyboard-only motion control (appears solely on keyboard focus) */}
+      {!reducedMotion && (
+        <button
+          type="button"
+          onClick={handleToggle}
+          aria-pressed={paused}
+          aria-label={
+            paused
+              ? `Resume ${ariaLabel} animation`
+              : `Pause ${ariaLabel} animation`
+          }
+          className="sr-only focus:not-sr-only focus:fixed focus:bottom-4 focus:right-4 focus:z-50 focus:inline-flex focus:items-center focus:gap-2 focus:border focus:border-[#8B5CF6] focus:bg-[#0F0F10] focus:px-3.5 focus:py-2 focus:text-xs focus:font-medium focus:uppercase focus:tracking-[0.14em] focus:text-[#F5F1E8]"
+        >
+          {paused ? `Resume ${ariaLabel}` : `Pause ${ariaLabel}`}
+        </button>
+      )}
+
       {rows.map((row) => (
         <MarqueeRow
           key={row.id}
           row={row}
           paused={paused}
-          inView={inView}
+          touchPaused={touchPaused}
+          onTouchToggle={handleTouchToggle}
           reducedMotion={reducedMotion}
         />
       ))}
-
-      {/* Discreet accessibility motion toggle — hidden cleanly unless focused or interacting directly */}
-      {!reducedMotion && (
-        <div className="pointer-events-none mx-auto mt-1 flex max-w-7xl justify-end px-6 sm:px-10 lg:px-12">
-          <button
-            type="button"
-            onClick={handleToggle}
-            aria-pressed={paused}
-            aria-label={
-              paused
-                ? `Resume ${ariaLabel} marquee animation`
-                : `Pause ${ariaLabel} marquee animation`
-            }
-            className="pointer-events-none inline-flex items-center gap-1.5 rounded-[4px] border border-[#2A2A2E] bg-[#151517]/90 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#BDB7AE] opacity-0 backdrop-blur-sm transition-all duration-200 hover:border-[#8B5CF6]/70 hover:text-[#F5F1E8] focus:pointer-events-auto focus:opacity-100 focus-visible:pointer-events-auto focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B5CF6] group-hover/clm:pointer-events-auto group-hover/clm:opacity-90"
-          >
-            {paused ? (
-              <>
-                <Play className="h-2.5 w-2.5 text-[#A78BFA]" aria-hidden="true" />
-                <span>Resume</span>
-              </>
-            ) : (
-              <>
-                <Pause className="h-2.5 w-2.5 text-[#A78BFA]" aria-hidden="true" />
-                <span>Pause</span>
-              </>
-            )}
-          </button>
-        </div>
-      )}
     </div>
   );
 }

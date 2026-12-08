@@ -1,11 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import { ArrowDownRight, ArrowUpRight, Calendar } from "lucide-react";
 import {
   LEADERSHIP_HEADER,
   PUBLISHED_LEADERSHIP_CONTRIBUTIONS,
   type LeadershipContribution,
 } from "@/data/impact";
+import { SITE_CONFIG } from "@/data/site-config";
+import { scrollToSection } from "@/lib/scroll";
 import { Reveal } from "@/components/ui/Reveal";
 import { PerspectiveTiltCard } from "@/components/ui/PerspectiveTiltCard";
 
@@ -17,35 +20,17 @@ function ContributionVisual({
   if (item.image) {
     return (
       <PerspectiveTiltCard maxTiltDeg={2.2} className="group">
-        <div className="overflow-hidden rounded-[22px] border border-black/10 bg-[#0F0F10] shadow-[0_24px_54px_-28px_rgba(0,0,0,0.28)] transition-shadow duration-500 group-hover:shadow-[0_28px_62px_-24px_rgba(0,0,0,0.34)]">
-          <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#151517]">
+        <div className="overflow-hidden rounded-[14px] border border-black/10 bg-[#0F0F10] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.28)] transition-shadow duration-500 group-hover:shadow-[0_22px_48px_-20px_rgba(0,0,0,0.34)]">
+          <div className="relative h-[230px] w-full overflow-hidden bg-[#151517] md:h-[250px] lg:h-[270px]">
             <Image
               src={item.image.src}
               alt={item.image.alt}
               fill
-              sizes="(max-width: 1024px) 100vw, 42vw"
+              loading="lazy"
+              sizes="(min-width: 1024px) 420px, (min-width: 768px) 340px, 100vw"
               style={{ objectPosition: item.image.objectPosition ?? "50% 50%" }}
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
             />
-            <div
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0F0F10]/35 via-transparent to-transparent"
-              aria-hidden="true"
-            />
-          </div>
-
-          <div className="flex items-center justify-between gap-4 border-t border-white/10 bg-[#0F0F10] px-5 py-3.5">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <span
-                className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#A78BFA]"
-                aria-hidden="true"
-              />
-              <span className="truncate text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5F1E8]">
-                {item.organisation}
-              </span>
-            </div>
-            <span className="hidden sm:inline-block shrink-0 text-[11px] tracking-[0.04em] text-[#BDB7AE]">
-              {item.focusTag}
-            </span>
           </div>
         </div>
       </PerspectiveTiltCard>
@@ -54,10 +39,10 @@ function ContributionVisual({
 
   return (
     <PerspectiveTiltCard maxTiltDeg={2.2} className="group">
-      <div className="overflow-hidden rounded-[22px] border border-black/12 bg-white shadow-[0_22px_50px_-28px_rgba(0,0,0,0.2)] transition-shadow duration-500 group-hover:shadow-[0_26px_58px_-24px_rgba(0,0,0,0.26)]">
-        <div className="relative flex aspect-[4/3] w-full flex-col justify-between bg-gradient-to-br from-[#FFFFFF] via-[#FAF8F4] to-[#F3EFE6] px-7 py-7 sm:px-9 sm:py-8">
+      <div className="overflow-hidden rounded-[14px] border border-black/12 bg-white shadow-[0_18px_40px_-24px_rgba(0,0,0,0.18)] transition-shadow duration-500 group-hover:shadow-[0_22px_48px_-20px_rgba(0,0,0,0.24)]">
+        <div className="relative flex h-[190px] w-full flex-col justify-between bg-gradient-to-br from-[#FFFFFF] via-[#FAF8F4] to-[#F3EFE6] px-6 py-5 md:h-[205px]">
           <div className="flex items-center justify-between gap-4">
-            <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#6E6A63]">
+            <span className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-[#6E6A63]">
               {item.focusTag}
             </span>
             <span
@@ -66,44 +51,30 @@ function ContributionVisual({
             />
           </div>
 
-          <div className="my-auto flex items-center justify-start py-4">
+          <div className="my-auto flex items-center justify-center py-2">
             {item.logo ? (
-              <div className="relative h-16 sm:h-[74px] w-full max-w-[240px]">
-                <Image
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src={item.logo.src}
                   alt={item.logo.alt}
-                  fill
-                  sizes="240px"
-                  className="object-contain object-left transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  loading="lazy"
+                  className="max-h-14 w-auto max-w-[180px] object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03] md:max-h-16"
                 />
-              </div>
+              </>
             ) : (
-              <p className="font-serif text-3xl tracking-[-0.02em] text-[#111111]">
+              <p className="font-editorial text-2xl tracking-[-0.02em] text-[#111111]">
                 {item.organisation}
               </p>
             )}
           </div>
 
-          <div className="border-t border-black/8 pt-3.5">
-            <p className="text-xs leading-relaxed text-[#5A564F]">
-              {item.roleTitle}
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center justify-between gap-4 border-t border-white/10 bg-[#0F0F10] px-5 py-3.5">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#A78BFA]"
-              aria-hidden="true"
-            />
-            <span className="truncate text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5F1E8]">
-              {item.organisation}
+          <div className="flex items-center justify-between gap-3 border-t border-black/8 pt-2.5 text-[11px] text-[#5A564F]">
+            <span className="truncate">{item.roleTitle}</span>
+            <span className="shrink-0 font-semibold text-[#111111]">
+              {item.metrics[0]?.value}
             </span>
           </div>
-          <span className="shrink-0 text-[11px] tracking-[0.04em] text-[#BDB7AE]">
-            {item.metrics[0]?.value}
-          </span>
         </div>
       </div>
     </PerspectiveTiltCard>
@@ -114,57 +85,57 @@ export function ImpactSection() {
   return (
     <section
       id="impact"
-      className="relative bg-[#F2EEE6] py-20 md:py-28 px-6 md:px-10 text-[#111111]"
+      className="pn-section relative bg-[#F2EEE6] text-[#111111]"
     >
-      <div className="mx-auto max-w-[1280px]">
+      <div className="pn-container">
         <Reveal>
           <div className="max-w-3xl">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#6E6A63]">
+            <p className="pn-eyebrow text-[#6E6A63]">
               {LEADERSHIP_HEADER.label}
             </p>
-            <h2 className="mt-4 font-serif text-4xl sm:text-5xl md:text-[3.5rem] leading-[1.06] tracking-[-0.025em] text-[#111111] font-normal">
+            <h2 className="pn-section-title mt-3 text-[#111111]">
               {LEADERSHIP_HEADER.heading}
             </h2>
-            <p className="mt-5 max-w-2xl text-base md:text-lg leading-relaxed text-[#524E48]">
+            <p className="pn-body mt-3 max-w-2xl text-[#524E48]">
               {LEADERSHIP_HEADER.subheading}
             </p>
           </div>
         </Reveal>
 
-        <div className="mt-12 md:mt-16 border-t border-black/10 divide-y divide-black/10">
+        <div className="mt-8 divide-y divide-black/10 border-t border-black/10">
           {PUBLISHED_LEADERSHIP_CONTRIBUTIONS.map((item, idx) => {
             const isVisualRight = idx % 2 === 1;
 
             return (
-              <Reveal key={item.slug} delayMs={60}>
-                <article className="py-12 md:py-16">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+              <Reveal key={item.slug} delayMs={50}>
+                <article className="py-8 md:py-10">
+                  <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8 lg:gap-11">
                     <div
-                      className={`lg:col-span-5 ${
-                        isVisualRight ? "lg:order-2" : "lg:order-1"
+                      className={`mx-auto w-full max-w-[400px] min-w-0 md:col-span-5 md:max-w-none lg:col-span-4 ${
+                        isVisualRight ? "md:order-2" : "md:order-1"
                       }`}
                     >
                       <ContributionVisual item={item} />
                     </div>
 
                     <div
-                      className={`lg:col-span-7 ${
-                        isVisualRight ? "lg:order-1" : "lg:order-2"
+                      className={`min-w-0 md:col-span-7 lg:col-span-8 ${
+                        isVisualRight ? "md:order-1" : "md:order-2"
                       }`}
                     >
-                      <div className="flex flex-wrap items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-2.5">
                         {item.logo && item.image && (
-                          <div className="inline-flex h-9 items-center rounded-lg border border-black/10 bg-white px-3 py-1.5 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.08)]">
+                          <div className="inline-flex h-8 items-center rounded-md border border-black/10 bg-white px-2.5 py-1 shadow-[0_2px_8px_-4px_rgba(0,0,0,0.08)]">
                             <Image
                               src={item.logo.src}
                               alt={item.logo.alt}
                               width={112}
                               height={24}
-                              className="h-5 w-auto object-contain"
+                              className="h-4.5 w-auto object-contain"
                             />
                           </div>
                         )}
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#111111]">
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#111111]">
                           {item.organisation}
                         </span>
 
@@ -172,25 +143,25 @@ export function ImpactSection() {
                           className="h-1 w-1 rounded-full bg-[#8B5CF6]"
                           aria-hidden="true"
                         />
-                        <span className="text-xs font-medium tracking-[0.04em] text-[#5A564F]">
+                        <span className="text-xs font-medium text-[#5A564F]">
                           {item.roleTitle}
                         </span>
                       </div>
 
-                      <h3 className="mt-4 font-serif text-3xl sm:text-4xl md:text-[2.5rem] leading-[1.12] tracking-[-0.02em] text-[#111111] font-normal">
+                      <h3 className="pn-subsection-title mt-2.5 text-[#111111]">
                         {item.headline}
                       </h3>
 
-                      <p className="mt-4 max-w-2xl text-base md:text-[1.0625rem] leading-[1.7] text-[#3E3B37]">
+                      <p className="pn-body mt-2.5 max-w-2xl text-[#3E3B37]">
                         {item.narrative}
                       </p>
 
                       {item.highlights.length > 0 && (
-                        <ul className="mt-5 space-y-2.5 max-w-2xl">
+                        <ul className="mt-3.5 max-w-2xl space-y-1.5">
                           {item.highlights.map((point) => (
                             <li
                               key={point}
-                              className="flex items-start gap-3 text-sm md:text-[0.95rem] leading-relaxed text-[#4E4A44]"
+                              className="flex items-start gap-2.5 text-sm leading-relaxed text-[#4E4A44]"
                             >
                               <span
                                 className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8B5CF6]/80"
@@ -203,16 +174,16 @@ export function ImpactSection() {
                       )}
 
                       {item.metrics.length > 0 && (
-                        <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-black/10 pt-6">
+                        <div className="mt-4 grid grid-cols-1 gap-3 border-t border-black/10 pt-4 sm:grid-cols-2">
                           {item.metrics.map((metric) => (
                             <div
                               key={`${item.slug}-${metric.label}`}
-                              className="rounded-xl border border-black/8 bg-[#FAF8F4] px-5 py-4 transition-colors duration-300 hover:bg-white"
+                              className="rounded-lg border border-black/8 bg-[#FAF8F4] px-4 py-3 transition-colors duration-300 hover:bg-white"
                             >
-                              <p className="font-serif text-2xl sm:text-[1.65rem] leading-tight tracking-[-0.015em] text-[#111111]">
+                              <p className="font-editorial text-xl leading-tight tracking-[-0.015em] text-[#111111] lg:text-2xl">
                                 {metric.value}
                               </p>
-                              <p className="mt-1 text-xs font-medium uppercase tracking-[0.12em] text-[#3E3B37]">
+                              <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.1em] text-[#3E3B37]">
                                 {metric.label}
                               </p>
                               {metric.sublabel && (
@@ -230,6 +201,48 @@ export function ImpactSection() {
               </Reveal>
             );
           })}
+        </div>
+
+        {/* Compact Bottom Consultation CTA Strip (bridges Impact to Journey cleanly) */}
+        <div className="mt-6 rounded-[4px] border border-[#2A2A2E] bg-[#0F0F10] px-5 py-5 text-[#F5F1E8] sm:px-7 sm:py-6">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="min-w-0">
+              <h3 className="font-editorial text-[24px] font-medium leading-[1.18] tracking-[-0.015em] text-[#F5F1E8] sm:text-[27px] lg:text-[28px]">
+                Let&apos;s Build Your Next Growth Opportunity.
+              </h3>
+              <p className="mt-1.5 text-[15px] leading-[1.55] text-[#BDB7AE]">
+                Practical experience. Strategic guidance. Sustainable growth.
+              </p>
+            </div>
+
+            <div
+              data-testid="impact-cta-group"
+              className="flex shrink-0 flex-wrap items-center gap-3 sm:flex-nowrap"
+            >
+              <a
+                href={SITE_CONFIG.links.topmate}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-[44px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[3px] bg-[#F5F1E8] px-4 text-[12px] font-semibold tracking-[0.02em] text-[#111111] transition-colors duration-200 hover:bg-white sm:h-[42px] sm:w-[184px]"
+              >
+                <Calendar className="h-[15px] w-[15px] shrink-0" aria-hidden="true" />
+                <span>Book via Topmate</span>
+                <ArrowUpRight className="h-[15px] w-[15px] shrink-0" aria-hidden="true" />
+              </a>
+
+              <a
+                href="#contact"
+                onClick={(e) => scrollToSection(e, "contact")}
+                className="inline-flex h-[44px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-[3px] border border-[#F5F1E8]/30 bg-transparent px-4 text-[12px] font-semibold tracking-[0.02em] text-[#F5F1E8] transition-colors duration-200 hover:border-[#A78BFA]/70 hover:text-white sm:h-[42px] sm:w-[184px]"
+              >
+                <span>Connect With Me</span>
+                <ArrowDownRight
+                  className="h-[15px] w-[15px] shrink-0 text-[#A78BFA]"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

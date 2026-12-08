@@ -1,138 +1,107 @@
-export interface JourneyChapter {
+export interface JourneyEntry {
   id: string;
-  chapter: string;
+  eyebrow: string;
+  iconName: "Globe" | "Building2" | "Compass";
+  /** Canonical period preserved in underlying data; not displayed in the 3-card editorial view */
   period: string;
   title: string;
-  subtitle: string;
-  summary: string;
+  description: string;
   organisations: {
     name: string;
     context: string;
-    concurrent?: boolean;
   }[];
-  highlights: string[];
-  isConcurrentPhase?: boolean;
 }
 
 export const JOURNEY_HEADER = {
   label: "PROFESSIONAL JOURNEY",
   heading: "A Journey of Leadership, Learning and Impact.",
   subheading:
-    "Spanning foundational marketing, over 25 years of corporate brand and distribution leadership, more than 10 years mentoring 1,000+ startups, and multi-campus entrepreneurship education.",
+    "From international marketing experience and corporate leadership to founder mentorship and entrepreneurial development.",
 } as const;
 
-export const JOURNEY_CHAPTERS: JourneyChapter[] = [
+export const JOURNEY_ENTRIES: JourneyEntry[] = [
   {
-    id: "chapter-01",
-    chapter: "Chapter 01",
-    period: "1996 – 2007",
-    title: "Building the Foundation",
-    subtitle: "Best Advertising",
-    summary:
-      "Regional leadership, advertising, marketing and business development — laying the commercial and brand-building groundwork across competitive markets.",
+    id: "early-career",
+    eyebrow: "THE FOUNDATION",
+    iconName: "Globe",
+    period: "1996 – 2000",
+    title: "Building the Foundation in the Middle East.",
+    description:
+      "Developed a strong foundation in advertising, marketing, brand communication and business development in the Middle East, gaining valuable experience in competitive international markets.",
     organisations: [
       {
         name: "Best Advertising",
-        context: "Advertising, client strategy & regional leadership",
+        context: "Best Advertising — Regional marketing and advertising experience",
       },
-    ],
-    highlights: [
-      "Built foundational discipline across brand communication and commercial growth",
-      "Led regional marketing and client business development engagements",
-      "Developed cross-industry perspective on customer acquisition and market execution",
     ],
   },
   {
-    id: "chapter-02",
-    chapter: "Chapter 02",
+    id: "corporate-leadership",
+    eyebrow: "CORPORATE LEADERSHIP",
+    iconName: "Building2",
     period: "2008 – 2017",
-    title: "Corporate Leadership and Business Growth",
-    subtitle: "Geberit India and Ador Fontech",
-    summary:
-      "Marketing leadership, distribution expansion, brand development, training and channel transformation at national scale.",
+    title: "Corporate Leadership & Business Growth.",
+    description:
+      "Contributed to marketing leadership, brand development, national distribution expansion and channel capability building, including support for Geberit's launch in India.",
     organisations: [
       {
         name: "Geberit India",
-        context: "Marketing leadership & national market development",
+        context: "Geberit India — Market development, India launch support & national distribution",
       },
       {
         name: "Ador Fontech",
-        context: "Marketing enablement & channel leadership",
+        context: "Ador Fontech — Marketing & channel sales training",
       },
-    ],
-    highlights: [
-      "Scaled B2B brand positioning, trade marketing and commercial discipline across regional markets",
-      "Translated early advertising grounding into enterprise market and distribution leadership",
-      "Built structured partner enablement and field sales alignment across national networks",
     ],
   },
   {
-    id: "chapter-03",
-    chapter: "Chapter 03",
-    period: "2017 Onwards",
-    title: "Entrepreneurship and Startup Ecosystem",
-    subtitle: "Concurrent Startup Mentorship & Ecosystem Advisory",
-    summary:
-      "Transitioned corporate leadership depth into founder coaching, startup mentorship, go-to-market advisory, and ecosystem building across concurrent engagements.",
-    isConcurrentPhase: true,
+    id: "entrepreneurship-ecosystem",
+    eyebrow: "ENTREPRENEURSHIP & ADVISORY",
+    iconName: "Compass",
+    period: "2017 – Present",
+    title: "Empowering Founders. Building Businesses.",
+    description:
+      "Bringing corporate experience into founder coaching, business strategy, go-to-market advisory and entrepreneurship ecosystem development.",
     organisations: [
       {
         name: "Wadhwani Foundation",
-        context: "Startup mentorship & founder development",
-        concurrent: true,
+        context: "Wadhwani Foundation — Startup mentorship & venture development",
       },
       {
         name: "NASSCOM",
-        context: "Ecosystem mentoring & startup guidance",
-        concurrent: true,
+        context: "NASSCOM — Startup mentoring & ecosystem advisory",
       },
       {
         name: "MeitY",
-        context: "Startup Hub mentoring & venture advisory",
-        concurrent: true,
+        context: "MeitY — Startup Hub mentoring & ecosystem programmes",
       },
       {
         name: "Steinbeis Global Technology Accelerator",
-        context: "Innovation & accelerator advisory",
-        concurrent: true,
+        context: "Steinbeis Global Technology Accelerator — Innovation & accelerator advisory",
       },
-    ],
-    highlights: [
-      "Mentored 1,000+ startups across incubators, accelerators and national entrepreneurship programmes",
-      "Advised founders on customer discovery, positioning and commercially viable growth execution",
-      "Worked concurrently across ecosystem institutions and early-stage venture initiatives",
     ],
   },
+];
+
+export interface ProfessionalCredential {
+  organisation: string;
+  shortName: string;
+  roleTitle: string;
+  duration: string;
+  location: string;
+  description: string;
+  referenceUrl: string;
+}
+
+export const PROFESSIONAL_CREDENTIALS: ProfessionalCredential[] = [
   {
-    id: "chapter-04",
-    chapter: "Chapter 04",
-    period: "2025 Onwards",
-    title: "Empowering the Next Generation",
-    subtitle: "Concurrent Institutional & Incubation Engagements",
-    summary:
-      "Scaling entrepreneurship education across campuses while maintaining active incubation coaching and startup mentoring.",
-    isConcurrentPhase: true,
-    organisations: [
-      {
-        name: "PW Institute of Innovation",
-        context: "Academic & ecosystem leadership in entrepreneurship",
-        concurrent: true,
-      },
-      {
-        name: "UnLtd India",
-        context: "Social enterprise & founder incubation coaching",
-        concurrent: true,
-      },
-      {
-        name: "AIC-IIIT Kottayam",
-        context: "Incubator mentorship & venture guidance",
-        concurrent: true,
-      },
-    ],
-    highlights: [
-      "Embedding entrepreneurial thinking and founder readiness into academic institutions",
-      "Supporting social and technology founders concurrently with incubation partners",
-      "Bridging student innovation pipelines with market-tested validation and advisory frameworks",
-    ],
+    organisation: "Indian Institute of Corporate Affairs",
+    shortName: "IICA",
+    roleTitle: "Certified Independent Director · Databank Member",
+    duration: "July 2026 – Present",
+    location: "Bengaluru, Karnataka, India",
+    description:
+      "Empanelled member of the Independent Directors Databank (IICA), certified and eligible to serve as an Independent Director or Non-Executive Director (NED).",
+    referenceUrl: "https://www.linkedin.com/school/13348212/",
   },
 ];

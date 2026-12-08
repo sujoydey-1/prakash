@@ -71,7 +71,7 @@ async function withChromePage(port, fn) {
       `--user-data-dir=${userDataDir}`,
       "about:blank",
     ],
-    { stdio: ["ignore", "pipe", "pipe"] }
+    { stdio: "ignore" }
   );
 
   try {
@@ -134,6 +134,199 @@ async function inspectHeroGeometry(cdp) {
       navVisible: Boolean(header?.querySelector('nav[aria-label="Primary navigation"]') && getComputedStyle(header.querySelector('nav[aria-label="Primary navigation"]')).display !== 'none'),
       hamburgerHidden: Boolean(header?.querySelector('button[aria-controls="mobile-navigation-drawer"]') && getComputedStyle(header.querySelector('button[aria-controls="mobile-navigation-drawer"]')).display === 'none'),
       ctaHeight: Math.round((document.querySelector('#home a[href*="topmate"]')?.getBoundingClientRect().height) || 0),
+      aboutTwoCol: (() => {
+        const imgs = document.querySelectorAll('#about figure');
+        const cols = document.querySelectorAll('#about .grid > div');
+        if (cols.length < 2 || imgs.length === 0) return false;
+        const a = cols[0].getBoundingClientRect();
+        const b = cols[1].getBoundingClientRect();
+        return a.right < b.left && a.top < b.bottom && b.top < a.bottom;
+      })(),
+      challengesGridOk: (() => {
+        const grid = document.querySelector('#challenges [data-testid="challenges-grid"]');
+        if (!grid) return false;
+        const cards = [...grid.children];
+        if (cards.length !== 6) return false;
+        const expectedTitles = [
+          'Finding the right customers',
+          'Positioning products effectively',
+          'Creating a scalable GTM strategy',
+          'Building a repeatable sales process',
+          'Generating sustainable revenue',
+          'Converting early traction into growth',
+        ];
+        const titlesOk = cards.every((c, i) => (c.querySelector('h3')?.textContent?.trim() || '') === expectedTitles[i]);
+        const rects = cards.map((c) => c.getBoundingClientRect());
+        const equalDims = rects.every(
+          (r) => Math.abs(r.width - rects[0].width) <= 1.5 && Math.abs(r.height - rects[0].height) <= 1.5
+        );
+        const twoByThree =
+          Math.abs(rects[0].top - rects[1].top) < 2 &&
+          Math.abs(rects[2].top - rects[3].top) < 2 &&
+          Math.abs(rects[4].top - rects[5].top) < 2 &&
+          rects[2].top > rects[0].bottom - 2 &&
+          rects[4].top > rects[2].bottom - 2 &&
+          rects[0].right <= rects[1].left + 2;
+        return titlesOk && equalDims && twoByThree;
+      })(),
+      expertiseBalanced: (() => {
+        const cards = [...document.querySelectorAll('#expertise article')].map((el) => el.getBoundingClientRect());
+        if (cards.length !== 4) return false;
+        const row1 = Math.abs(cards[0].top - cards[1].top) < 4 && cards[0].right < cards[1].left;
+        const row2 = Math.abs(cards[2].top - cards[3].top) < 4 && cards[2].right < cards[3].left && cards[2].top > cards[0].bottom;
+        const row1EqualH = Math.abs(cards[0].height - cards[1].height) <= 1.5;
+        const row2EqualH = Math.abs(cards[2].height - cards[3].height) <= 1.5;
+        return row1 && row2 && row1EqualH && row2EqualH;
+      })(),
+      impactSideBySide: (() => {
+        const rows = [...document.querySelectorAll('#impact article > .grid')];
+        return rows.length === 4 && rows.every((r) => {
+          const ch = [...r.children].map((el) => el.getBoundingClientRect());
+          if (ch.length !== 2) return false;
+          const horizontallySeparate = ch[0].right < ch[1].left || ch[1].right < ch[0].left;
+          const verticallyAlignedRow = ch[0].top < ch[1].bottom && ch[1].top < ch[0].bottom;
+          return horizontallySeparate && verticallyAlignedRow;
+        });
+      })(),
+      impactCtasOk: (() => {
+        const group = document.querySelector('#impact [data-testid="impact-cta-group"]');
+        if (!group) return false;
+        const links = [...group.querySelectorAll('a')];
+        if (links.length !== 2) return false;
+        const [topmate, connect] = links;
+        const r1 = topmate.getBoundingClientRect();
+        const r2 = connect.getBoundingClientRect();
+        const topmateHref = topmate.getAttribute('href') === 'https://topmate.io/prakash_nimbalkar/';
+        const connectHref = connect.getAttribute('href') === '#contact';
+        const sameDimensions =
+          Math.abs(r1.width - r2.width) <= 1 &&
+          Math.abs(r1.height - r2.height) <= 1 &&
+          r1.height >= 40 &&
+          r1.height <= 46;
+        const sideBySide =
+          window.innerWidth < 640 ||
+          (r1.right < r2.left && Math.abs(r1.top - r2.top) < 4 && r1.width <= 192);
+        const noClip = links.every((el) => el.scrollWidth <= el.clientWidth + 1);
+        const iconsOk = links.every((el) => {
+          const svgs = [...el.querySelectorAll('svg')].map((s) => s.getBoundingClientRect());
+          return svgs.length >= 1 && svgs.every((sr) => sr.width >= 14 && sr.width <= 16);
+        });
+        return topmateHref && connectHref && sameDimensions && sideBySide && noClip && iconsOk;
+      })(),
+      momentsGridOk: (() => {
+        const imgs = [...document.querySelectorAll('#moments figure img')].map((el) => el.getBoundingClientRect());
+        if (imgs.length !== 4) return false;
+        const compactHeights = imgs.every((r) => r.height >= 175 && r.height <= 250);
+        if (window.innerWidth >= 1024) {
+          return compactHeights && imgs.every((r) => Math.abs(r.top - imgs[0].top) < 12);
+        }
+        return compactHeights;
+      })(),
+      contactTwoCol: (() => {
+        const cols = document.querySelectorAll('#contact .grid > div');
+        if (cols.length < 2) return false;
+        const a = cols[0].getBoundingClientRect();
+        const b = cols[1].getBoundingClientRect();
+        return a.right < b.left;
+      })(),
+      footerThreeCol: (() => {
+        const cols = document.querySelectorAll('footer .grid > div');
+        if (cols.length < 3) return false;
+        const r = [...cols].map((c) => c.getBoundingClientRect());
+        return r[0].right < r[1].left && r[1].right < r[2].left && Math.abs(r[0].top - r[2].top) < 12;
+      })(),
+      typographyHierarchyOk: (() => {
+        const heroH1 = parseFloat(getComputedStyle(document.querySelector('#home h1')).fontSize);
+        const aboutH2 = parseFloat(getComputedStyle(document.querySelector('#about h2')).fontSize);
+        const bodyP = parseFloat(getComputedStyle(document.querySelector('#about .pn-body p')).fontSize);
+        const labelPx = parseFloat(getComputedStyle(document.querySelector('#contact label[for="fullName"]')).fontSize);
+        const inputPx = parseFloat(getComputedStyle(document.querySelector('#contact input#fullName')).fontSize);
+        return heroH1 > aboutH2 && aboutH2 > bodyP && bodyP >= 15 && labelPx >= 12.5 && inputPx >= 14.5;
+      })(),
+      marqueeCleanAutoOk: (() => {
+        const tracks = [...document.querySelectorAll('.clm-track')];
+        const btns = [...document.querySelectorAll('#ecosystem button, #university-affiliations button')];
+        const hiddenBtns = btns.every((b) => {
+          const r = b.getBoundingClientRect();
+          return r.width <= 2 && r.height <= 2;
+        });
+        const running = tracks.length === 2 && tracks.every((t) => getComputedStyle(t).animationPlayState === 'running');
+        return hiddenBtns && running;
+      })(),
+      journeyCleanTimelineOk: (() => {
+        const j = document.querySelector('#journey');
+        const grid = j?.querySelector('[data-testid="journey-cards-grid"]');
+        if (!j || !grid) return false;
+        const cards = [...grid.querySelectorAll('[data-journey-card]')];
+        if (cards.length !== 3) return false;
+        const gridTxt = grid.textContent || '';
+        const noYearsInCards = !/1996|2000|2008|2017|Present/i.test(gridTxt);
+        const noChapters = !/Chapter 0[1-4]|View Milestones|Hide Milestones|Concurrent Engagements/i.test(j.textContent || '');
+        const hasMiddleEast = gridTxt.includes('Building the Foundation in the Middle East.');
+        const hasGeberitLaunch = /Geberit(?:'|’)?s launch in India/i.test(gridTxt);
+        const hasEmpowering = gridTxt.includes('Empowering Founders. Building Businesses.');
+        const hasIica = (j.textContent || '').includes('Indian Institute of Corporate Affairs') && (j.textContent || '').includes('July 2026');
+        const rects = cards.map((c) => c.getBoundingClientRect());
+        const desktopRowOk =
+          window.innerWidth < 1024 ||
+          (Math.abs(rects[0].top - rects[1].top) < 4 &&
+            Math.abs(rects[1].top - rects[2].top) < 4 &&
+            rects[0].right < rects[1].left &&
+            rects[1].right < rects[2].left &&
+            rects.every((r) => Math.abs(r.height - rects[0].height) <= 2));
+        const logoCountOk =
+          cards[1].querySelectorAll('img').length === 2 &&
+          cards[2].querySelectorAll('img').length === 4;
+        return noYearsInCards && noChapters && hasMiddleEast && hasGeberitLaunch && hasEmpowering && hasIica && desktopRowOk && logoCountOk && j.querySelectorAll('button').length === 0;
+      })(),
+      contactAndFooterCleanOk: (() => {
+        const contact = document.querySelector('#contact');
+        const footer = document.querySelector('footer');
+        if (!contact || !footer) return false;
+        const contactHasLinkedIn = Boolean(contact.querySelector('a[href*="linkedin.com"]'));
+        const contactHasCategoryButtons = (contact.textContent || '').includes('Enquiry Categories');
+        const selectOpts = [...contact.querySelectorAll('select#areaOfInterest option')].map((o) => o.textContent?.trim());
+        const expectedOpts = [
+          'Startup Strategy',
+          'Go-To-Market Strategy',
+          'Marketing & Branding',
+          'Founder Advisory',
+          'SME & Business Growth',
+          'Mentorship and Workshops',
+        ];
+        const footerLinkedIn = footer.querySelector('a[href="https://www.linkedin.com/in/prakash-nimbalkar/"]');
+        const footerYouTube = footer.querySelector('a[href="https://www.youtube.com/@startupintellect"]');
+        const footerInstagram = footer.querySelector('a[href="https://www.instagram.com/nimbalprakash/"]');
+        const footerIconsOk = [footerLinkedIn, footerYouTube, footerInstagram].every((el) => {
+          const icon = el?.querySelector('svg')?.getBoundingClientRect();
+          return (
+            el?.getAttribute('target') === '_blank' &&
+            (el?.getAttribute('rel') || '').includes('noopener') &&
+            Boolean(icon && icon.width >= 18 && icon.width <= 21)
+          );
+        });
+        const aboutSocialLinks = [...document.querySelectorAll('#about a[target="_blank"]')];
+        const aboutSocialOneRow =
+          aboutSocialLinks.length === 3 &&
+          aboutSocialLinks.every((a) => {
+            const r = a.getBoundingClientRect();
+            const svg = a.querySelector('svg')?.getBoundingClientRect();
+            return (
+              r.height >= 40 &&
+              r.height <= 45 &&
+              (a.getAttribute('rel') || '').includes('noopener') &&
+              Math.abs(r.top - aboutSocialLinks[0].getBoundingClientRect().top) < 4 &&
+              Boolean(svg && svg.width >= 18 && svg.width <= 21)
+            );
+          });
+        return (
+          !contactHasLinkedIn &&
+          !contactHasCategoryButtons &&
+          JSON.stringify(selectOpts) === JSON.stringify(expectedOpts) &&
+          footerIconsOk &&
+          aboutSocialOneRow
+        );
+      })(),
     };
   })()`);
 }
@@ -190,6 +383,18 @@ test("Desktop & tablet hero permanently keeps copy left and photograph right sid
         g.gridTop >= g.headerBottom - 1,
         `${vp.name}: hero content (${g.gridTop}) must start cleanly below header (${g.headerBottom})`
       );
+      assert.equal(g.aboutTwoCol, true, `${vp.name}: About section must be side-by-side two columns`);
+      assert.equal(g.challengesGridOk, true, `${vp.name}: Founder Challenges must render uniform 2x3 grid in logical sequence`);
+      assert.equal(g.expertiseBalanced, true, `${vp.name}: Expertise section must render 2x2 balanced card grid`);
+      assert.equal(g.impactSideBySide, true, `${vp.name}: Impact contributions must render side-by-side`);
+      assert.equal(g.impactCtasOk, true, `${vp.name}: Impact consultation CTAs must match width/height cleanly with Topmate + #contact`);
+      assert.equal(g.momentsGridOk, true, `${vp.name}: Moments gallery thumbnails must use compact uniform row heights`);
+      assert.equal(g.contactTwoCol, true, `${vp.name}: Contact info and form must render side-by-side`);
+      assert.equal(g.footerThreeCol, true, `${vp.name}: Footer must render three columns`);
+      assert.equal(g.typographyHierarchyOk, true, `${vp.name}: Typography scale must preserve Hero H1 > Section H2 > Body`);
+      assert.equal(g.marqueeCleanAutoOk, true, `${vp.name}: Both marquees must auto-run cleanly with zero visible playback buttons`);
+      assert.equal(g.journeyCleanTimelineOk, true, `${vp.name}: Journey must show 3 equal cards with logo-only presentation, no years/timeline/chapters, and IICA credential`);
+      assert.equal(g.contactAndFooterCleanOk, true, `${vp.name}: Contact must omit categories/LinkedIn, keep 6 select options, and Footer must contain LinkedIn icon link`);
     }
     assert.deepEqual(cdp.consoleErrors, [], `Console errors: ${cdp.consoleErrors}`);
   });
@@ -211,6 +416,7 @@ test("Mobile hero stacks text first, photograph second, and statistics below acr
       assert.equal(g.overflow, false, `${vp.name} mobile horizontal overflow`);
       assert.equal(g.sameParent, true);
       assert.equal(g.imgLoaded, true);
+      assert.equal(g.impactCtasOk, true, `${vp.name}: mobile Impact CTAs must keep >=44px touch height and equal widths`);
       assert.ok(
         g.portraitRect.top >= g.copyRect.bottom - 1,
         `${vp.name}: portrait (${g.portraitRect.top}) must stack cleanly below text (${g.copyRect.bottom})`
@@ -238,6 +444,71 @@ test("Mobile hero stacks text first, photograph second, and statistics below acr
       "After resize and hard reload back to desktop, portrait must be on the right"
     );
     assert.equal(desktopAfterResize.overflow, false);
+
+    // Interactive check across ALL 4 Expertise cards on desktop (1440x900)
+    const expertiseOrder = [
+      'startup-strategy',
+      'go-to-market-marketing-branding',
+      'founder-advisory',
+      'smes-and-growing-businesses',
+    ];
+    const baseHeights = await cdp.evalExpr(
+      `[...document.querySelectorAll('#expertise article')].map((a) => Math.round(a.getBoundingClientRect().height))`
+    );
+    assert.equal(baseHeights.length, 4, "Expected 4 expertise cards in 2x2 grid");
+
+    for (const id of expertiseOrder) {
+      await cdp.evalExpr(`document.querySelector('[data-expertise-toggle="${id}"]')?.click()`);
+      await sleep(340);
+      const state = await cdp.evalExpr(`({
+        expandedCount: document.querySelectorAll('#expertise [data-expertise-toggle][aria-expanded="true"]').length,
+        activeId: document.querySelector('#expertise [data-expertise-toggle][aria-expanded="true"]')?.getAttribute('data-expertise-toggle') || null,
+        drawerVisible: Boolean(document.querySelector('#expertise [data-testid="expertise-drawer-${id}"]')),
+        drawerText: document.querySelector('#expertise [data-testid="expertise-drawer-${id}"]')?.innerText || '',
+        heights: [...document.querySelectorAll('#expertise article')].map((a) => Math.round(a.getBoundingClientRect().height)),
+        overflow: document.documentElement.scrollWidth > window.innerWidth
+      })`);
+      assert.equal(state.expandedCount, 1, `Only one card may stay expanded when clicking ${id}`);
+      assert.equal(state.activeId, id, `Expected ${id} to be active`);
+      assert.equal(state.drawerVisible, true, `Expected drawer for ${id} to render cleanly`);
+      assert.equal(state.overflow, false, `No horizontal overflow when expanding ${id}`);
+      if (id === 'startup-strategy') assert.match(state.drawerText, /Competition Analysis/);
+      if (id === 'go-to-market-marketing-branding') {
+        assert.match(state.drawerText, /Customer Acquisition Strategy/);
+        assert.match(state.drawerText, /Channel Development/);
+      }
+      if (id === 'smes-and-growing-businesses') assert.match(state.drawerText, /Business Diversification Strategy/);
+      state.heights.forEach((h, i) => {
+        assert.ok(
+          Math.abs(h - baseHeights[i]) <= 1,
+          `Card #${i} height changed from ${baseHeights[i]}px to ${h}px while ${id} expanded`
+        );
+      });
+    }
+
+    // Verify merged card Enquire preselection maps cleanly to Go-To-Market Strategy
+    await cdp.evalExpr(`document.querySelector('[data-expertise-card="go-to-market-marketing-branding"] a[href="#contact"]')?.click()`);
+    await sleep(250);
+    const mappedCategory = await cdp.evalExpr(`document.querySelector('select#areaOfInterest')?.value`);
+    assert.equal(mappedCategory, 'Go-To-Market Strategy', 'Merged Expertise card Enquire must select Go-To-Market Strategy');
+
+    // Close active card via Hide Services
+    await cdp.evalExpr(`document.querySelector('[data-expertise-toggle="smes-and-growing-businesses"]')?.click()`);
+    await sleep(340);
+    const closedCount = await cdp.evalExpr(
+      `document.querySelectorAll('#expertise [data-expertise-toggle][aria-expanded="true"]').length`
+    );
+    assert.equal(closedCount, 0, "Clicking Hide Services should collapse all cards");
+
+    // Verify every img inside #journey loads cleanly after scrolling into view
+    await cdp.evalExpr(`document.querySelector('#journey')?.scrollIntoView({ behavior: 'instant', block: 'center' })`);
+    await sleep(400);
+    const journeyImgsOk = await cdp.evalExpr(`(() => {
+      const imgs = [...document.querySelectorAll('#journey img')];
+      return imgs.length === 7 && imgs.every((img) => img.complete && img.naturalWidth > 0 && img.getBoundingClientRect().height <= 56);
+    })()`);
+    assert.equal(journeyImgsOk, true, "All 7 Journey + IICA official logos must load cleanly within compact bounds");
+
     assert.deepEqual(cdp.consoleErrors, [], `Console errors: ${cdp.consoleErrors}`);
   });
 });

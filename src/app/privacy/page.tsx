@@ -23,22 +23,22 @@ export default function PrivacyPage() {
           <Link
             href="/"
             prefetch={false}
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#D9D6CF] hover:text-[#A78BFA]"
+            className="pn-btn-label inline-flex items-center gap-2 text-[#D9D6CF] hover:text-[#A78BFA]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Back to Home</span>
           </Link>
 
-          <h1 className="mt-8 font-editorial text-4xl font-medium sm:text-5xl">
+          <h1 className="pn-section-title mt-8 text-[#F5F1E8]">
             Privacy Policy
           </h1>
-          <p className="mt-3 text-sm text-[#BDB7AE]">
+          <p className="pn-caption mt-3 text-[#BDB7AE]">
             Last updated: {new Date().getFullYear()}
           </p>
 
-          <div className="mt-10 space-y-6 text-sm leading-relaxed text-[#BDB7AE] sm:text-base">
+          <div className="pn-body mt-8 space-y-6 text-[#BDB7AE]">
             <section className="space-y-2">
-              <h2 className="font-editorial text-2xl text-[#F5F1E8]">
+              <h2 className="pn-subsection-title text-[#F5F1E8]">
                 1. Information Collected
               </h2>
               <p>
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
             </section>
 
             <section className="space-y-2">
-              <h2 className="font-editorial text-2xl text-[#F5F1E8]">
+              <h2 className="pn-subsection-title text-[#F5F1E8]">
                 2. How Information Is Used
               </h2>
               <p>
@@ -62,18 +62,18 @@ export default function PrivacyPage() {
             </section>
 
             <section className="space-y-2">
-              <h2 className="font-editorial text-2xl text-[#F5F1E8]">
-                3. External Booking & Links
+              <h2 className="pn-subsection-title text-[#F5F1E8]">
+                3. External Booking &amp; Links
               </h2>
               <p>
                 Consultation scheduling via Topmate and external profile links
-                (such as LinkedIn) are governed by the respective privacy
-                policies of those third-party platforms.
+                (such as LinkedIn, YouTube, and Instagram) are governed by the
+                respective privacy policies of those third-party platforms.
               </p>
             </section>
 
             <section className="space-y-2">
-              <h2 className="font-editorial text-2xl text-[#F5F1E8]">
+              <h2 className="pn-subsection-title text-[#F5F1E8]">
                 4. Contact
               </h2>
               <p>

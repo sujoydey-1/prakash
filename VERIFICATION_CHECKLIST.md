@@ -1,31 +1,30 @@
 # Content & Asset Verification Checklist — Prakash Nimbalkar
 
-> **Audit Status (December 6 Client Update):**
-> All source files (`src/`), public assets (`public/`), Open Graph preview (`public/images/og-prakash-nimbalkar.png`), JSON-LD metadata, and career timeline have been audited and brought into full compliance with official client corrections. Private source photographs and original project archives remain backed up outside `src/` and `public/`.
+> **End-of-Day Audit Status:**
+> Source files (`src/`), public assets (`public/`), Open Graph preview (`public/images/og-prakash-nimbalkar.png`), JSON-LD structured data, sitemap/robots routes, and regression suites are aligned with client-approved requirements. Original raw source photographs, documents, and superseded logo backups reside safely outside `src/` and `public/` under `.gitignore`-excluded folders.
 
 ## 1. Client-Approved Metrics & Credentials
-- [x] **Startups Mentored Count**: Unified to **`1,000+ Startups Mentored`** across Hero, Open Graph image, SEO metadata, About narrative, Footer, and Ecosystem Journey (while retaining scoped `600+ startups across 11 cohorts` specifically on `Liftoff Program` in `src/data/impact.ts`).
+- [x] **Startups Mentored Count**: Unified to **`1,000+ Startups Mentored`** across Hero, Open Graph image, SEO metadata, and About narrative (while retaining scoped `600+ startups across 11 cohorts` specifically on `Liftoff Program` in `src/data/impact.ts`).
 - [x] **Years of Experience**: Explicitly preserved as **`25+ Years of Corporate Experience`** and **`10+ Years in the Startup Ecosystem`**.
-- [x] **Excluded Organisations Audit**: Client-requested organisation removals and associated credential/logo/OG assets are completely absent from `src/` and `public/`. Automated guard enforced via `npm run test:content`.
-- [ ] **Geberit India Dealers**: Confirm `350+ dealers across India` and `Geberit Alpha` launch copy sign-off if further updates are requested.
-- [ ] **Ador Fontech Channel Sales**: Confirm `20% (2013)` -> `45% (2015)` and `500+` participants remain approved as drafted.
+- [x] **Governance Credential (`IICA`)**: `Indian Institute of Corporate Affairs` — `Certified Independent Director · Databank Member` (`July 2026 – Present`) rendered separately below the 3-entry timeline using `public/logos/iica.webp`.
+- [x] **Excluded Organisations Audit**: `Akar Infomedia`, `Aurone Ventures`, and `Aasabie` are absent across `src/`, `public/`, and generated `.next/server/app` HTML, guarded by `npm run test:content`.
 
-## 2. University & Institute Affiliations (`src/data/university-affiliations.ts`)
+## 2. Social Profiles & Contact Surface
+- [x] **LinkedIn**: `https://www.linkedin.com/in/prakash-nimbalkar/` (rendered in `#about` and Footer `Connect`).
+- [x] **YouTube**: `https://www.youtube.com/@startupintellect` (rendered in `#about` and Footer `Connect`).
+- [x] **Instagram**: `https://www.instagram.com/nimbalprakash/` (rendered in `#about` and Footer `Connect`).
+- [x] **Contact Section Discipline**: Left-side Enquiry Categories and LinkedIn buttons removed; 6 original `Area of Interest` select options preserved cleanly.
+
+## 3. University & Institute Affiliations (`src/data/university-affiliations.ts`)
 - [x] `Mount Carmel College` (`Bengaluru, Karnataka`)
 - [x] `Ramaiah Institute of Management` (`Bengaluru, Karnataka`)
 - [x] `CMS Business School` (`Bengaluru, Karnataka`)
 - [x] `Alliance University` (`Bengaluru, Karnataka`)
-- [x] `MBA ESG` (campus location omitted unless client supplies verified campus)
+- [x] `MBA ESG` (unconfirmed campus location omitted)
 - [x] `University of Kashmir` (`Srinagar, Jammu and Kashmir`)
 
-## 3. Approved Corporate, Ecosystem & Institutional Organisations (`src/data/logos.ts`)
-- `Best Advertising`, `Geberit India`, `Ador Fontech`
-- `PW Institute of Innovation`, `Physics Wallah`, `AIC-IIIT Kottayam`
-- `Wadhwani Foundation`, `NASSCOM`, `MeitY`, `C-CAMP`, `UnLtd India`, `Steinbeis Global Technology Accelerator`, `TiE Bangalore`, `iTNT Hub`
-
-## 4. Infrastructure, Visuals & Deferred Sections
-- [x] **Signature Opening Animation**: Permanently mounted in `src/app/layout.tsx` (`src/components/intro/SignatureIntro.tsx`), independent of Hero, with `INTRO_ENABLED = true` and `INTRO_REPLAY_ON_REFRESH = true` (`npm run test:intro` & `npm run test:intro:browser`).
-- [x] **Editorial Hero**: Static asymmetrical executive layout with `public/images/prakash-advisor-upgrade.webp` and `public/images/og-prakash-nimbalkar.png` aligned to `1,000+` / `25+` / `10+`.
-- [ ] **Investor's Dilemma Draft**: Remains unpublished (`published: false` in `src/data/impact.ts`) pending client approval.
-- [ ] **Testimonials & Insights**: Remain hidden (`[]` in `src/data/testimonials.ts` and `src/data/articles.ts`) until approved submissions are supplied.
-- [ ] **Contact Delivery & Analytics**: Set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`, and optional `NEXT_PUBLIC_GA_MEASUREMENT_ID` in production environment settings.
+## 4. Infrastructure, Visuals & Production Activation Items
+- [x] **Signature Opening Animation**: Permanently mounted in `src/app/layout.tsx` (`src/components/intro/SignatureIntro.tsx`), independent of Hero (`npm run test:intro` & `npm run test:intro:browser`).
+- [x] **Editorial Hero**: Static two-column CSS grid using `public/images/prakash-hero-final.webp` (`3:4`) and `public/images/og-prakash-nimbalkar.png` (`npm run test:hero:browser`).
+- [ ] **Contact Delivery & Analytics (Production Env)**: Set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`, and optional `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel before public launch, and test a live production inquiry.
+- [ ] **Deferred Drafts**: `Investor's Dilemma` (`published: false` in `src/data/impact.ts`), Testimonials (`src/data/testimonials.ts`), and Insights (`src/data/articles.ts`) remain hidden until client content approval.

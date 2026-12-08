@@ -40,10 +40,11 @@ export const LEADERSHIP_CONTRIBUTIONS: LeadershipContribution[] = [
     roleTitle: "Market Development & Distribution Leadership",
     headline: "Building a National Presence.",
     narrative:
-      "Contributed to marketing leadership, brand expansion and national distribution development — supporting the launch of Geberit Alpha and helping establish a strong commercial trade footprint across India.",
+      "Supported Geberit's launch in India and contributed to marketing leadership, brand development, nationwide distribution expansion and the launch of Geberit Alpha.",
     highlights: [
-      "Supported nationwide channel expansion and partner readiness across core regional markets.",
-      "Contributed to go-to-market strategy, positioning and launch execution for Geberit Alpha.",
+      "Supported Geberit's launch in India.",
+      "Nationwide distribution network of 350+ dealers.",
+      "Contribution to the launch of Geberit Alpha.",
     ],
     metrics: [
       {
@@ -100,7 +101,7 @@ export const LEADERSHIP_CONTRIBUTIONS: LeadershipContribution[] = [
     slug: "liftoff-program",
     organisation: "Liftoff Program",
     roleTitle: "Early-Stage Founder Development",
-    headline: "Empowering the Next Generation of Founders.",
+    headline: "Developing the Next Generation of Founders.",
     narrative:
       "Mentored early-stage entrepreneurs on business model clarity, market validation and go-to-market execution — helping founders convert raw ideas into disciplined, customer-ready ventures.",
     highlights: [
@@ -111,7 +112,7 @@ export const LEADERSHIP_CONTRIBUTIONS: LeadershipContribution[] = [
       {
         value: "600+",
         label: "Startups Mentored",
-        sublabel: "Within the Liftoff Program",
+        sublabel: "Across 11 cohorts",
       },
       {
         value: "11 Cohorts",
@@ -121,8 +122,8 @@ export const LEADERSHIP_CONTRIBUTIONS: LeadershipContribution[] = [
     ],
     image: {
       src: "/images/prakash-startup-foundations.webp",
-      alt: "Prakash Nimbalkar presenting startup foundations and growth frameworks to early-stage founders",
-      objectPosition: "50% 62%",
+      alt: "Prakash Nimbalkar presenting startup foundations and validation frameworks during a founder mentoring workshop",
+      objectPosition: "50% 54%",
     },
     focusTag: "Founder Mentorship & Venture Readiness",
     published: true,

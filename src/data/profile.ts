@@ -2,6 +2,7 @@ export const HERO_CONTENT = {
   label: "STRATEGY · EXECUTION · GROWTH",
   name: "Prakash Nimbalkar",
   designation: "Business Coach · Startup Mentor · Strategic Advisor",
+  credential: "Certified Independent Director · IICA",
   headlineLine1: "Helping Founders Build Revenue,",
   headlineLine2: "Not Just Pitch Decks.",
   description:
@@ -39,18 +40,18 @@ export const CHALLENGES_CONTENT = {
     },
     {
       number: "02",
+      title: "Positioning products effectively",
+      icon: "Target" as const,
+    },
+    {
+      number: "03",
       title: "Creating a scalable GTM strategy",
       icon: "Compass" as const,
     },
     {
-      number: "03",
+      number: "04",
       title: "Building a repeatable sales process",
       icon: "Repeat" as const,
-    },
-    {
-      number: "04",
-      title: "Positioning products effectively",
-      icon: "Target" as const,
     },
     {
       number: "05",
@@ -70,7 +71,7 @@ export const ABOUT_CONTENT = {
   heading: "Corporate Experience.\nEntrepreneurial Thinking.",
   paragraphs: [
     "With more than 25 years of corporate experience and over a decade in the startup ecosystem, I help founders transform business ideas into practical growth strategies.",
-    "Having mentored more than 1,000 startups, my approach combines market-tested corporate execution with founder-focused guidance.",
+    "Having mentored more than 1,000 startups, my approach combines market-tested corporate execution with founder-focused guidance. I am also a Certified Independent Director and a member of the Independent Directors Databank maintained by the Indian Institute of Corporate Affairs.",
     "My focus is simple: helping businesses find the right customers, build repeatable sales processes and create sustainable revenue.",
   ],
   signature: "Prakash Nimbalkar",

@@ -33,10 +33,10 @@ export const MOMENTS: MomentItem[] = [
     alt: "Prakash Nimbalkar engaging directly with aspiring founders during an interactive mentoring session",
     title: "Founder Mentoring Session",
     caption:
-      "Interactive classroom dialogue guiding emerging founders through strategic problem framing and venture readiness.",
+      "Interactive mentoring guiding founders through problem framing and venture readiness.",
     category: "Startup Mentoring",
-    aspectClass: "md:col-span-7 aspect-[16/10]",
-    objectPosition: "object-[50%_40%]",
+    aspectClass: "aspect-[4/3]",
+    objectPosition: "object-[50%_58%]",
   },
   {
     id: "executive-keynote-dialogue",
@@ -44,10 +44,10 @@ export const MOMENTS: MomentItem[] = [
     alt: "Prakash Nimbalkar addressing founders and institutional cohorts during a keynote dialogue",
     title: "Keynote & Founder Dialogue",
     caption:
-      "Sharing practical frameworks on customer acquisition, pricing discipline, and sustainable business execution.",
+      "Sharing practical frameworks on customer acquisition and disciplined business execution.",
     category: "Workshops",
-    aspectClass: "md:col-span-5 aspect-[4/3]",
-    objectPosition: "object-[50%_18%]",
+    aspectClass: "aspect-[4/3]",
+    objectPosition: "object-[50%_20%]",
   },
   {
     id: "startup-foundations-workshop",
@@ -55,10 +55,10 @@ export const MOMENTS: MomentItem[] = [
     alt: "Prakash Nimbalkar presenting Startup Foundations: From Problem to Validating Your Idea",
     title: "Startup Foundations Workshop",
     caption:
-      "Facilitating a session on problem identification, idea validation, and translating insights into viable business models.",
+      "Facilitating practical sessions on idea validation and viable business models.",
     category: "Workshops",
-    aspectClass: "md:col-span-6 aspect-[4/3]",
-    objectPosition: "object-[50%_76%]",
+    aspectClass: "aspect-[4/3]",
+    objectPosition: "object-[50%_52%]",
   },
   {
     id: "bengaluru-tech-summit-mentor",
@@ -66,9 +66,9 @@ export const MOMENTS: MomentItem[] = [
     alt: "Prakash Nimbalkar serving as Startup Mentor at Bengaluru Tech Summit",
     title: "Bengaluru Tech Summit — Mentor",
     caption:
-      "Representing startup mentorship and ecosystem leadership at the Bengaluru Tech Summit.",
+      "Representing startup mentorship and ecosystem advisory at Bengaluru Tech Summit.",
     category: "Ecosystem Events",
-    aspectClass: "md:col-span-6 aspect-[4/3]",
-    objectPosition: "object-[50%_18%]",
+    aspectClass: "aspect-[4/3]",
+    objectPosition: "object-[50%_30%]",
   },
 ];

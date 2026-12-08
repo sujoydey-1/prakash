@@ -84,11 +84,11 @@ export function Navbar() {
     <header
       className={`fixed left-0 right-0 top-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "border-b border-[#2A2A2E] bg-[#050505]/92 py-3 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-md"
-          : "bg-gradient-to-b from-[#050505]/90 via-[#050505]/40 to-transparent py-4"
+          ? "border-b border-[#2A2A2E] bg-[#050505]/92 py-2.5 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] backdrop-blur-md"
+          : "bg-gradient-to-b from-[#050505]/90 via-[#050505]/40 to-transparent py-3.5"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
+      <div className="pn-container flex items-center justify-between">
         {/* Typographic Brand Identity */}
         {isHome ? (
           <a
@@ -112,10 +112,10 @@ export function Navbar() {
         )}
 
         {/* Desktop & Tablet Nav */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-3.5 md:flex lg:gap-7">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-4 md:flex lg:gap-7">
           {navItems.map((item) => {
             const isActive = activeId === item.id;
-            const classes = `relative whitespace-nowrap py-1 text-xs font-medium tracking-[0.04em] transition-colors duration-200 lg:text-[13px] lg:tracking-[0.06em] ${
+            const classes = `pn-nav-link relative whitespace-nowrap py-1 transition-colors duration-200 ${
               isActive
                 ? "text-[#F5F1E8]"
                 : "text-[#BDB7AE] hover:text-[#F5F1E8]"

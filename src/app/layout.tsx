@@ -88,7 +88,22 @@ export default function RootLayout({
       addressRegion: "Karnataka",
       addressCountry: "IN",
     },
-    sameAs: [SITE_CONFIG.links.linkedin, SITE_CONFIG.links.topmate],
+    sameAs: [
+      SITE_CONFIG.links.linkedin,
+      SITE_CONFIG.links.youtube,
+      SITE_CONFIG.links.instagram,
+      SITE_CONFIG.links.topmate,
+    ],
+    hasCredential: {
+      "@type": "EducationalOccupationalCredential",
+      name: "Certified Independent Director",
+      credentialCategory: "Independent Directors Databank Member",
+      recognizedBy: {
+        "@type": "Organization",
+        name: "Indian Institute of Corporate Affairs",
+        sameAs: "https://www.linkedin.com/school/13348212/",
+      },
+    },
     knowsAbout: [
       "Business Coaching",
       "Startup Mentoring",
@@ -104,7 +119,7 @@ export default function RootLayout({
       { "@type": "Organization", name: "Wadhwani Foundation" },
       { "@type": "Organization", name: "NASSCOM" },
       { "@type": "Organization", name: "MeitY" },
-      { "@type": "Organization", name: "CCAMP" },
+      { "@type": "Organization", name: "C-CAMP" },
       { "@type": "Organization", name: "UnLtd India" },
       { "@type": "Organization", name: "AIC-IIIT Kottayam" },
     ],

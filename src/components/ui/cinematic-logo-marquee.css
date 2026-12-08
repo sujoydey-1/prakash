@@ -83,6 +83,7 @@
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   animation-duration: var(--clm-duration, 40s);
+  animation-play-state: running;
 }
 
 .clm-track[data-direction="rtl"] {
@@ -97,8 +98,13 @@
   animation-play-state: paused;
 }
 
-/* Pause seamlessly in place on hover or keyboard focus inside the showcase */
-.clm-viewport:hover .clm-track,
+/* Pause seamlessly in place on fine-pointer hover (without sticky mobile hover) and keyboard focus */
+@media (hover: hover) and (pointer: fine) {
+  .clm-viewport:hover .clm-track {
+    animation-play-state: paused;
+  }
+}
+
 .clm-viewport:focus-within .clm-track {
   animation-play-state: paused;
 }

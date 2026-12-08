@@ -24,28 +24,28 @@ export default function InsightsIndexPage() {
           <Link
             href="/"
             prefetch={false}
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#D9D6CF] hover:text-[#A78BFA]"
+            className="pn-btn-label inline-flex items-center gap-2 text-[#D9D6CF] hover:text-[#A78BFA]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Back to Home</span>
           </Link>
 
-          <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#A78BFA]">
+          <p className="pn-eyebrow mt-8 text-[#A78BFA]">
             {INSIGHTS_HEADER.label}
           </p>
-          <h1 className="mt-3 font-editorial text-4xl font-medium sm:text-5xl">
+          <h1 className="pn-section-title mt-3 text-[#F5F1E8]">
             {INSIGHTS_HEADER.heading}
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-[#BDB7AE]">
+          <p className="pn-body mt-4 max-w-2xl text-[#BDB7AE]">
             {INSIGHTS_HEADER.subheading}
           </p>
 
           {PUBLISHED_ARTICLES.length === 0 ? (
-            <div className="mt-12 border border-[#2A2A2E] bg-[#151517] p-8">
-              <h2 className="font-editorial text-2xl text-[#F5F1E8]">
+            <div className="mt-10 border border-[#2A2A2E] bg-[#151517] p-7">
+              <h2 className="pn-subsection-title text-[#F5F1E8]">
                 Editorial Publications Coming Soon
               </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#BDB7AE]">
+              <p className="pn-body-sm mt-3 max-w-xl text-[#BDB7AE]">
                 Approved essays and repurposed LinkedIn perspectives authored by
                 Prakash Nimbalkar will be published here once finalized.
               </p>

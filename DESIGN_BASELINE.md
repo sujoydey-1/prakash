@@ -1,0 +1,67 @@
+# Approved Design Baseline — Prakash Nimbalkar Official Website
+
+**Domain:** `https://prakashnimbalkar.com`  
+**Status:** Design Freeze Active (Authoritative Visual & Architectural Reference)
+
+---
+
+## 1. Colour Palette (`src/app/globals.css`)
+- **Obsidian Primary:** `#050505`
+- **Graphite Secondary:** `#0F0F10` (`#0B0B0D` marquee band / `#121214` challenges surface)
+- **Card / Form Surface:** `#151517`
+- **Ivory Primary Text:** `#F5F1E8` (`#F2EEE6` light section canvas)
+- **Muted Secondary Text:** `#BDB7AE` (`#D9D6CF` chrome accent)
+- **Dark Typography on Light:** `#111111`
+- **Subtle Borders:** `#2A2A2E`
+- **Violet Accents:** `#8B5CF6` / `#A78BFA` (`#5B21B6` on light ivory backgrounds)
+
+---
+
+## 2. Locked Typography System (`src/app/globals.css`)
+- **Fonts:** `Cormorant Garamond` (`--font-serif`, `.font-editorial`) & `Inter` (`--font-sans`), loaded via `next/font/google` in `src/app/layout.tsx`.
+- **Measured Desktop Reference (`1440×900`):**
+  - `.pn-hero-title`: `clamp(30px, 3.6vw, 54px)` (`51.8px` rendered)
+  - `.pn-section-title`: `clamp(26px, 2.7vw, 40px)` (`38.9px` rendered)
+  - `.pn-subsection-title`: `clamp(22px, 1.85vw, 28px)` (`26.6px` rendered)
+  - `.pn-card-title`: `clamp(19px, 1.55vw, 24px)` (`22.3px` rendered; Journey cards `24–26px`)
+  - `.pn-person-name`: `clamp(24px, 2vw, 31px)` (`28.8px` rendered)
+  - `.pn-body`: `clamp(15px, 1.1vw, 16.5px)` (`15.8px`, line-height `1.62`)
+  - `.pn-body-sm`: `0.9375rem` (`15px`, line-height `1.6`)
+  - `.pn-nav-link`: `0.8125rem` (`13px`)
+  - `.pn-eyebrow`: `0.6875rem` (`11px`)
+  - `.pn-btn-label`: `0.75rem` (`12px`)
+  - `.pn-form-label`: `0.8125rem` (`12.5px` / `13px`) & `.pn-form-input`: `0.9375rem` (`15px`)
+  - `.pn-footer-text`: `0.84375rem` (`13.5px`)
+- *Exclusion:* `#pn-signature-intro` background marquee text (`clamp(2.2rem, 5.4vw, 4.75rem)`) and transitional `WELCOME` text remain intentionally oversized.
+
+---
+
+## 3. Container, Breakpoints & Responsive Grid Architecture
+- **Container (`.pn-container`):** `max-width: 1260px`, padding-inline `1.5rem` (mobile), `2rem` (`640px+`), `3rem` (`1024px+`).
+- **Sticky Header:** `~66px` tall desktop (`md:` `768px+` shows full horizontal nav links + `Work With Me` CTA; `< 768px` uses compact mobile trigger drawer).
+- **Breakpoints Verified Across Operating Systems (`macOS` / `Windows` / `Tablet` / `Mobile`):**
+  - `>= 1024px` (`lg:`): Desktop / laptop (`3840×2160`, `1920×1080`, `1440×900`, `1366×768`, `1280×800`, `1024×768`). Uses CSS viewport width — never physical DPI or `zoom` hacks.
+  - `768px–1023px` (`md:`): Tablet (`768×1024`, `960×720` scaled). Keeps Hero 2-col, About 2-col, Challenges 2×3, Expertise 2×2, Impact alternating rows, Journey 2+1 balanced grid, Contact 2-col, Footer 3-col.
+  - `< 768px`: Mobile (`390×844`, `360×800`). Natural single-column vertical stack with zero horizontal overflow (`scrollWidth <= innerWidth`).
+
+---
+
+## 4. Section Layout & Component Locks
+1. **`SignatureIntro` (`src/components/intro/SignatureIntro.tsx`, `src/config/intro.config.ts`)**: Persistent root mount (`INTRO_ENABLED = true`, `INTRO_REPLAY_ON_REFRESH = true`), ivory background, `STRATEGY · EXECUTION · GROWTH` marquee, `00% -> 100%` capsule expansion, `WELCOME` reveal, `Skip Intro` / `Escape`, `prefers-reduced-motion`.
+2. **Hero (`#home`)**: Static `[data-testid="hero-two-col-grid"]` (`md:grid-cols-[minmax(0,1.38fr)_minmax(0,1fr)]`), copy left, `/images/prakash-hero-final.webp` (`3:4`, `455px` desktop height) right; `#credibility` strip (`1,000+`, `25+`, `10+`) below.
+3. **Ecosystem (`#ecosystem`) & University Affiliations (`#university-affiliations`)**: Full-width single-line RTL `CinematicLogoMarquee`, auto-start, CSS `@media (hover: hover) and (pointer: fine)` hover-to-pause & resume-on-leave, zero visible playback buttons (`sr-only` focus button only), 6 institutions preserved without unconfirmed MBA ESG campus location.
+4. **About (`#about`)**: Left portrait (`/images/prakash-about-portrait.webp`, `375px` desktop height) beside biography, `CONNECT & EXPLORE` single-row social buttons (LinkedIn, YouTube, Instagram — `42px` height), signature, and `#journey` CTA (`44px` height).
+5. **Founder Challenges (`#challenges`)**: Vertically balanced left heading beside uniform `2 × 3` grid (`sm:grid-cols-2 sm:auto-rows-fr`) in logical growth sequence `01–06`.
+6. **Areas of Expertise (`#expertise`)**: Balanced `2 × 2` desktop grid (`01 Startup Strategy`, `02 Go-To-Market, Marketing & Branding`, `03 Founder Advisory`, `04 SMEs & Growing Businesses`), collapsed initially, single-expansion `RowExpansionDrawer` beneath Row 1 / Row 2 (`md+`) or selected card (`< 768px`), mapping merged Category `02` -> Contact `"Go-To-Market Strategy"`.
+7. **Leadership in Action (`#impact`)**: 4 alternating rows (`Geberit India` supporting Geberit's India launch + `350+` dealers + `Geberit Alpha`, `Ador Fontech`, `Liftoff Program` `270px` photo, `PW Institute of Innovation` `270px` photo) plus compact bottom CTA bar (`Book via Topmate` & `Connect With Me`, both `184×42px` desktop / `44px` mobile height).
+8. **Professional Journey (`#journey`)**: Compact 3-card row on `lg+` (`372×479px` at `1440×900`, `0` timeline spine, `0` visible year badges, `0` chapters, `0` milestone buttons), logo-only tiles (`120×54px`, max logo height `38px`: `Geberit`, `Ador Fontech`, `Wadhwani Foundation`, `NASSCOM`, `MeitY`, `Steinbeis`), `Best Advertising` Middle East experience card (`1996–2000` kept in data only), plus separate **IICA** (`Certified Independent Director · Databank Member`, `July 2026 – Present`) card below.
+9. **Moments (`#moments`)**: 4-column desktop gallery (`200px` card heights), category filters, Escape-dismissible lightbox.
+10. **Contact (`#contact`)**: Left `Work With Me`, `Book a Strategy Call` (`292×48px`), clickable email; right 5-field + 6-option direct inquiry form (`Send Message` `48px`), zero Enquiry Categories and zero social buttons.
+11. **Footer**: 3-column desktop grid (wordmark/bio `5 cols`, Navigation `3 cols`, Connect `4 cols`: Topmate, LinkedIn Profile, YouTube Channel, Instagram, email), zero boxed `PN` monogram.
+
+---
+
+## 5. Active Photographs & Logos (`public/`)
+- **`public/images/`** (7 active assets): `prakash-hero-final.webp` (`1600×2133`, `3:4`), `prakash-about-portrait.webp` (`1001×1080`), `prakash-mentoring-session.webp` (`1800×1200`), `prakash-stage-keynote.webp` (`1080×840`), `prakash-startup-foundations.webp` (`1113×1670`), `prakash-tech-summit.webp` (`1000×1309`), `og-prakash-nimbalkar.png` (`1200×630`).
+- **`public/logos/`** (19 active assets): Official brand logos for Geberit India, Ador Fontech, Wadhwani Foundation, NASSCOM, MeitY, Steinbeis, Physics Wallah, PW Institute of Innovation, AIC-IIIT Kottayam, TiE Bangalore, iTNT Hub, UnLtd India, Mount Carmel College, Ramaiah Institute of Management, CMS Business School, Alliance University, MBA ESG, University of Kashmir, and IICA. *(Best Advertising official Middle East logo remains unconfirmed/pending client confirmation).*
+- **Permanently Excluded from Public Website:** `Akar Infomedia`, `Aurone Ventures`, `Aasabie`.

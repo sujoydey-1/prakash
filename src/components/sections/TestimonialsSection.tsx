@@ -15,28 +15,28 @@ export function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="relative bg-[#050505] py-24 text-[#F5F1E8] lg:py-32"
+      className="pn-section relative bg-[#050505] text-[#F5F1E8]"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="pn-container">
         <div className="max-w-3xl">
-          <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#A78BFA]">
+          <p className="pn-eyebrow inline-flex items-center gap-2.5 text-[#A78BFA]">
             <span className="h-[1px] w-6 bg-[#8B5CF6]" aria-hidden="true" />
             {TESTIMONIALS_HEADER.label}
           </p>
-          <h2 className="mt-4 font-editorial text-4xl font-medium leading-[1.08] sm:text-5xl">
+          <h2 className="pn-section-title mt-3 text-[#F5F1E8]">
             {TESTIMONIALS_HEADER.heading}
           </h2>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {PUBLISHED_TESTIMONIALS.map((item) => (
             <blockquote
               key={item.id}
-              className="flex flex-col justify-between border border-[#2A2A2E] bg-[#151517] p-7"
+              className="flex flex-col justify-between border border-[#2A2A2E] bg-[#151517] p-6"
             >
               <div>
                 <Quote className="mb-4 h-5 w-5 text-[#A78BFA]" aria-hidden="true" />
-                <p className="text-sm leading-relaxed text-[#F5F1E8]/90 sm:text-base">
+                <p className="pn-body-sm text-[#F5F1E8]/90">
                   &ldquo;{item.quote}&rdquo;
                 </p>
               </div>
@@ -44,7 +44,7 @@ export function TestimonialsSection() {
                 <p className="font-editorial text-lg text-[#F5F1E8]">
                   {item.authorName}
                 </p>
-                <p className="text-xs text-[#BDB7AE]">
+                <p className="pn-caption text-[#BDB7AE]">
                   {item.authorRole}, {item.organisation}
                 </p>
               </footer>

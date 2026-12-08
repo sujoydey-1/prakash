@@ -64,6 +64,184 @@
   font-family: var(--font-serif);
 }
 
+/* Semantic Editorial Typography & Layout Design System (excludes #pn-signature-intro) */
+@layer components {
+  .pn-container {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1260px;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .pn-container {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .pn-container {
+      padding-inline: 3rem;
+    }
+  }
+
+  .pn-section {
+    padding-block: 3.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .pn-section {
+      padding-block: 4rem;
+    }
+  }
+
+  .pn-section-compact {
+    padding-block: 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .pn-section-compact {
+      padding-block: 3rem;
+    }
+  }
+
+  .pn-hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(30px, 3.6vw, 54px);
+    font-weight: 500;
+    line-height: 1.09;
+    letter-spacing: -0.025em;
+  }
+
+  .pn-section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 2.7vw, 40px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+  }
+
+  .pn-subsection-title {
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 1.85vw, 28px);
+    font-weight: 500;
+    line-height: 1.16;
+    letter-spacing: -0.015em;
+  }
+
+  .pn-card-title {
+    font-family: var(--font-serif);
+    font-size: clamp(19px, 1.55vw, 24px);
+    font-weight: 500;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+  }
+
+  .pn-person-name {
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 2vw, 31px);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: 0.01em;
+  }
+
+  .pn-body {
+    font-family: var(--font-sans);
+    font-size: clamp(15px, 1.1vw, 16.5px);
+    font-weight: 400;
+    line-height: 1.62;
+  }
+
+  .pn-body-sm {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .pn-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .pn-designation {
+    font-family: var(--font-sans);
+    font-size: clamp(11px, 0.85vw, 12.5px);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .pn-stat-value {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 2.75vw, 42px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .pn-stat-label {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .pn-nav-link {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: 0.03em;
+  }
+
+  .pn-btn-label {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .pn-caption {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .pn-form-label {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0.03em;
+  }
+
+  .pn-form-input {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .pn-footer-text {
+    font-family: var(--font-sans);
+    font-size: 0.84375rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+}
+
 .text-chrome-gradient {
   background: linear-gradient(135deg, #F5F1E8 0%, #D9D6CF 55%, #A78BFA 100%);
   -webkit-background-clip: text;

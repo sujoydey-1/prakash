@@ -31,6 +31,13 @@ const RATE_MAX_REQUESTS = 5;
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  if (rateLimitMap.size > 500) {
+    for (const [key, times] of rateLimitMap.entries()) {
+      const fresh = times.filter((t) => now - t < RATE_WINDOW_MS);
+      if (fresh.length === 0) rateLimitMap.delete(key);
+      else rateLimitMap.set(key, fresh);
+    }
+  }
   const timestamps = (rateLimitMap.get(ip) || []).filter(
     (t) => now - t < RATE_WINDOW_MS
   );
@@ -104,6 +111,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const safeName = parsed.data.fullName.replace(/[\r\n]+/g, " ").trim();
+    const safeOrganisation = parsed.data.organisation
+      .replace(/[\r\n]+/g, " ")
+      .trim();
+
     const emailResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -114,11 +126,11 @@ export async function POST(request: NextRequest) {
         from: `Website Inquiry <${fromEmail}>`,
         to: [toEmail],
         reply_to: parsed.data.email,
-        subject: `[${parsed.data.areaOfInterest}] New Inquiry from ${parsed.data.fullName}`,
+        subject: `[${parsed.data.areaOfInterest}] New Inquiry from ${safeName}`,
         text: [
-          `Name: ${parsed.data.fullName}`,
+          `Name: ${safeName}`,
           `Email: ${parsed.data.email}`,
-          `Organisation: ${parsed.data.organisation || "Not specified"}`,
+          `Organisation: ${safeOrganisation || "Not specified"}`,
           `Area of Interest: ${parsed.data.areaOfInterest}`,
           "",
           "Message:",

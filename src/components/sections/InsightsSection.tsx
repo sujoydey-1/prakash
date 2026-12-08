@@ -16,19 +16,19 @@ export function InsightsSection() {
   return (
     <section
       id="insights"
-      className="relative bg-[#F2EEE6] py-24 text-[#111111] lg:py-32"
+      className="pn-section relative bg-[#F2EEE6] text-[#111111]"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="pn-container">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#5B21B6]">
+            <p className="pn-eyebrow inline-flex items-center gap-2.5 text-[#5B21B6]">
               <span className="h-[1px] w-6 bg-[#8B5CF6]" aria-hidden="true" />
               {INSIGHTS_HEADER.label}
             </p>
-            <h2 className="mt-4 font-editorial text-4xl font-medium leading-[1.08] sm:text-5xl">
+            <h2 className="pn-section-title mt-3 text-[#111111]">
               {INSIGHTS_HEADER.heading}
             </h2>
-            <p className="mt-4 text-base text-[#4A4A52]">
+            <p className="pn-body mt-3 text-[#4A4A52]">
               {INSIGHTS_HEADER.subheading}
             </p>
           </div>
@@ -36,27 +36,27 @@ export function InsightsSection() {
           <Link
             href="/insights"
             prefetch={false}
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#5B21B6] hover:text-[#111111]"
+            className="pn-btn-label inline-flex items-center gap-2 text-[#5B21B6] hover:text-[#111111]"
           >
             <span>All Insights</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
           {PUBLISHED_ARTICLES.map((article) => (
             <article
               key={article.slug}
-              className="flex flex-col justify-between border border-[#111111]/12 bg-white p-7 transition-colors hover:border-[#8B5CF6]"
+              className="flex flex-col justify-between border border-[#111111]/12 bg-white p-6 transition-colors hover:border-[#8B5CF6]"
             >
               <div>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5B21B6]">
+                <span className="pn-eyebrow text-[#5B21B6]">
                   {article.category}
                 </span>
-                <h3 className="mt-3 font-editorial text-2xl font-medium leading-snug text-[#111111]">
+                <h3 className="pn-card-title mt-3 text-[#111111]">
                   {article.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#4A4A52]">
+                <p className="pn-body-sm mt-3 text-[#4A4A52]">
                   {article.excerpt}
                 </p>
               </div>

@@ -6,19 +6,53 @@ export interface NavItem {
   id: string;
 }
 
+export interface SocialProfileItem {
+  id: "linkedin" | "youtube" | "instagram";
+  name: string;
+  footerLabel: string;
+  href: string;
+  ariaLabel: string;
+}
+
+export const SOCIAL_PROFILES: readonly SocialProfileItem[] = [
+  {
+    id: "linkedin",
+    name: "LinkedIn",
+    footerLabel: "LinkedIn Profile",
+    href: "https://www.linkedin.com/in/prakash-nimbalkar/",
+    ariaLabel: "Open Prakash Nimbalkar's LinkedIn profile in a new tab",
+  },
+  {
+    id: "youtube",
+    name: "YouTube",
+    footerLabel: "YouTube Channel",
+    href: "https://www.youtube.com/@startupintellect",
+    ariaLabel: "Open Prakash Nimbalkar's Startup Intellect YouTube channel in a new tab",
+  },
+  {
+    id: "instagram",
+    name: "Instagram",
+    footerLabel: "Instagram",
+    href: "https://www.instagram.com/nimbalprakash/",
+    ariaLabel: "Open Prakash Nimbalkar's Instagram profile in a new tab",
+  },
+] as const;
+
 export const SITE_CONFIG = {
   name: "Prakash Nimbalkar",
   shortName: "PN",
   title: "Prakash Nimbalkar | Business Coach, Startup Mentor & GTM Advisor",
   description:
-    "Prakash Nimbalkar is a business coach, startup mentor and strategic advisor with over 25 years of corporate experience and more than 1,000 startups mentored, helping founders acquire customers, develop go-to-market strategies and build sustainable revenue.",
+    "Prakash Nimbalkar is a business coach, startup mentor, strategic advisor, and Certified Independent Director (IICA) with over 25 years of corporate experience and more than 1,000 startups mentored.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://prakashnimbalkar.com",
   locale: "en_IN",
   location: "Bengaluru, India",
   email: "prakashnimbal@gmail.com",
   links: {
     topmate: "https://topmate.io/prakash_nimbalkar/",
-    linkedin: "https://www.linkedin.com/in/prakash-nimbalkar/",
+    linkedin: SOCIAL_PROFILES[0].href,
+    youtube: SOCIAL_PROFILES[1].href,
+    instagram: SOCIAL_PROFILES[2].href,
   },
   seoKeywords: [
     "Prakash Nimbalkar",
@@ -30,6 +64,9 @@ export const SITE_CONFIG = {
     "Startup Revenue Strategy",
     "SME Business Growth",
     "Customer Acquisition Strategy",
+    "Certified Independent Director",
+    "Independent Directors Databank",
+    "Indian Institute of Corporate Affairs",
   ],
   /**
    * Feature flags for sections that require verified/approved content

@@ -22,9 +22,6 @@ function walkFiles(dir) {
 
 const FORBIDDEN_PATTERNS = [
   { label: "Akar Infomedia", regex: /\bakar(?:\s+infomedia(?:\s+pvt\.?\s*ltd\.?)?)?\b/i },
-  { label: "IICA", regex: /\biica\b/i },
-  { label: "Indian Institute of Corporate Affairs", regex: /indian\s+institute\s+of\s+corporate\s+affairs/i },
-  { label: "Certified Independent Director", regex: /certified\s+independent\s+director/i },
   { label: "Aurone Ventures", regex: /\baurone(?:\s+ventures)?\b/i },
   { label: "Aasabie", regex: /\baasabi[ea]?\b/i },
 ];
@@ -79,17 +76,57 @@ test("Generated production HTML preserves approved stats, institutions, and excl
   assert.deepEqual(violations, [], `Built HTML contains prohibited content:\n${violations.join("\n")}`);
 
   const indexHtml = fs.readFileSync(path.join(appBuildDir, "index.html"), "utf8");
+  assert.ok(
+    !/https?:\/\/localhost:\d+/i.test(indexHtml),
+    "Built index.html must not contain hardcoded localhost URLs"
+  );
+  for (const outdatedPhrase of [
+    "Competitive Positioning",
+    "Customer Acquisition Planning",
+    "Channel Marketing",
+  ]) {
+    assert.ok(
+      !indexHtml.includes(outdatedPhrase),
+      `Built index.html must not contain superseded service term "${outdatedPhrase}"`
+    );
+  }
   for (const required of [
     "1,000+",
     "25+",
     "10+",
+    "Go-To-Market, Marketing &amp; Branding",
+    "Building the Foundation in the Middle East.",
+    "Empowering Founders. Building Businesses.",
     "Mount Carmel College",
     "Ramaiah Institute of Management",
     "CMS Business School",
     "Alliance University",
     "MBA ESG",
     "University of Kashmir",
+    "Indian Institute of Corporate Affairs",
+    "Certified Independent Director",
+    "July 2026 – Present",
+    "https://www.linkedin.com/in/prakash-nimbalkar/",
+    "https://www.youtube.com/@startupintellect",
+    "https://www.instagram.com/nimbalprakash/",
   ]) {
     assert.ok(indexHtml.includes(required), `Built index.html must include "${required}"`);
   }
+  const expertiseSrc = fs.readFileSync(path.join(ROOT, "src/data/expertise.ts"), "utf8");
+  for (const serviceTerm of [
+    "Competition Analysis",
+    "Customer Acquisition Strategy",
+    "Channel Development",
+    "Business Diversification Strategy",
+  ]) {
+    assert.ok(expertiseSrc.includes(serviceTerm), `expertise.ts must include "${serviceTerm}"`);
+  }
+  assert.ok(
+    /Supported Geberit(&#x27;|')s launch in India/i.test(indexHtml),
+    "Built index.html must include Geberit's launch in India contribution"
+  );
+  assert.ok(
+    fs.existsSync(path.join(ROOT, "public/logos/iica.webp")),
+    "Official IICA logo public/logos/iica.webp must exist"
+  );
 });

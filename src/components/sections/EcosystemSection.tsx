@@ -50,25 +50,25 @@ export function EcosystemSection() {
     <section
       id="ecosystem"
       aria-labelledby="ecosystem-experience-heading"
-      className="relative overflow-x-clip border-b border-[#2A2A2E] bg-[#0B0B0D] py-12 md:py-14"
+      className="pn-section-compact relative overflow-x-clip border-b border-[#2A2A2E] bg-[#0B0B0D]"
     >
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-12">
+      <div className="pn-container">
         <Reveal>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-[#A78BFA]">
+              <p className="pn-eyebrow inline-flex items-center gap-2.5 text-[#A78BFA]">
                 <span className="h-[1px] w-6 bg-[#8B5CF6]" aria-hidden="true" />
                 Ecosystem Recognition
               </p>
               <h2
                 id="ecosystem-experience-heading"
-                className="mt-2 font-editorial text-2xl font-medium tracking-tight text-[#F5F1E8] sm:text-[1.75rem]"
+                className="pn-subsection-title mt-2 text-[#F5F1E8]"
               >
                 Experience Across Leading Entrepreneurship Ecosystems
               </h2>
             </div>
 
-            <p className="text-xs text-[#BDB7AE]">
+            <p className="pn-caption text-[#BDB7AE]">
               Verified startup mentoring, incubation &amp; ecosystem programmes
             </p>
           </div>
@@ -76,7 +76,7 @@ export function EcosystemSection() {
       </div>
 
       {/* Full-Bleed Viewport-Width Cinematic Logo Marquee */}
-      <div className="mt-7 w-full">
+      <div className="mt-6 w-full">
         <CinematicLogoMarquee
           rows={ECOSYSTEM_ROWS}
           ariaLabel="Entrepreneurship ecosystem organisations associated with Prakash Nimbalkar"

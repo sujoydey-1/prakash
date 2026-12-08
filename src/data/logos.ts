@@ -48,6 +48,12 @@ export const ORGANISATION_LOGOS: Record<string, OrganisationLogoAsset> = {
     alt: "Ministry of Electronics and Information Technology official logo",
     surface: "light",
   },
+  "Wadhwani Foundation": {
+    name: "Wadhwani Foundation",
+    logoSrc: "/logos/wadhwani-foundation.webp",
+    alt: "Wadhwani Foundation official logo",
+    surface: "light",
+  },
   "UnLtd India": {
     name: "UnLtd India",
     logoSrc: "/logos/unltd-india.webp",
@@ -112,6 +118,12 @@ export const ORGANISATION_LOGOS: Record<string, OrganisationLogoAsset> = {
     name: "University of Kashmir",
     logoSrc: "/logos/university-of-kashmir.png",
     alt: "University of Kashmir official logo",
+    surface: "light",
+  },
+  "Indian Institute of Corporate Affairs": {
+    name: "Indian Institute of Corporate Affairs",
+    logoSrc: "/logos/iica.webp",
+    alt: "Indian Institute of Corporate Affairs (IICA) official logo",
     surface: "light",
   },
 };
