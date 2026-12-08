@@ -37,14 +37,15 @@ export const LEADERSHIP_CONTRIBUTIONS: LeadershipContribution[] = [
   {
     slug: "geberit-india",
     organisation: "Geberit India",
-    roleTitle: "Market Development & Distribution Leadership",
-    headline: "Building a National Presence.",
+    roleTitle: "Corporate Marketing & Business Development",
+    headline: "Supporting Geberit's Entry into the Indian Market.",
     narrative:
-      "Supported Geberit's launch in India and contributed to marketing leadership, brand development, nationwide distribution expansion and the launch of Geberit Alpha.",
+      "Supported Geberit's launch in India through strategic marketing, brand development, channel expansion and distribution network development, contributing to the company's market presence and business growth.",
     highlights: [
-      "Supported Geberit's launch in India.",
+      "Support for Geberit's launch in India.",
       "Nationwide distribution network of 350+ dealers.",
-      "Contribution to the launch of Geberit Alpha.",
+      "Strategic marketing and brand development.",
+      "Channel development and market expansion.",
     ],
     metrics: [
       {
@@ -53,9 +54,8 @@ export const LEADERSHIP_CONTRIBUTIONS: LeadershipContribution[] = [
         sublabel: "National distribution footprint",
       },
       {
-        value: "Geberit Alpha",
-        label: "Key Product Launch",
-        sublabel: "Go-to-market & brand expansion",
+        value: "India Market Entry",
+        label: "Launch & Business Development Support",
       },
     ],
     logo: {
@@ -63,7 +63,7 @@ export const LEADERSHIP_CONTRIBUTIONS: LeadershipContribution[] = [
       alt: "Geberit India official logo",
       surface: "light",
     },
-    focusTag: "Corporate Marketing & Distribution",
+    focusTag: "Corporate Marketing & Business Development",
     published: true,
   },
   {

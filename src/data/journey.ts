@@ -53,7 +53,7 @@ export const JOURNEY_ENTRIES: JourneyEntry[] = [
     period: "2008 – 2017",
     title: "Corporate Leadership & Business Growth.",
     description:
-      "Contributed to marketing leadership, brand development, national distribution expansion and channel capability building, including support for Geberit's launch in India.",
+      "Contributed to corporate marketing, brand development, nationwide distribution expansion and channel capability building, including supporting Geberit's launch and market development in India.",
     organisations: [
       {
         name: "Geberit India",

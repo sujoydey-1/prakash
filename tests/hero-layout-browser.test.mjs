@@ -321,7 +321,10 @@ async function inspectHeroGeometry(cdp) {
         const noYearsInCards = !/1996|2000|2008|2017|Present/i.test(gridTxt);
         const noChapters = !/Chapter 0[1-4]|View Milestones|Hide Milestones|Concurrent Engagements/i.test(j.textContent || '');
         const hasMiddleEast = gridTxt.includes('Building the Foundation in the Middle East.') && gridTxt.includes('Best Advertising');
-        const hasGeberitLaunch = /Geberit(?:'|’)?s launch in India/i.test(gridTxt);
+        const hasGeberitLaunch = /supporting Geberit(?:'|’)?s launch and market development in India/i.test(gridTxt);
+        const impactTxt = document.querySelector('#impact')?.textContent || '';
+        const noGeberitAlpha = !/geberit\s+alpha/i.test(impactTxt + ' ' + gridTxt);
+        const hasIndiaMarketEntry = impactTxt.includes('India Market Entry') && impactTxt.includes('Launch & Business Development Support');
         const hasEmpowering = gridTxt.includes('Empowering Founders. Building Businesses.');
         const hasIica = (j.textContent || '').includes('Indian Institute of Corporate Affairs') && (j.textContent || '').includes('July 2026');
         const rects = cards.map((c) => c.getBoundingClientRect());
@@ -341,7 +344,7 @@ async function inspectHeroGeometry(cdp) {
           card0Imgs.length === 3 &&
           cards[1].querySelectorAll('img').length === 2 &&
           cards[2].querySelectorAll('img').length === 4;
-        return noYearsInCards && noChapters && hasMiddleEast && hasGeberitLaunch && hasEmpowering && hasIica && desktopRowOk && card0SingleRowDesktop && logoCountOk && j.querySelectorAll('button').length === 0;
+        return noYearsInCards && noChapters && hasMiddleEast && hasGeberitLaunch && hasEmpowering && hasIica && noGeberitAlpha && hasIndiaMarketEntry && desktopRowOk && card0SingleRowDesktop && logoCountOk && j.querySelectorAll('button').length === 0;
       })(),
       contactAndFooterCleanOk: (() => {
         const contact = document.querySelector('#contact');

@@ -24,6 +24,7 @@ const FORBIDDEN_PATTERNS = [
   { label: "Akar Infomedia", regex: /\bakar(?:\s+infomedia(?:\s+pvt\.?\s*ltd\.?)?)?\b/i },
   { label: "Aurone Ventures", regex: /\baurone(?:\s+ventures)?\b/i },
   { label: "Aasabie", regex: /\baasabi[ea]?\b/i },
+  { label: "Geberit Alpha", regex: /\bgeberit\s+alpha\b/i },
 ];
 
 const OUTDATED_STAT_PATTERNS = [
@@ -122,8 +123,17 @@ test("Generated production HTML preserves approved stats, institutions, and excl
     assert.ok(expertiseSrc.includes(serviceTerm), `expertise.ts must include "${serviceTerm}"`);
   }
   assert.ok(
-    /Supported Geberit(&#x27;|')s launch in India/i.test(indexHtml),
-    "Built index.html must include Geberit's launch in India contribution"
+    /Supporting Geberit(&#x27;|')s Entry into the Indian Market\./i.test(indexHtml),
+    "Built index.html must include updated Geberit India Leadership heading"
+  );
+  assert.ok(
+    indexHtml.includes("India Market Entry") &&
+      indexHtml.includes("Launch &amp; Business Development Support"),
+    "Built index.html must include India Market Entry and Launch & Business Development Support metric"
+  );
+  assert.ok(
+    /supporting Geberit(&#x27;|')s launch and market development in India\./i.test(indexHtml),
+    "Built index.html must include updated Geberit India Professional Journey description"
   );
   assert.ok(
     fs.existsSync(path.join(ROOT, "public/logos/iica.webp")),
