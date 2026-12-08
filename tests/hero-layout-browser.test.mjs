@@ -107,6 +107,8 @@ async function inspectHeroGeometry(cdp) {
   return cdp.evalExpr(`(() => {
     const grid = document.querySelector('[data-testid="hero-two-col-grid"]');
     const copy = document.querySelector('#home [data-hero-copy]');
+    const intro = document.querySelector('#home [data-hero-intro]');
+    const follow = document.querySelector('#home [data-hero-follow]');
     const portrait = document.querySelector('#home [data-hero-portrait]');
     const h1 = document.querySelector('#home h1');
     const header = document.querySelector('header');
@@ -115,9 +117,12 @@ async function inspectHeroGeometry(cdp) {
     const gridStyle = grid ? getComputedStyle(grid) : null;
     const gRect = grid ? grid.getBoundingClientRect() : null;
     const cRect = copy ? copy.getBoundingClientRect() : null;
+    const iRect = intro ? intro.getBoundingClientRect() : null;
+    const fRect = follow ? follow.getBoundingClientRect() : null;
     const pRect = portrait ? portrait.getBoundingClientRect() : null;
     const crRect = cred ? cred.getBoundingClientRect() : null;
     const hRect = header ? header.getBoundingClientRect() : null;
+    const h1Rect = h1 ? h1.getBoundingClientRect() : null;
     return {
       innerWidth: window.innerWidth,
       overflow: document.documentElement.scrollWidth > window.innerWidth,
@@ -125,11 +130,15 @@ async function inspectHeroGeometry(cdp) {
       display: gridStyle ? gridStyle.display : null,
       gridTemplateColumns: gridStyle ? gridStyle.gridTemplateColumns : null,
       copyRect: cRect ? { left: Math.round(cRect.left), right: Math.round(cRect.right), top: Math.round(cRect.top), bottom: Math.round(cRect.bottom), width: Math.round(cRect.width) } : null,
-      portraitRect: pRect ? { left: Math.round(pRect.left), right: Math.round(pRect.right), top: Math.round(pRect.top), bottom: Math.round(pRect.bottom), width: Math.round(pRect.width) } : null,
+      introRect: iRect ? { left: Math.round(iRect.left), right: Math.round(iRect.right), top: Math.round(iRect.top), bottom: Math.round(iRect.bottom), width: Math.round(iRect.width) } : null,
+      followRect: fRect ? { left: Math.round(fRect.left), right: Math.round(fRect.right), top: Math.round(fRect.top), bottom: Math.round(fRect.bottom), width: Math.round(fRect.width) } : null,
+      portraitRect: pRect ? { left: Math.round(pRect.left), right: Math.round(pRect.right), top: Math.round(pRect.top), bottom: Math.round(pRect.bottom), width: Math.round(pRect.width), height: Math.round(pRect.height) } : null,
+      gridRect: gRect ? { top: Math.round(gRect.top), bottom: Math.round(gRect.bottom) } : null,
       credRect: crRect ? { top: Math.round(crRect.top), bottom: Math.round(crRect.bottom) } : null,
       headerBottom: hRect ? Math.round(hRect.bottom) : 0,
       gridTop: gRect ? Math.round(gRect.top) : 0,
-      h1Overflow: h1 && copy ? h1.scrollWidth > copy.clientWidth + 2 : false,
+      h1Overflow: Boolean(h1 && iRect && h1.scrollWidth > iRect.width + 2),
+      h1FontSize: h1 ? parseFloat(getComputedStyle(h1).fontSize) : 0,
       imgLoaded: Boolean(img && img.complete && img.naturalWidth > 0),
       navVisible: Boolean(header?.querySelector('nav[aria-label="Primary navigation"]') && getComputedStyle(header.querySelector('nav[aria-label="Primary navigation"]')).display !== 'none'),
       hamburgerHidden: Boolean(header?.querySelector('button[aria-controls="mobile-navigation-drawer"]') && getComputedStyle(header.querySelector('button[aria-controls="mobile-navigation-drawer"]')).display === 'none'),
@@ -347,14 +356,27 @@ const TWO_COLUMN_VIEWPORTS = [
   { name: "1440x900", width: 1440, height: 900 },
   { name: "1366x768", width: 1366, height: 768 },
   { name: "1280x800", width: 1280, height: 800 },
+  { name: "1024x1366", width: 1024, height: 1366 },
   { name: "1024x768", width: 1024, height: 768 },
   { name: "960x720-zoom150", width: 960, height: 720 },
+  { name: "834x1194", width: 834, height: 1194 },
+  { name: "820x1180", width: 820, height: 1180 },
   { name: "768x1024", width: 768, height: 1024 },
 ];
 
+const COMPACT_TABLET_VIEWPORTS = [
+  { name: "960x600-landscape", width: 960, height: 600 },
+  { name: "600x960-portrait", width: 600, height: 960 },
+];
+
 const MOBILE_VIEWPORTS = [
+  { name: "430x932", width: 430, height: 932 },
+  { name: "412x915", width: 412, height: 915 },
+  { name: "393x852", width: 393, height: 852 },
   { name: "390x844", width: 390, height: 844 },
+  { name: "375x812", width: 375, height: 812 },
   { name: "360x800", width: 360, height: 800 },
+  { name: "320x568", width: 320, height: 568 },
 ];
 
 test("Desktop & tablet hero permanently keeps copy left and photograph right side-by-side inside one grid", async () => {
@@ -429,8 +451,41 @@ test("Desktop & tablet hero permanently keeps copy left and photograph right sid
   });
 });
 
-test("Mobile hero stacks text first, photograph second, and statistics below across viewports and resizes", async () => {
+test("Mobile & compact tablet hero keeps intro text left, portrait right, and clean overflow-free sections across viewports", async () => {
   await withChromePage(9256, async (cdp) => {
+    for (const vp of COMPACT_TABLET_VIEWPORTS) {
+      await cdp.send("Emulation.setDeviceMetricsOverride", {
+        width: vp.width,
+        height: vp.height,
+        deviceScaleFactor: 2,
+        mobile: false,
+      });
+      await cdp.send("Page.navigate", { url: `${BASE_URL}/` });
+      await sleep(2650);
+
+      const g = await inspectHeroGeometry(cdp);
+      assert.equal(g.overflow, false, `${vp.name} horizontal overflow`);
+      assert.equal(g.sameParent, true);
+      assert.equal(g.display, "grid");
+      assert.equal(g.imgLoaded, true);
+      assert.equal(g.h1Overflow, false, `${vp.name} h1 must not overflow`);
+      assert.ok(
+        g.introRect.right < g.portraitRect.left,
+        `${vp.name}: hero intro (${g.introRect.right}) must sit strictly left of portrait (${g.portraitRect.left})`
+      );
+      assert.ok(
+        g.portraitRect.top < g.introRect.bottom && g.introRect.top < g.portraitRect.bottom,
+        `${vp.name}: hero intro and portrait must sit side-by-side in the same visual row`
+      );
+      assert.ok(
+        g.credRect.top >= g.gridRect.bottom - 1,
+        `${vp.name}: statistics (${g.credRect.top}) must appear below two-column hero grid (${g.gridRect.bottom})`
+      );
+      assert.equal(g.aboutTwoCol, true, `${vp.name}: About section should stay balanced side-by-side at >=600px`);
+      assert.equal(g.challengesGridOk, true, `${vp.name}: Founder Challenges must render uniform 2x3 grid`);
+      assert.equal(g.impactCtasOk, true, `${vp.name}: Impact CTAs must keep >=44px touch height`);
+    }
+
     for (const vp of MOBILE_VIEWPORTS) {
       await cdp.send("Emulation.setDeviceMetricsOverride", {
         width: vp.width,
@@ -444,15 +499,29 @@ test("Mobile hero stacks text first, photograph second, and statistics below acr
       const g = await inspectHeroGeometry(cdp);
       assert.equal(g.overflow, false, `${vp.name} mobile horizontal overflow`);
       assert.equal(g.sameParent, true);
+      assert.equal(g.display, "grid");
       assert.equal(g.imgLoaded, true);
+      assert.equal(g.h1Overflow, false, `${vp.name} h1 must not overflow left track`);
       assert.equal(g.impactCtasOk, true, `${vp.name}: mobile Impact CTAs must keep >=44px touch height and equal widths`);
       assert.ok(
-        g.portraitRect.top >= g.copyRect.bottom - 1,
-        `${vp.name}: portrait (${g.portraitRect.top}) must stack cleanly below text (${g.copyRect.bottom})`
+        g.portraitRect.width >= 100 && g.portraitRect.width <= 176,
+        `${vp.name}: mobile hero portrait width (${g.portraitRect.width}px) should stay compact on the right`
       );
       assert.ok(
-        g.credRect.top >= g.portraitRect.bottom - 1,
-        `${vp.name}: statistics (${g.credRect.top}) must stack cleanly below portrait (${g.portraitRect.bottom})`
+        g.introRect.right < g.portraitRect.left,
+        `${vp.name}: intro (${g.introRect.right}) must sit strictly left of portrait (${g.portraitRect.left})`
+      );
+      assert.ok(
+        g.portraitRect.top < g.introRect.bottom && g.introRect.top < g.portraitRect.bottom,
+        `${vp.name}: intro and portrait must align on the same horizontal band on mobile`
+      );
+      assert.ok(
+        g.followRect.top >= Math.min(g.introRect.bottom, g.portraitRect.bottom) - 4,
+        `${vp.name}: secondary hero paragraph/CTA (${g.followRect.top}) must sit cleanly beneath intro+portrait row`
+      );
+      assert.ok(
+        g.credRect.top >= g.gridRect.bottom - 1,
+        `${vp.name}: statistics (${g.credRect.top}) must sit cleanly below complete hero grid (${g.gridRect.bottom})`
       );
     }
 

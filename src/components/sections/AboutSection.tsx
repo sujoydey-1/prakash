@@ -18,23 +18,23 @@ export function AboutSection() {
       className="pn-section relative bg-[#F2EEE6] text-[#111111]"
     >
       <div className="pn-container">
-        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] md:items-start md:gap-9 lg:items-center lg:gap-12">
-          {/* Left (~42% desktop): Authentic Workshop Mentoring Portrait */}
+        <div className="grid grid-cols-1 items-center gap-6 min-[600px]:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] min-[600px]:items-start min-[600px]:gap-7 md:gap-9 lg:items-center lg:gap-12">
+          {/* Left (~42% desktop & tablet): Authentic Workshop Mentoring Portrait */}
           <div className="min-w-0">
             <Reveal>
-              <figure className="mx-auto w-full max-w-[300px] overflow-hidden border border-[#111111]/15 bg-[#0F0F10] shadow-[0_20px_50px_-20px_rgba(5,5,5,0.22)] md:mx-0 md:max-w-[335px] lg:max-w-[360px]">
+              <figure className="mx-auto w-full max-w-[235px] overflow-hidden border border-[#111111]/15 bg-[#0F0F10] shadow-[0_20px_50px_-20px_rgba(5,5,5,0.22)] sm:max-w-[270px] min-[600px]:mx-0 md:max-w-[335px] lg:max-w-[360px]">
                 <div className="relative aspect-[1001/1080] max-h-[375px] w-full overflow-hidden">
                   <Image
                     src={ABOUT_CONTENT.image.src}
                     alt={ABOUT_CONTENT.image.alt}
                     fill
                     loading="lazy"
-                    sizes="(min-width: 1024px) 360px, (min-width: 768px) 335px, 300px"
+                    sizes="(min-width: 1024px) 360px, (min-width: 768px) 335px, (min-width: 600px) 240px, 235px"
                     className="object-cover object-top"
                   />
                 </div>
               </figure>
-              <p className="pn-caption mx-auto mt-3 max-w-[300px] text-[#4A4A52] md:mx-0 md:max-w-[335px] lg:max-w-[360px]">
+              <p className="pn-caption mx-auto mt-3 max-w-[235px] text-[#4A4A52] sm:max-w-[270px] min-[600px]:mx-0 md:max-w-[335px] lg:max-w-[360px]">
                 {ABOUT_CONTENT.image.caption}
               </p>
             </Reveal>

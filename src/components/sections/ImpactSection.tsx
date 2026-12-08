@@ -21,7 +21,7 @@ function ContributionVisual({
     return (
       <PerspectiveTiltCard maxTiltDeg={2.2} className="group">
         <div className="overflow-hidden rounded-[14px] border border-black/10 bg-[#0F0F10] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.28)] transition-shadow duration-500 group-hover:shadow-[0_22px_48px_-20px_rgba(0,0,0,0.34)]">
-          <div className="relative h-[230px] w-full overflow-hidden bg-[#151517] md:h-[250px] lg:h-[270px]">
+          <div className="relative h-[196px] w-full overflow-hidden bg-[#151517] sm:h-[225px] md:h-[250px] lg:h-[270px]">
             <Image
               src={item.image.src}
               alt={item.image.alt}
@@ -40,7 +40,7 @@ function ContributionVisual({
   return (
     <PerspectiveTiltCard maxTiltDeg={2.2} className="group">
       <div className="overflow-hidden rounded-[14px] border border-black/12 bg-white shadow-[0_18px_40px_-24px_rgba(0,0,0,0.18)] transition-shadow duration-500 group-hover:shadow-[0_22px_48px_-20px_rgba(0,0,0,0.24)]">
-        <div className="relative flex h-[190px] w-full flex-col justify-between bg-gradient-to-br from-[#FFFFFF] via-[#FAF8F4] to-[#F3EFE6] px-6 py-5 md:h-[205px]">
+        <div className="relative flex h-[144px] w-full flex-col justify-between bg-gradient-to-br from-[#FFFFFF] via-[#FAF8F4] to-[#F3EFE6] px-5 py-4 sm:h-[176px] sm:px-6 sm:py-5 md:h-[205px]">
           <div className="flex items-center justify-between gap-4">
             <span className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-[#6E6A63]">
               {item.focusTag}
@@ -174,7 +174,7 @@ export function ImpactSection() {
                       )}
 
                       {item.metrics.length > 0 && (
-                        <div className="mt-4 grid grid-cols-1 gap-3 border-t border-black/10 pt-4 sm:grid-cols-2">
+                        <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-black/10 pt-4 min-[380px]:grid-cols-2 sm:gap-3">
                           {item.metrics.map((metric) => (
                             <div
                               key={`${item.slug}-${metric.label}`}

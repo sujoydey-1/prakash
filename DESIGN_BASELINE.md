@@ -41,14 +41,15 @@
 - **Sticky Header:** `~66px` tall desktop (`md:` `768px+` shows full horizontal nav links + `Work With Me` CTA; `< 768px` uses compact mobile trigger drawer).
 - **Breakpoints Verified Across Operating Systems (`macOS` / `Windows` / `Tablet` / `Mobile`):**
   - `>= 1024px` (`lg:`): Desktop / laptop (`3840×2160`, `1920×1080`, `1440×900`, `1366×768`, `1280×800`, `1024×768`). Uses CSS viewport width — never physical DPI or `zoom` hacks.
-  - `768px–1023px` (`md:`): Tablet (`768×1024`, `960×720` scaled). Keeps Hero 2-col, About 2-col, Challenges 2×3, Expertise 2×2, Impact alternating rows, Journey 2+1 balanced grid, Contact 2-col, Footer 3-col.
-  - `< 768px`: Mobile (`390×844`, `360×800`). Natural single-column vertical stack with zero horizontal overflow (`scrollWidth <= innerWidth`).
+  - `768px–1023px` (`md:`): Tablet (`768×1024`, `820×1180`, `834×1194`, `960×720` scaled). Keeps Hero 2-col, About 2-col, Challenges 2×3, Expertise 2×2, Impact alternating rows, Journey 2+1 balanced grid, Contact 2-col, Footer 3-col.
+  - `560px–767px`: Compact Tablet (`600×960`). Keeps Hero 2-col (full copy left + `235px` portrait right), About 2-col, Challenges 2×3, Moments 2-col, Footer 2-col Navigation + Connect, compact mobile drawer trigger (`>= 44×44px`).
+  - `< 560px`: Mobile (`320×568` through `430×932`). Hero keeps two-column Intro (left) + cropped portrait (`<= 168px`, right) with secondary paragraph & CTA spanning cleanly below; Credibility strip renders 3 compact columns (`360px+`); Founder Challenges renders 2×3 (`360px+`, single column `< 360px`); zero horizontal overflow (`scrollWidth <= innerWidth`).
 
 ---
 
 ## 4. Section Layout & Component Locks
 1. **`SignatureIntro` (`src/components/intro/SignatureIntro.tsx`, `src/config/intro.config.ts`)**: Persistent root mount (`INTRO_ENABLED = true`, `INTRO_REPLAY_ON_REFRESH = true`), ivory background, `STRATEGY · EXECUTION · GROWTH` marquee, `00% -> 100%` capsule expansion, `WELCOME` reveal, `Skip Intro` / `Escape`, `prefers-reduced-motion`.
-2. **Hero (`#home`)**: Static `[data-testid="hero-two-col-grid"]` (`md:grid-cols-[minmax(0,1.38fr)_minmax(0,1fr)]`), copy left, `/images/prakash-hero-final.webp` (`3:4`, `455px` desktop height) right; `#credibility` strip (`1,000+`, `25+`, `10+`) below.
+2. **Hero (`#home`)**: Static `[data-testid="hero-two-col-grid"]` (`grid-cols-[minmax(0,1.42fr)_minmax(0,1fr)]` on mobile -> `min-[560px]:grid-cols-[minmax(0,1.38fr)_minmax(0,1fr)]` on tablet/desktop), introductory copy left and `/images/prakash-hero-final.webp` (`3:4`, `<= 168px` wide mobile, `235px` compact tablet, `455px` desktop height) right across all viewports; `#credibility` strip (`1,000+`, `25+`, `10+`) below.
 3. **Ecosystem (`#ecosystem`) & University Affiliations (`#university-affiliations`)**: Full-width single-line RTL `CinematicLogoMarquee`, auto-start, CSS `@media (hover: hover) and (pointer: fine)` hover-to-pause & resume-on-leave, zero visible playback buttons (`sr-only` focus button only), 6 institutions preserved without unconfirmed MBA ESG campus location.
 4. **About (`#about`)**: Left portrait (`/images/prakash-about-portrait.webp`, `375px` desktop height) beside biography, `CONNECT & EXPLORE` single-row social buttons (LinkedIn, YouTube, Instagram — `42px` height), signature, and `#journey` CTA (`44px` height).
 5. **Founder Challenges (`#challenges`)**: Vertically balanced left heading beside uniform `2 × 3` grid (`sm:grid-cols-2 sm:auto-rows-fr`) in logical growth sequence `01–06`.

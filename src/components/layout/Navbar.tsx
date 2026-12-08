@@ -181,7 +181,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center border border-[#2A2A2E] bg-[#151517] text-[#F5F1E8] transition-colors hover:border-[#8B5CF6] md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center border border-[#2A2A2E] bg-[#151517] text-[#F5F1E8] transition-colors hover:border-[#8B5CF6] sm:h-10 sm:w-10 md:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
