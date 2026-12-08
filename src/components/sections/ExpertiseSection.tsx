@@ -62,16 +62,19 @@ function ServiceDetailsContent({
           </span>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex shrink-0 items-center gap-3 sm:gap-4">
           <a
             href="#contact"
             onClick={(e) => {
               onEnquire(area.contactCategory);
               scrollToSection(e, "contact");
             }}
-            className="pn-btn-label inline-flex min-h-[34px] items-center gap-1.5 text-[#F5F1E8] transition-colors duration-200 hover:text-[#A78BFA]"
+            className="pn-btn-label inline-flex min-h-[34px] items-center gap-1.5 whitespace-nowrap text-[#F5F1E8] transition-colors duration-200 hover:text-[#A78BFA]"
           >
-            <span>Enquire About {area.title}</span>
+            <span>
+              Enquire
+              <span className="hidden sm:inline"> About {area.title}</span>
+            </span>
             <ArrowUpRight className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
           </a>
 
@@ -79,7 +82,7 @@ function ServiceDetailsContent({
             type="button"
             onClick={onClose}
             aria-label={`Close ${area.title} services`}
-            className="inline-flex h-8 w-8 items-center justify-center border border-[#2A2A2E] bg-[#0F0F10] text-[#BDB7AE] transition-colors duration-200 hover:border-[#8B5CF6] hover:text-[#F5F1E8]"
+            className="inline-flex h-9 w-9 items-center justify-center border border-[#2A2A2E] bg-[#0F0F10] text-[#BDB7AE] transition-colors duration-200 hover:border-[#8B5CF6] hover:text-[#F5F1E8] sm:h-8 sm:w-8"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>

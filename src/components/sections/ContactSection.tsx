@@ -197,7 +197,7 @@ export function ContactSection() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="border border-[#2A2A2E] bg-[#151517] p-6 sm:p-[26px]"
+              className="border border-[#2A2A2E] bg-[#151517] p-5 sm:p-[26px]"
             >
               <h3 className="pn-subsection-title text-[#F5F1E8]">
                 Send a Direct Inquiry

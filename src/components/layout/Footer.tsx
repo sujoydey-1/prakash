@@ -30,9 +30,9 @@ export function Footer() {
   return (
     <footer className="border-t border-[#2A2A2E] bg-[#050505] text-[#F5F1E8]">
       <div className="pn-container pt-10 pb-7 lg:pt-11 lg:pb-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 min-[560px]:grid-cols-2 md:grid-cols-12 md:gap-8 lg:gap-12">
           {/* Column One: Wordmark & Concise Professional Identity */}
-          <div className="min-w-0 md:col-span-5">
+          <div className="min-w-0 min-[560px]:col-span-2 md:col-span-5">
             <p className="pn-person-name text-[#F5F1E8]">
               {SITE_CONFIG.name}
             </p>

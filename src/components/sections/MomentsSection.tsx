@@ -84,12 +84,12 @@ export function MomentsSection() {
           </div>
         </Reveal>
 
-        {/* Compact 4-Column Desktop / 2-Column Tablet Editorial Gallery */}
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Compact 4-Column Desktop / 2-Column Tablet & Large-Phone Editorial Gallery */}
+        <div className="mt-8 grid grid-cols-1 gap-5 min-[560px]:grid-cols-2 lg:grid-cols-4">
           {visibleMoments.map((item, idx) => (
             <Reveal key={item.id} delayMs={idx * 55} className="min-w-0">
               <figure className="group flex h-full flex-col overflow-hidden border border-[#2A2A2E] bg-[#050505] transition-colors duration-300 hover:border-[#8B5CF6]/60">
-                <div className="relative h-[220px] w-full overflow-hidden bg-[#151517] sm:h-[205px] lg:h-[200px]">
+                <div className="relative h-[190px] w-full overflow-hidden bg-[#151517] min-[430px]:h-[210px] sm:h-[205px] lg:h-[200px]">
                   <Image
                     src={item.src}
                     alt={item.alt}

@@ -51,18 +51,18 @@ function MarqueeCard({
   return (
     <PerspectiveTiltCard
       maxTiltDeg={2.4}
-      className="w-[196px] shrink-0 sm:w-[214px] lg:w-[232px]"
+      className="w-[152px] shrink-0 sm:w-[214px] lg:w-[232px]"
     >
       <div
         role={isClone ? undefined : "group"}
         aria-label={isClone ? undefined : cardLabel}
         title={isClone ? undefined : cardLabel}
         tabIndex={isClone ? -1 : 0}
-        className="group relative flex h-[88px] items-center justify-center overflow-hidden rounded-[8px] border border-[#2A2A2E] bg-[#0B0B0D] p-2.5 shadow-[0_14px_30px_-16px_rgba(0,0,0,0.75)] transition-all duration-300 hover:-translate-y-1 hover:border-[#8B5CF6]/70 hover:shadow-[0_18px_36px_-14px_rgba(139,92,246,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B5CF6] sm:h-[96px] lg:h-[104px]"
+        className="group relative flex h-[74px] items-center justify-center overflow-hidden rounded-[8px] border border-[#2A2A2E] bg-[#0B0B0D] p-2 shadow-[0_14px_30px_-16px_rgba(0,0,0,0.75)] transition-all duration-300 hover:-translate-y-1 hover:border-[#8B5CF6]/70 hover:shadow-[0_18px_36px_-14px_rgba(139,92,246,0.28)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8B5CF6] sm:h-[96px] sm:p-2.5 lg:h-[104px]"
       >
         {item.logoSrc ? (
           item.showInlineLabel ? (
-            <div className="flex h-full w-full items-center justify-center gap-3.5 px-3.5">
+            <div className="flex h-full w-full items-center justify-center gap-2.5 px-2.5 sm:gap-3.5 sm:px-3.5">
               {/* Using img intentionally preserves aspect ratios across SVG and raster brand marks */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -70,15 +70,15 @@ function MarqueeCard({
                 alt={isClone ? "" : displayAlt}
                 loading="eager"
                 draggable={false}
-                className="h-11 w-11 shrink-0 select-none object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px]"
+                className="h-9 w-9 shrink-0 select-none object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px]"
               />
-              <span className="text-left text-xs font-medium leading-snug tracking-[0.015em] text-[#F5F1E8] lg:text-[13px]">
+              <span className="text-left text-[11px] font-medium leading-snug tracking-[0.015em] text-[#F5F1E8] sm:text-xs lg:text-[13px]">
                 {item.name}
               </span>
             </div>
           ) : (
             <div
-              className={`flex h-full w-full items-center justify-center rounded-[5px] px-4 py-2 transition-colors duration-300 ${
+              className={`flex h-full w-full items-center justify-center rounded-[5px] px-3 py-1.5 transition-colors duration-300 sm:px-4 sm:py-2 ${
                 isLightInset
                   ? "bg-[#F5F1E8] group-hover:bg-[#FAF8F2]"
                   : "bg-[#050505]"
@@ -90,7 +90,7 @@ function MarqueeCard({
                 alt={isClone ? "" : displayAlt}
                 loading="eager"
                 draggable={false}
-                className="max-h-[48px] w-auto max-w-[148px] select-none object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:max-h-[54px] sm:max-w-[164px] lg:max-h-[58px] lg:max-w-[180px]"
+                className="max-h-[40px] w-auto max-w-[116px] select-none object-contain transition-transform duration-300 group-hover:scale-[1.03] sm:max-h-[54px] sm:max-w-[164px] lg:max-h-[58px] lg:max-w-[180px]"
               />
             </div>
           )
@@ -184,7 +184,7 @@ function MarqueeRow({
           {/* Primary Accessible Sequence */}
           <div
             ref={seqRef}
-            className="clm-sequence flex shrink-0 items-stretch gap-5 pr-5 lg:gap-6 lg:pr-6"
+            className="clm-sequence flex shrink-0 items-stretch gap-3 pr-3 sm:gap-5 sm:pr-5 lg:gap-6 lg:pr-6"
           >
             {row.items.map((item) => (
               <MarqueeCard key={item.id} item={item} isClone={false} />
@@ -196,7 +196,7 @@ function MarqueeRow({
             <div
               key={cloneIdx}
               aria-hidden="true"
-              className="clm-sequence flex shrink-0 items-stretch gap-5 pr-5 lg:gap-6 lg:pr-6"
+              className="clm-sequence flex shrink-0 items-stretch gap-3 pr-3 sm:gap-5 sm:pr-5 lg:gap-6 lg:pr-6"
             >
               {row.items.map((item) => (
                 <MarqueeCard

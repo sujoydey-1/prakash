@@ -4,18 +4,19 @@ import { PUBLISHED_ARTICLES } from "@/data/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url.replace(/\/$/, "");
-  const now = new Date();
+  const homeLastModified = new Date(SITE_CONFIG.lastUpdated);
+  const privacyLastModified = new Date("2026-12-03");
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/`,
-      lastModified: now,
+      lastModified: homeLastModified,
       changeFrequency: "monthly",
       priority: 1,
     },
     {
       url: `${baseUrl}/privacy`,
-      lastModified: now,
+      lastModified: privacyLastModified,
       changeFrequency: "yearly",
       priority: 0.3,
     },
@@ -26,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ? [
           {
             url: `${baseUrl}/insights`,
-            lastModified: now,
+            lastModified: homeLastModified,
             changeFrequency: "weekly",
             priority: 0.7,
           },

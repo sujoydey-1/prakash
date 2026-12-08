@@ -13,6 +13,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/insights",
   },
+  robots:
+    PUBLISHED_ARTICLES.length > 0
+      ? { index: true, follow: true }
+      : { index: false, follow: true },
 };
 
 export default function InsightsIndexPage() {
