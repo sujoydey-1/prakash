@@ -80,7 +80,7 @@ export const JOURNEY_ENTRIES: JourneyEntry[] = [
       },
       {
         name: "NASSCOM",
-        context: "NASSCOM — Startup mentoring & ecosystem advisory",
+        context: "nasscom startups — Startup mentoring & ecosystem advisory",
       },
       {
         name: "MeitY",

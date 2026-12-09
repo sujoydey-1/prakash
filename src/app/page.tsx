@@ -36,9 +36,9 @@ export default function HomePage() {
     },
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: `${origin}/images/prakash-hero-final.webp`,
-      width: 1600,
-      height: 2133,
+      url: `${origin}/images/hero/prakash-hero-executive.webp`,
+      width: 2880,
+      height: 3600,
     },
   };
 

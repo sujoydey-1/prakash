@@ -43,4 +43,6 @@ next-env.d.ts
 /reference /
 /pic /
 /archive-animation-backup/
+/private-photo-archive/
+*.zip
 

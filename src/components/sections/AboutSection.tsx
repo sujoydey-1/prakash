@@ -23,14 +23,14 @@ export function AboutSection() {
           <div className="min-w-0">
             <Reveal>
               <figure className="mx-auto w-full max-w-[235px] overflow-hidden border border-[#111111]/15 bg-[#0F0F10] shadow-[0_20px_50px_-20px_rgba(5,5,5,0.22)] sm:max-w-[270px] min-[600px]:mx-0 md:max-w-[335px] lg:max-w-[360px]">
-                <div className="relative aspect-[1001/1080] max-h-[375px] w-full overflow-hidden">
+                <div className="relative aspect-[4/5] max-h-[375px] w-full overflow-hidden">
                   <Image
                     src={ABOUT_CONTENT.image.src}
                     alt={ABOUT_CONTENT.image.alt}
                     fill
                     loading="lazy"
                     sizes="(min-width: 1024px) 360px, (min-width: 768px) 335px, (min-width: 600px) 240px, 235px"
-                    className="object-cover object-top"
+                    className="object-cover object-[50%_14%]"
                   />
                 </div>
               </figure>

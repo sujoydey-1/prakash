@@ -102,11 +102,11 @@ export default function RootLayout({
         email: `mailto:${SITE_CONFIG.email}`,
         image: {
           "@type": "ImageObject",
-          url: `${CANONICAL_ORIGIN}/images/prakash-hero-final.webp`,
-          width: 1600,
-          height: 2133,
+          url: `${CANONICAL_ORIGIN}/images/hero/prakash-hero-executive.webp`,
+          width: 2880,
+          height: 3600,
           caption:
-            "Prakash Nimbalkar — Business Coach, Startup Mentor & Strategic Advisor",
+            "Prakash Nimbalkar — Business Coach, Startup Mentor, Strategic Advisor & Certified Independent Director",
         },
         address: {
           "@type": "PostalAddress",

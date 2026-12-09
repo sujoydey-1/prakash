@@ -92,6 +92,14 @@ test("Generated production HTML preserves approved stats, institutions, and excl
     );
   }
   for (const required of [
+    "BUSINESS STRATEGY · EXECUTION · GROWTH",
+    "Building Businesses.",
+    "Empowering Founders.",
+    "Explore My Expertise",
+    "Leadership Beyond the Boardroom.",
+    "Entrepreneurship Education",
+    "prakash-hero-executive.webp",
+    "prakash-about-library.webp",
     "1,000+",
     "25+",
     "10+",

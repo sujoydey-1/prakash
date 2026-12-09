@@ -48,7 +48,7 @@ test("Built homepage HTML enforces technical SEO metadata, canonical URL, and he
 
   const h1Count = (html.match(/<h1[\s>]/g) || []).length;
   assert.equal(h1Count, 1, "Homepage must expose exactly one H1 heading in SSR HTML");
-  assert.ok(html.includes("Helping Founders Build Revenue,"), "Hero H1 copy must be server-rendered");
+  assert.ok(html.includes("Building Businesses."), "Hero H1 copy must be server-rendered");
   assert.ok(html.includes("Prakash Nimbalkar"), "Authoritative brand name must be server-rendered");
 
   const insightsPath = path.join(APP_BUILD_DIR, "insights.html");
@@ -76,7 +76,7 @@ test("Built homepage JSON-LD implements valid Person, WebSite, and ProfilePage e
   assert.ok(person, "Person schema node missing");
   assert.equal(person["@type"], "Person");
   assert.equal(person.name, "Prakash Nimbalkar");
-  assert.equal(person.image?.url, "https://prakashnimbalkar.com/images/prakash-hero-final.webp");
+  assert.equal(person.image?.url, "https://prakashnimbalkar.com/images/hero/prakash-hero-executive.webp");
   assert.deepEqual(person.knowsAbout, [
     "Startup Strategy",
     "Founder Advisory",

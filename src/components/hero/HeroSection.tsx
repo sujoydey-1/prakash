@@ -11,40 +11,58 @@ export function HeroSection() {
     <section
       id="home"
       aria-label="Prakash Nimbalkar — Business Coach, Startup Mentor and Strategic Advisor"
-      className="relative overflow-x-clip bg-[#050505] pt-18 pb-7 min-[560px]:pt-20 md:pt-22 lg:pt-24 lg:pb-10"
+      className="relative overflow-x-clip bg-[#050505] pt-18 pb-7 min-[560px]:pt-20 md:pt-22 lg:pt-24 lg:pb-9"
     >
-      {/* Subtle tonal obsidian surface contrast (strictly palette-locked) */}
+      {/* Subtle top surface contrast (palette-locked obsidian) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-gradient-to-b from-[#0F0F10]/65 via-transparent to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-gradient-to-b from-[#0F0F10]/60 via-transparent to-transparent"
       />
 
       <div className="pn-container relative">
-        {/* Permanent Two-Column Editorial Grid: Portrait stays on the RIGHT across mobile, tablet, and desktop */}
+        {/* Balanced 55:45 Executive Editorial Grid — Portrait stays on the RIGHT across mobile, tablet, and desktop */}
         <div
           data-testid="hero-two-col-grid"
-          className="grid grid-cols-[minmax(0,1.42fr)_minmax(0,1fr)] items-center gap-x-3 gap-y-4 min-[390px]:gap-x-3.5 min-[560px]:grid-cols-[minmax(0,1.38fr)_minmax(0,1fr)] min-[560px]:gap-x-6 min-[560px]:gap-y-0 md:gap-8 lg:gap-12"
+          className="grid grid-cols-[minmax(0,1.34fr)_minmax(0,1fr)] items-center gap-x-3.5 gap-y-4 min-[390px]:gap-x-4 min-[560px]:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)] min-[560px]:gap-x-6 min-[560px]:gap-y-0 md:gap-x-8 lg:gap-x-12"
         >
-          {/* LEFT COLUMN (~58–60%): Editorial Copy, Identity & Conversion (contents on <560px lets CTA row span full width below) */}
+          {/* LEFT COLUMN (~55% desktop/tablet, ~57% mobile Row 1): Editorial Identity, H1, Value Prop & Actions */}
           <div data-hero-copy className="contents min-w-0 min-[560px]:block">
             <div data-hero-intro className="col-start-1 row-start-1 min-w-0">
-              {/* Editorial Label */}
+              {/* Editorial Eyebrow */}
               <div
                 data-hero-stagger="0"
-                className="pn-eyebrow inline-flex items-center gap-2 text-[9.5px] tracking-[0.12em] text-[#A78BFA] min-[390px]:text-[10px] sm:gap-2.5 sm:text-[11px] sm:tracking-[0.16em]"
+                className="inline-flex items-center gap-2 font-sans text-[10px] font-medium uppercase leading-[1.35] tracking-[0.12em] text-[#A78BFA] sm:gap-2.5 sm:text-[11.5px] lg:text-[12px] lg:tracking-[0.15em]"
               >
-                <span className="hidden h-px w-5 bg-[#8B5CF6] sm:inline-block lg:w-6" aria-hidden="true" />
+                <span
+                  className="hidden h-px w-5 shrink-0 bg-[#8B5CF6] sm:inline-block lg:w-6"
+                  aria-hidden="true"
+                />
                 <span>{HERO_CONTENT.label}</span>
               </div>
 
-              {/* Expressive Serif Display Headline */}
-              <h1 className="pn-hero-title mt-2.5 text-[22px] leading-[1.12] text-[#F5F1E8] min-[360px]:text-[24px] min-[390px]:text-[25.5px] min-[430px]:text-[27px] min-[560px]:mt-3 min-[560px]:text-[30px] md:mt-3.5 md:text-[34px] min-[820px]:text-[36px] lg:text-[clamp(30px,3.6vw,54px)] lg:leading-[1.09]">
-                <span className="block overflow-hidden pb-0.5">
+              {/* Prominent Executive Name & Designation */}
+              <p
+                data-hero-stagger="1"
+                className="mt-2 font-editorial text-[22px] font-medium leading-[1.12] tracking-[-0.015em] text-[#F5F1E8] min-[390px]:text-[24px] min-[560px]:mt-2.5 min-[560px]:text-[28px] md:text-[31px] lg:text-[clamp(32px,2.4vw,38px)]"
+              >
+                {HERO_CONTENT.name}
+              </p>
+
+              <p
+                data-hero-stagger="1"
+                className="mt-1 font-sans text-[11.5px] font-normal leading-[1.42] tracking-[0.01em] text-[#BDB7AE] min-[390px]:text-[12px] min-[560px]:text-[13px] md:text-[13.5px] lg:text-[14.5px]"
+              >
+                {HERO_CONTENT.designation}
+              </p>
+
+              {/* Dominant Serif Headline (Single Page H1) */}
+              <h1 className="mt-2.5 font-editorial text-[25px] font-medium leading-[1.06] tracking-[-0.025em] text-[#F5F1E8] min-[360px]:text-[27px] min-[390px]:text-[29px] min-[430px]:text-[31px] min-[560px]:mt-3.5 min-[560px]:text-[36px] md:text-[42px] min-[900px]:text-[46px] lg:text-[clamp(48px,4vw,62px)] lg:leading-[1.04]">
+                <span className="block pb-0.5">
                   <span data-hero-line="0" className="block">
                     {HERO_CONTENT.headlineLine1}
                   </span>
                 </span>
-                <span className="block overflow-hidden pb-0.5">
+                <span className="block pb-0.5">
                   <span
                     data-hero-line="1"
                     className="block font-normal italic text-[#F2EEE6]/95"
@@ -53,72 +71,50 @@ export function HeroSection() {
                   </span>
                 </span>
               </h1>
-
-              {/* Executive Identity Signature & Designation */}
-              <div
-                data-hero-stagger="2"
-                className="mt-3 border-l border-[#8B5CF6]/70 pl-2.5 min-[560px]:hidden"
-              >
-                <p className="pn-person-name text-[18.5px] leading-[1.18] text-[#F5F1E8] min-[390px]:text-[20px]">
-                  {HERO_CONTENT.name}
-                </p>
-                <p className="mt-0.5 font-sans text-[10.5px] font-medium uppercase leading-[1.35] tracking-[0.07em] text-[#BDB7AE] min-[390px]:text-[11px]">
-                  {HERO_CONTENT.designation}
-                </p>
-                <p className="mt-0.5 font-sans text-[10px] font-medium uppercase leading-[1.35] tracking-[0.08em] text-[#A78BFA]/90 min-[390px]:text-[10.5px]">
-                  {HERO_CONTENT.credential}
-                </p>
-              </div>
             </div>
 
-            {/* Supporting Description, Desktop/Tablet Identity & CTAs */}
-            <div data-hero-follow className="col-span-2 row-start-2 min-w-0 min-[560px]:col-auto min-[560px]:row-auto">
+            {/* Supporting Paragraph, IICA Credential & Consultation Actions */}
+            <div
+              data-hero-follow
+              className="col-span-2 row-start-2 min-w-0 min-[560px]:col-auto min-[560px]:row-auto"
+            >
               <p
-                data-hero-stagger="1"
-                className="pn-body max-w-xl text-[14px] leading-[1.55] text-[#BDB7AE] min-[560px]:mt-4 min-[560px]:text-[15px] md:mt-5 md:text-[clamp(15px,1.1vw,16.5px)] md:leading-[1.62] lg:max-w-[600px]"
+                data-hero-stagger="2"
+                className="mt-1 max-w-[620px] font-sans text-[15px] font-normal leading-[1.6] text-[#D1CCC3] min-[560px]:mt-4 min-[560px]:text-[15.5px] md:text-[16px] lg:mt-5 lg:text-[17px] lg:leading-[1.62]"
               >
                 {HERO_CONTENT.description}
               </p>
 
-              {/* Desktop / Tablet Identity Signature */}
+              {/* Verified Governance Credential */}
               <div
-                data-hero-stagger="2"
-                className="mt-4 hidden border-l border-[#8B5CF6]/70 pl-3.5 min-[560px]:block sm:mt-5 sm:pl-4"
+                data-hero-stagger="3"
+                className="mt-3.5 border-l-2 border-[#8B5CF6]/80 pl-3 sm:mt-4 sm:pl-3.5"
               >
-                <p className="pn-person-name text-[24px] text-[#F5F1E8] md:text-[26px] lg:text-[clamp(24px,2vw,31px)]">
-                  {HERO_CONTENT.name}
-                </p>
-                <p className="pn-designation mt-1 text-[#BDB7AE]">
-                  {HERO_CONTENT.designation}
-                </p>
-                <p className="pn-designation mt-1 text-[#A78BFA]/90">
+                <p className="font-sans text-[11px] font-medium uppercase leading-[1.4] tracking-[0.11em] text-[#D9D6CF] sm:text-[12px] sm:tracking-[0.13em]">
                   {HERO_CONTENT.credential}
                 </p>
               </div>
 
-              {/* Compact Primary CTA + Secondary Text Anchor */}
-              <div
-                data-hero-stagger="3"
-                className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 min-[560px]:mt-5 sm:gap-x-6"
-              >
+              {/* Balanced Compact CTAs */}
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-6">
                 <a
                   href={HERO_CONTENT.primaryCta.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pn-btn-label inline-flex h-[44px] items-center justify-center gap-2 bg-[#F5F1E8] px-4 text-[11.5px] text-[#111111] transition-all duration-200 hover:bg-white hover:shadow-[0_0_24px_-6px_rgba(139,92,246,0.45)] sm:h-[46px] sm:px-5 sm:text-[12px]"
+                  className="inline-flex h-[46px] items-center justify-center gap-2 rounded-[5px] bg-[#F5F1E8] px-5 font-sans text-[13px] font-medium tracking-[0.02em] text-[#111111] transition-colors duration-200 hover:bg-white lg:h-[48px] lg:px-6 lg:text-[13.5px]"
                 >
                   <span>{HERO_CONTENT.primaryCta.label}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
 
                 <a
                   href={HERO_CONTENT.secondaryCta.href}
-                  onClick={(e) => scrollToSection(e, "about")}
-                  className="pn-btn-label group inline-flex min-h-[44px] items-center gap-1.5 border-b border-[#2A2A2E] py-1 text-[11px] text-[#F5F1E8]/90 transition-colors duration-200 hover:border-[#A78BFA] hover:text-[#F5F1E8] sm:gap-2 sm:text-[12px] md:min-h-[38px]"
+                  onClick={(e) => scrollToSection(e, "expertise")}
+                  className="group inline-flex min-h-[46px] items-center gap-1.5 border-b border-[#2A2A2E] py-1 font-sans text-[13px] font-medium tracking-[0.02em] text-[#F5F1E8]/90 transition-colors duration-200 hover:border-[#A78BFA] hover:text-white lg:min-h-[48px] lg:text-[13.5px]"
                 >
                   <span>{HERO_CONTENT.secondaryCta.label}</span>
                   <ArrowDownRight
-                    className="h-3.5 w-3.5 text-[#A78BFA] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                    className="h-4 w-4 text-[#A78BFA] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5 motion-reduce:transform-none"
                     aria-hidden="true"
                   />
                 </a>
@@ -126,42 +122,29 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* RIGHT COLUMN (~40–42%): Authentic Static Editorial Photograph (3:4) */}
+          {/* RIGHT COLUMN (~45% desktop/tablet, ~43% mobile Row 1): Unboxed Editorial 4:5 Portrait */}
           <div data-hero-portrait className="col-start-2 row-start-1 min-w-0">
-            <figure className="ml-auto w-full max-w-[168px] min-[560px]:max-w-[235px] md:max-w-[310px] lg:mx-auto lg:max-w-[355px] xl:max-w-[374px]">
-              <div className="relative border border-[#2A2A2E] bg-[#0F0F10] p-1 shadow-[0_24px_64px_-24px_rgba(0,0,0,0.9)] sm:p-1.5">
-                {/* Subtle violet top-edge hairline accent */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#A78BFA]/45 to-transparent sm:inset-x-6"
+            <figure className="ml-auto w-full max-w-[164px] min-[560px]:max-w-[250px] md:max-w-[330px] lg:max-w-[405px] xl:max-w-[455px] 2xl:max-w-[495px]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[8px] bg-[#151517] ring-1 ring-[#F5F1E8]/10">
+                <Image
+                  src={HERO_CONTENT.portrait.src}
+                  alt={HERO_CONTENT.portrait.alt}
+                  fill
+                  priority
+                  sizes="(min-width: 1536px) 495px, (min-width: 1280px) 455px, (min-width: 1024px) 405px, (min-width: 768px) 330px, (min-width: 560px) 250px, 164px"
+                  className="object-cover object-top"
                 />
-
-                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#151517]">
-                  <Image
-                    src={HERO_CONTENT.portrait.src}
-                    alt={HERO_CONTENT.portrait.alt}
-                    fill
-                    priority
-                    sizes="(min-width: 1280px) 374px, (min-width: 1024px) 355px, (min-width: 768px) 310px, (min-width: 560px) 235px, 168px"
-                    className="object-cover object-center"
-                  />
-                  {/* Subtle edge vignette anchored to bottom frame */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#050505]/35 via-transparent to-transparent sm:h-10"
-                  />
-                </div>
               </div>
             </figure>
           </div>
         </div>
 
-        {/* Horizontal Editorial Credibility Strip — compact 3-column layout across mobile (360px+), tablet, and desktop */}
+        {/* Integrated Credibility Strip directly beneath Hero Content */}
         <div
           id="credibility"
           data-hero-stagger="4"
           aria-label="Key career credentials"
-          className="mt-5 grid grid-cols-1 gap-3 border-y border-[#2A2A2E] py-3.5 min-[360px]:grid-cols-3 min-[360px]:gap-0 min-[360px]:divide-x min-[360px]:divide-[#2A2A2E] sm:mt-7 sm:py-4"
+          className="mt-5 grid grid-cols-1 gap-3 border-y border-[#2A2A2E] py-3.5 min-[360px]:grid-cols-3 min-[360px]:gap-0 min-[360px]:divide-x min-[360px]:divide-[#2A2A2E] sm:mt-6 sm:py-4 lg:mt-7"
         >
           {HERO_CONTENT.stats.map((stat, idx) => (
             <div
@@ -174,10 +157,10 @@ export function HeroSection() {
                     : "min-w-0 min-[360px]:px-2.5 sm:px-6 lg:px-10"
               }
             >
-              <p className="pn-stat-value text-[22px] text-[#F5F1E8] min-[410px]:text-[25px] sm:text-[clamp(32px,2.75vw,42px)]">
+              <p className="font-editorial text-[24px] font-medium leading-[1.08] tracking-[-0.02em] text-[#F5F1E8] min-[410px]:text-[27px] sm:text-[clamp(34px,2.8vw,42px)]">
                 {stat.value}
               </p>
-              <p className="pn-stat-label mt-1.5 text-[9.5px] leading-[1.3] tracking-[0.06em] text-[#BDB7AE] min-[410px]:text-[10.5px] sm:mt-2 sm:text-[12px] sm:tracking-[0.14em]">
+              <p className="mt-1 font-sans text-[10.5px] font-medium leading-[1.35] tracking-[0.04em] text-[#BDB7AE] min-[410px]:text-[11px] sm:mt-1.5 sm:text-[12.5px]">
                 {stat.label}
               </p>
             </div>

@@ -1,23 +1,23 @@
 export const HERO_CONTENT = {
-  label: "STRATEGY · EXECUTION · GROWTH",
+  label: "BUSINESS STRATEGY · EXECUTION · GROWTH",
   name: "Prakash Nimbalkar",
   designation: "Business Coach · Startup Mentor · Strategic Advisor",
-  credential: "Certified Independent Director · IICA",
-  headlineLine1: "Helping Founders Build Revenue,",
-  headlineLine2: "Not Just Pitch Decks.",
+  credential: "CERTIFIED INDEPENDENT DIRECTOR · IICA",
+  headlineLine1: "Building Businesses.",
+  headlineLine2: "Empowering Founders.",
   description:
-    "Market-tested strategies for customer acquisition, revenue growth and sustainable business expansion.",
+    "Bringing decades of corporate leadership and entrepreneurial experience to help founders acquire customers, accelerate revenue and build sustainable businesses.",
   primaryCta: {
     label: "Book a Strategy Call",
     href: "https://topmate.io/prakash_nimbalkar/",
   },
   secondaryCta: {
-    label: "Discover My Approach",
-    href: "#about",
+    label: "Explore My Expertise",
+    href: "#expertise",
   },
   portrait: {
-    src: "/images/prakash-hero-final.webp",
-    alt: "Prakash Nimbalkar standing in an executive learning environment beside a framed message reading It's Never Too Late to Upgrade Yourself",
+    src: "/images/hero/prakash-hero-executive.webp",
+    alt: "Prakash Nimbalkar — Business Coach, Startup Mentor, Strategic Advisor and Certified Independent Director in a light blue shirt",
     caption: "Executive Advisory",
   },
   stats: [
@@ -80,8 +80,8 @@ export const ABOUT_CONTENT = {
     href: "#journey",
   },
   image: {
-    src: "/images/prakash-about-portrait.webp",
-    alt: "Prakash Nimbalkar facilitating a startup foundations and business growth strategy workshop",
+    src: "/images/about/prakash-about-library.webp",
+    alt: "Prakash Nimbalkar holding an open book in an executive study library setting",
     caption:
       "Combining 25+ years of corporate leadership with structured founder mentoring.",
   },

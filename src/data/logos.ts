@@ -55,9 +55,9 @@ export const ORGANISATION_LOGOS: Record<string, OrganisationLogoAsset> = {
     surface: "light",
   },
   NASSCOM: {
-    name: "NASSCOM",
-    logoSrc: "/logos/nasscom.svg",
-    alt: "NASSCOM official logo",
+    name: "nasscom startups",
+    logoSrc: "/logos/nasscom-startups.webp",
+    alt: "nasscom startups official logo",
     surface: "light",
   },
   MeitY: {

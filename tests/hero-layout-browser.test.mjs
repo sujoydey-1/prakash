@@ -164,6 +164,21 @@ async function inspectHeroGeometry(cdp) {
       h1Overflow: Boolean(h1 && iRect && h1.scrollWidth > iRect.width + 2),
       h1FontSize: h1 ? parseFloat(getComputedStyle(h1).fontSize) : 0,
       imgLoaded: Boolean(img && img.complete && img.naturalWidth > 0),
+      heroContentOk: (() => {
+        const heroTxt = document.querySelector('#home')?.textContent || '';
+        const expertiseCta = document.querySelector('#home a[href="#expertise"]');
+        const imgSrc = img?.getAttribute('src') || '';
+        return (
+          heroTxt.includes('BUSINESS STRATEGY · EXECUTION · GROWTH') &&
+          heroTxt.includes('Prakash Nimbalkar') &&
+          heroTxt.includes('Business Coach') &&
+          heroTxt.includes('Building Businesses.') &&
+          heroTxt.includes('Empowering Founders.') &&
+          heroTxt.includes('CERTIFIED INDEPENDENT DIRECTOR · IICA') &&
+          Boolean(expertiseCta && expertiseCta.textContent?.includes('Explore My Expertise')) &&
+          imgSrc.includes('prakash-hero-executive')
+        );
+      })(),
       navVisible: Boolean(header?.querySelector('nav[aria-label="Primary navigation"]') && getComputedStyle(header.querySelector('nav[aria-label="Primary navigation"]')).display !== 'none'),
       hamburgerHidden: Boolean(header?.querySelector('button[aria-controls="mobile-navigation-drawer"]') && getComputedStyle(header.querySelector('button[aria-controls="mobile-navigation-drawer"]')).display === 'none'),
       ctaHeight: Math.round((document.querySelector('#home a[href*="topmate"]')?.getBoundingClientRect().height) || 0),
@@ -265,12 +280,18 @@ async function inspectHeroGeometry(cdp) {
       })(),
       momentsGridOk: (() => {
         const imgs = [...document.querySelectorAll('#moments figure img')].map((el) => el.getBoundingClientRect());
-        if (imgs.length !== 4) return false;
-        const compactHeights = imgs.every((r) => r.height >= 175 && r.height <= 250);
+        if (imgs.length !== 8) return false;
+        const noFilters = document.querySelectorAll('#moments [role="group"] button').length === 0;
+        const hasHeading = (document.querySelector('#moments h2')?.textContent || '').includes('Leadership Beyond the Boardroom.');
+        const featured = [...document.querySelectorAll('#moments [data-testid="moments-featured-grid"] figure img')].map((el) => el.getBoundingClientRect());
+        const secondary = [...document.querySelectorAll('#moments [data-testid="moments-editorial-grid"] figure img')].map((el) => el.getBoundingClientRect());
+        if (featured.length !== 2 || secondary.length !== 6) return false;
         if (window.innerWidth >= 1024) {
-          return compactHeights && imgs.every((r) => Math.abs(r.top - imgs[0].top) < 12);
+          const row1Ok = Math.abs(featured[0].top - featured[1].top) < 12;
+          const row2Ok = Math.abs(secondary[0].top - secondary[1].top) < 12 && Math.abs(secondary[1].top - secondary[2].top) < 12;
+          return noFilters && hasHeading && row1Ok && row2Ok;
         }
-        return compactHeights;
+        return noFilters && hasHeading && imgs.every((r) => r.height >= 140);
       })(),
       contactTwoCol: (() => {
         const split = document.querySelector('#contact [data-testid="contact-split-grid"]');
@@ -484,6 +505,7 @@ test("Desktop & tablet hero permanently keeps copy left and photograph right sid
       assert.equal(g.display, "grid", `${vp.name} must use CSS Grid`);
       assert.equal(g.h1Overflow, false, `${vp.name} h1 must not overflow copy column`);
       assert.equal(g.imgLoaded, true, `${vp.name} portrait must be loaded`);
+      assert.equal(g.heroContentOk, true, `${vp.name} hero executive copy, CTA & portrait asset must be present`);
       assert.equal(g.navVisible, true, `${vp.name} full nav must remain visible on >=768px`);
       assert.equal(g.hamburgerHidden, true, `${vp.name} hamburger must stay hidden on >=768px`);
       assert.ok(g.ctaHeight >= 42 && g.ctaHeight <= 52, `${vp.name} CTA height ${g.ctaHeight}px should stay compact (~46px)`);
@@ -520,12 +542,15 @@ test("Desktop & tablet hero permanently keeps copy left and photograph right sid
     }
     // Scroll through lazy sections (#about, #impact, #journey, #moments) and verify EVERY image across the page loads cleanly
     await cdp.evalExpr(`(async () => {
-      for (const id of ['about', 'impact', 'journey', 'moments']) {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'center' });
+      for (const el of [document.getElementById('about'), document.getElementById('impact'), document.getElementById('journey'), document.getElementById('moments'), ...document.querySelectorAll('#moments figure')]) {
+        el?.scrollIntoView({ behavior: 'instant', block: 'center' });
         await new Promise(r => setTimeout(r, 150));
       }
       const imgs = [...document.querySelectorAll('img')].filter(i => !i.closest('[aria-hidden="true"]'));
-      await Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.onload = r; i.onerror = r; })));
+      await Promise.race([
+        Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.onload = r; i.onerror = r; }))),
+        new Promise(r => setTimeout(r, 8000))
+      ]);
     })()`);
     const allPageImgs = await cdp.evalExpr(`(() => {
       const imgs = [...document.querySelectorAll('img')].filter(i => !i.closest('[aria-hidden="true"]'));
@@ -553,19 +578,15 @@ test("Desktop & tablet hero permanently keeps copy left and photograph right sid
     assert.equal(contactNavOk.noClipTopmate, true, "Book a Strategy Call text must not clip");
     assert.equal(contactNavOk.noClipSubmit, true, "Send Message text must not clip");
 
-    // Verify Moments category filters and accessible Lightbox modal open & close
+    // Verify accessible Lightbox modal open, keyboard navigation, and close (no filters exist)
     await cdp.evalExpr(`document.querySelector('#moments')?.scrollIntoView({ behavior: 'instant', block: 'center' })`);
     await sleep(250);
-    await cdp.evalExpr(`Array.from(document.querySelectorAll('#moments [role="group"] button')).find(b => b.textContent.trim() !== 'All')?.click()`);
-    await sleep(180);
-    const filteredMomentsCount = await cdp.evalExpr(`document.querySelectorAll('#moments figure').length`);
-    assert.ok(filteredMomentsCount >= 1 && filteredMomentsCount < 4, "Moments category filter must narrow gallery items");
-    await cdp.evalExpr(`Array.from(document.querySelectorAll('#moments [role="group"] button')).find(b => b.textContent.trim() === 'All')?.click()`);
-    await sleep(180);
-    await cdp.evalExpr(`document.querySelector('#moments button[aria-label^="Expand photograph:"]')?.click()`);
+    const filterBtnCount = await cdp.evalExpr(`document.querySelectorAll('#moments [role="group"] button').length`);
+    assert.equal(filterBtnCount, 0, "Category filter buttons must be removed from Moments section");
+    await cdp.evalExpr(`document.querySelector('#moments button[aria-label^="View full photograph:"]')?.click()`);
     await sleep(220);
     const lightboxOpened = await cdp.evalExpr(`Boolean(document.querySelector('#moments [role="dialog"][aria-modal="true"]'))`);
-    assert.equal(lightboxOpened, true, "Moments lightbox modal must open on Expand button click");
+    assert.equal(lightboxOpened, true, "Moments lightbox modal must open on photograph click");
     await cdp.evalExpr(`document.querySelector('#moments button[aria-label="Close photograph lightbox"]')?.click()`);
     await sleep(180);
     const lightboxClosed = await cdp.evalExpr(`Boolean(document.querySelector('#moments [role="dialog"]'))`);
@@ -782,12 +803,15 @@ test("Mobile & compact tablet hero keeps intro text left, portrait right, and cl
 
     // Scroll through lazy sections (#about, #impact, #journey, #moments) and verify EVERY image across the page loads cleanly
     await cdp.evalExpr(`(async () => {
-      for (const id of ['about', 'impact', 'journey', 'moments']) {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'center' });
+      for (const el of [document.getElementById('about'), document.getElementById('impact'), document.getElementById('journey'), document.getElementById('moments'), ...document.querySelectorAll('#moments figure')]) {
+        el?.scrollIntoView({ behavior: 'instant', block: 'center' });
         await new Promise(r => setTimeout(r, 150));
       }
       const imgs = [...document.querySelectorAll('img')].filter(i => !i.closest('[aria-hidden="true"]'));
-      await Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.onload = r; i.onerror = r; })));
+      await Promise.race([
+        Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.onload = r; i.onerror = r; }))),
+        new Promise(r => setTimeout(r, 8000))
+      ]);
     })()`);
     const allPageImgs = await cdp.evalExpr(`(() => {
       const imgs = [...document.querySelectorAll('img')].filter(i => !i.closest('[aria-hidden="true"]'));
@@ -815,19 +839,15 @@ test("Mobile & compact tablet hero keeps intro text left, portrait right, and cl
     assert.equal(contactNavOk.noClipTopmate, true, "Book a Strategy Call text must not clip");
     assert.equal(contactNavOk.noClipSubmit, true, "Send Message text must not clip");
 
-    // Verify Moments category filters and accessible Lightbox modal open & close
+    // Verify accessible Lightbox modal open, keyboard navigation, and close (no filters exist)
     await cdp.evalExpr(`document.querySelector('#moments')?.scrollIntoView({ behavior: 'instant', block: 'center' })`);
     await sleep(250);
-    await cdp.evalExpr(`Array.from(document.querySelectorAll('#moments [role="group"] button')).find(b => b.textContent.trim() !== 'All')?.click()`);
-    await sleep(180);
-    const filteredMomentsCount = await cdp.evalExpr(`document.querySelectorAll('#moments figure').length`);
-    assert.ok(filteredMomentsCount >= 1 && filteredMomentsCount < 4, "Moments category filter must narrow gallery items");
-    await cdp.evalExpr(`Array.from(document.querySelectorAll('#moments [role="group"] button')).find(b => b.textContent.trim() === 'All')?.click()`);
-    await sleep(180);
-    await cdp.evalExpr(`document.querySelector('#moments button[aria-label^="Expand photograph:"]')?.click()`);
+    const filterBtnCount = await cdp.evalExpr(`document.querySelectorAll('#moments [role="group"] button').length`);
+    assert.equal(filterBtnCount, 0, "Category filter buttons must be removed from Moments section");
+    await cdp.evalExpr(`document.querySelector('#moments button[aria-label^="View full photograph:"]')?.click()`);
     await sleep(220);
     const lightboxOpened = await cdp.evalExpr(`Boolean(document.querySelector('#moments [role="dialog"][aria-modal="true"]'))`);
-    assert.equal(lightboxOpened, true, "Moments lightbox modal must open on Expand button click");
+    assert.equal(lightboxOpened, true, "Moments lightbox modal must open on photograph click");
     await cdp.evalExpr(`document.querySelector('#moments button[aria-label="Close photograph lightbox"]')?.click()`);
     await sleep(180);
     const lightboxClosed = await cdp.evalExpr(`Boolean(document.querySelector('#moments [role="dialog"]'))`);
