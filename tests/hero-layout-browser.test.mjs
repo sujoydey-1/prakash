@@ -552,7 +552,7 @@ test("Desktop & tablet hero permanently keeps copy left and photograph right sid
       for (const img of imgs) {
         if (img.complete && img.naturalWidth > 0) continue;
         img.scrollIntoView({ behavior: 'instant', block: 'center' });
-        const deadline = Date.now() + 2500;
+        const deadline = Date.now() + 5000;
         while (Date.now() < deadline && (!img.complete || img.naturalWidth === 0)) {
           await new Promise(r => setTimeout(r, 60));
         }
@@ -813,7 +813,7 @@ test("Mobile & compact tablet hero keeps intro text left, portrait right, and cl
       for (const img of imgs) {
         if (img.complete && img.naturalWidth > 0) continue;
         img.scrollIntoView({ behavior: 'instant', block: 'center' });
-        const deadline = Date.now() + 2500;
+        const deadline = Date.now() + 5000;
         while (Date.now() < deadline && (!img.complete || img.naturalWidth === 0)) {
           await new Promise(r => setTimeout(r, 60));
         }

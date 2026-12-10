@@ -18,7 +18,7 @@ export const HERO_CONTENT = {
   },
   portrait: {
     src: "/images/hero/prakash-hero-executive.webp",
-    alt: "Prakash Nimbalkar — Business Coach, Startup Mentor, Strategic Advisor and Certified Independent Director in a light blue shirt",
+    alt: "Prakash Nimbalkar — Business Coach, Startup Mentor, Strategic Advisor and Certified Independent Director in a black blazer",
     caption: "Executive Advisory",
   },
   stats: [
