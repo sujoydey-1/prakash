@@ -175,14 +175,18 @@ export function HeroSection() {
       {/* Restrained bottom gradient transitioning into Ecosystem section */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-[#0B0B0D]/80"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-[#0B0B0D]/85"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/20 to-transparent"
       />
 
       <div className="pn-container relative">
         {/* Balanced Two-Column Editorial Grid — Portrait stays on the RIGHT across mobile, tablet, laptop, and desktop */}
         <div
           data-testid="hero-two-col-grid"
-          className="grid grid-cols-[minmax(0,1.36fr)_minmax(0,1fr)] items-center gap-x-3 gap-y-4 min-[390px]:gap-x-4 min-[560px]:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] min-[560px]:gap-x-6 min-[560px]:gap-y-0 md:grid-cols-[minmax(0,1.3fr)_minmax(0,0.96fr)] md:gap-x-8 lg:gap-x-10 xl:gap-x-12"
+          className="grid grid-cols-[minmax(0,1.44fr)_minmax(0,1fr)] items-center gap-x-3 gap-y-4 min-[390px]:gap-x-3.5 min-[560px]:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] min-[560px]:gap-x-6 min-[560px]:gap-y-0 md:grid-cols-[minmax(0,1.3fr)_minmax(0,0.96fr)] md:gap-x-8 lg:gap-x-10 xl:gap-x-12"
         >
           {/* LEFT COLUMN (~57% desktop/tablet): Eyebrow, Identity, 3-Line Masked Headline, Description, IICA, CTAs */}
           <div data-hero-copy className="contents min-w-0 min-[560px]:block">
@@ -190,7 +194,7 @@ export function HeroSection() {
               {/* Editorial Eyebrow */}
               <div
                 data-hero-stagger="0"
-                className="inline-flex items-center gap-2 font-sans text-[10px] font-medium uppercase leading-[1.35] tracking-[0.12em] text-[#A78BFA] sm:gap-2.5 sm:text-[11.5px] lg:text-[12px] lg:tracking-[0.15em]"
+                className="inline-flex items-center gap-2 font-sans text-[9px] font-medium uppercase leading-[1.35] tracking-[0.07em] text-[#A78BFA] min-[390px]:text-[9.5px] min-[390px]:tracking-[0.09em] sm:gap-2.5 sm:text-[11.5px] sm:tracking-[0.13em] lg:text-[12px] lg:tracking-[0.15em]"
               >
                 <span
                   className="hidden h-px w-5 shrink-0 bg-[#8B5CF6] sm:inline-block lg:w-6"
@@ -201,7 +205,7 @@ export function HeroSection() {
 
               {/* Authoritative Name & Designation */}
               <div data-hero-stagger="1">
-                <p className="mt-2 font-editorial text-[21px] font-medium leading-[1.12] tracking-[-0.015em] text-[#F5F1E8] min-[390px]:text-[23px] min-[560px]:mt-2.5 min-[560px]:text-[27px] md:text-[29px] lg:text-[clamp(28px,2.1vw,34px)]">
+                <p className="mt-2 font-editorial text-[20px] font-medium leading-[1.12] tracking-[-0.015em] text-[#F5F1E8] min-[390px]:text-[22px] min-[560px]:mt-2.5 min-[560px]:text-[27px] md:text-[29px] lg:text-[clamp(28px,2.1vw,34px)]">
                   {HERO_CONTENT.name}
                 </p>
 
@@ -211,7 +215,7 @@ export function HeroSection() {
               </div>
 
               {/* Dominant 3-Line Masked Serif Headline (Single Page H1) */}
-              <h1 className="mt-2.5 font-editorial text-[20px] font-medium leading-[1.08] tracking-[-0.025em] text-[#F5F1E8] min-[360px]:text-[22px] min-[390px]:text-[24.5px] min-[430px]:text-[26.5px] min-[560px]:mt-3 min-[560px]:text-[34px] md:text-[41px] min-[900px]:text-[45px] lg:mt-3.5 lg:text-[clamp(48px,3.95vw,64px)] xl:text-[clamp(54px,4.15vw,68px)] lg:leading-[1.08]">
+              <h1 className="mt-2.5 font-editorial text-[18.5px] font-medium leading-[1.08] tracking-[-0.025em] text-[#F5F1E8] min-[360px]:text-[20.5px] min-[390px]:text-[22.5px] min-[430px]:text-[25px] min-[560px]:mt-3 min-[560px]:text-[34px] md:text-[41px] min-[900px]:text-[45px] lg:mt-3.5 lg:text-[clamp(48px,3.95vw,64px)] xl:text-[clamp(54px,4.15vw,68px)] lg:leading-[1.08]">
                 <span className="block overflow-hidden pb-[0.05em]">
                   <span data-hero-line="0" className="block">
                     {HERO_CONTENT.headlineLine1}
@@ -305,10 +309,10 @@ export function HeroSection() {
               aria-hidden="true"
               className="pointer-events-none absolute -inset-4 hidden rounded-2xl bg-[radial-gradient(ellipse_at_55%_42%,rgba(139,92,246,0.12)_0%,rgba(139,92,246,0.03)_45%,transparent_72%)] sm:block"
             />
-            <figure className="relative ml-auto w-full max-w-[152px] min-[390px]:max-w-[162px] min-[560px]:max-w-[245px] md:max-w-[320px] lg:max-w-[390px] xl:max-w-[440px] 2xl:max-w-[480px]">
+            <figure className="relative ml-auto w-full max-w-[138px] min-[390px]:max-w-[148px] min-[430px]:max-w-[160px] min-[560px]:max-w-[245px] md:max-w-[320px] lg:max-w-[390px] xl:max-w-[440px] 2xl:max-w-[480px]">
               <div
                 data-hero-portrait-clip
-                className="relative aspect-[4/5] w-full overflow-hidden rounded-[8px] bg-[#151517] ring-1 ring-[#F5F1E8]/12"
+                className="relative aspect-[4/5] w-full overflow-hidden rounded-[8px] bg-[#151517] ring-1 ring-[#F5F1E8]/10"
               >
                 <Image
                   data-hero-portrait-img
@@ -316,8 +320,13 @@ export function HeroSection() {
                   alt={HERO_CONTENT.portrait.alt}
                   fill
                   priority
-                  sizes="(min-width: 1536px) 480px, (min-width: 1280px) 440px, (min-width: 1024px) 390px, (min-width: 768px) 320px, (min-width: 560px) 245px, 162px"
+                  sizes="(min-width: 1536px) 480px, (min-width: 1280px) 440px, (min-width: 1024px) 390px, (min-width: 768px) 320px, (min-width: 560px) 245px, 160px"
                   className="object-cover object-top"
+                />
+                {/* Restrained edge vignette so light sheer backdrop melts into the dark canvas without touching subject */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-[8px] bg-gradient-to-t from-[#050505]/45 via-transparent to-[#050505]/15 shadow-[inset_0_0_40px_rgba(5,5,5,0.45)]"
                 />
               </div>
             </figure>
