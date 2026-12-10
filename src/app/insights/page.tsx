@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { INSIGHTS_HEADER, PUBLISHED_ARTICLES } from "@/data/articles";
+import { SITE_CONFIG } from "@/data/site-config";
 
 export const metadata: Metadata = {
   title: "Insights and Perspectives",
@@ -20,8 +21,32 @@ export const metadata: Metadata = {
 };
 
 export default function InsightsIndexPage() {
+  const origin = SITE_CONFIG.url.replace(/\/$/, "");
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: `${origin}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Insights",
+        item: `${origin}/insights`,
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <Navbar />
       <main id="main-content" className="min-h-screen bg-[#050505] pt-28 pb-24 text-[#F5F1E8]">
         <div className="mx-auto max-w-5xl px-6 lg:px-10">

@@ -107,6 +107,17 @@ test("Built homepage JSON-LD implements valid Person, WebSite, and ProfilePage e
   assert.ok(profilePage, "ProfilePage schema node missing on homepage");
   assert.deepEqual(profilePage["@type"], ["ProfilePage", "WebPage"]);
   assert.equal(profilePage.mainEntity?.["@id"], "https://prakashnimbalkar.com/#person");
+
+  const privacyPath = path.join(APP_BUILD_DIR, "privacy.html");
+  assert.ok(fs.existsSync(privacyPath), "Built privacy.html missing");
+  const privacyHtml = fs.readFileSync(privacyPath, "utf8");
+  const privacySchemas = [...privacyHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) =>
+    JSON.parse(m[1])
+  );
+  const privacyNodes = privacySchemas.flatMap((block) => (Array.isArray(block["@graph"]) ? block["@graph"] : [block]));
+  const privacyCrumb = privacyNodes.find((n) => n["@type"] === "BreadcrumbList");
+  assert.ok(privacyCrumb, "Privacy page must emit BreadcrumbList structured data");
+  assert.equal(privacyCrumb.itemListElement?.length, 2);
 });
 
 test("Production robots.ts and sitemap.ts emit clean crawl rules without dynamic lastmod spoofing", () => {
