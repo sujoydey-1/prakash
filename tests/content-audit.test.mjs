@@ -92,9 +92,11 @@ test("Generated production HTML preserves approved stats, institutions, and excl
     );
   }
   for (const required of [
-    "BUSINESS STRATEGY · EXECUTION · GROWTH",
+    "STRATEGY · LEADERSHIP · GROWTH",
     "Building Businesses.",
     "Empowering Founders.",
+    "Creating Impact.",
+    "Transforming corporate experience into actionable strategies for customer acquisition, revenue growth and sustainable business expansion.",
     "Explore My Expertise",
     "Leadership Beyond the Boardroom.",
     "Entrepreneurship Education",

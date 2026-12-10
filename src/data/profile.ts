@@ -1,12 +1,13 @@
 export const HERO_CONTENT = {
-  label: "BUSINESS STRATEGY · EXECUTION · GROWTH",
+  label: "STRATEGY · LEADERSHIP · GROWTH",
   name: "Prakash Nimbalkar",
   designation: "Business Coach · Startup Mentor · Strategic Advisor",
-  credential: "CERTIFIED INDEPENDENT DIRECTOR · IICA",
+  credential: "Certified Independent Director · IICA",
   headlineLine1: "Building Businesses.",
   headlineLine2: "Empowering Founders.",
+  headlineLine3: "Creating Impact.",
   description:
-    "Bringing decades of corporate leadership and entrepreneurial experience to help founders acquire customers, accelerate revenue and build sustainable businesses.",
+    "Transforming corporate experience into actionable strategies for customer acquisition, revenue growth and sustainable business expansion.",
   primaryCta: {
     label: "Book a Strategy Call",
     href: "https://topmate.io/prakash_nimbalkar/",
