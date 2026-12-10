@@ -321,6 +321,17 @@ html[data-pn-intro="active"] #home [data-hero-line] {
   transform: translate3d(0, 34px, 0);
 }
 
+@media (max-width: 599px) {
+  html[data-pn-intro="active"] #home [data-hero-line] {
+    transform: translate3d(0, 20px, 0);
+  }
+
+  html[data-pn-intro="active"] #home [data-hero-stagger],
+  html[data-pn-intro="active"] #home [data-hero-portrait] {
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
 /* Keep entrance transitions smooth past SignatureIntro unmount (~540ms after reveal start) */
 html:not([data-pn-intro="active"]) header {
   opacity: 1;
