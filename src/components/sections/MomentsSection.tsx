@@ -9,11 +9,13 @@ import { MOMENTS, MOMENTS_HEADER, type MomentItem } from "@/data/moments";
 function MomentEditorialCard({
   item,
   featured,
+  eager,
   onOpen,
   registerTrigger,
 }: {
   item: MomentItem;
   featured?: boolean;
+  eager?: boolean;
   onOpen: (item: MomentItem) => void;
   registerTrigger: (id: string, el: HTMLButtonElement | null) => void;
 }) {
@@ -28,7 +30,7 @@ function MomentEditorialCard({
           src={item.src}
           alt={item.alt}
           fill
-          loading="lazy"
+          loading={eager ? "eager" : "lazy"}
           sizes={
             featured
               ? "(min-width: 1280px) 620px, (min-width: 768px) 46vw, 100vw"
@@ -71,10 +73,48 @@ function MomentEditorialCard({
 }
 
 export function MomentsSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [eagerImages, setEagerImages] = useState(false);
   const [lightboxItem, setLightboxItem] = useState<MomentItem | null>(null);
   const triggerMapRef = useRef<Map<string, HTMLButtonElement>>(new Map());
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const lastOpenedIdRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || eagerImages) return;
+
+    const unlock = () => {
+      setEagerImages(true);
+      io.disconnect();
+      window.removeEventListener("scroll", onScrollCheck);
+    };
+
+    const onScrollCheck = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 900) {
+        unlock();
+      }
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          unlock();
+        }
+      },
+      { rootMargin: "900px 0px" }
+    );
+
+    io.observe(el);
+    window.addEventListener("scroll", onScrollCheck, { passive: true });
+    onScrollCheck();
+
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScrollCheck);
+    };
+  }, [eagerImages]);
 
   const featuredMoments = MOMENTS.filter((m) => m.featured);
   const secondaryMoments = MOMENTS.filter((m) => !m.featured);
@@ -146,6 +186,7 @@ export function MomentsSection() {
 
   return (
     <section
+      ref={sectionRef}
       id="moments"
       aria-labelledby="moments-milestones-heading"
       className="pn-section relative bg-[#0F0F10] text-[#F5F1E8]"
@@ -179,6 +220,7 @@ export function MomentsSection() {
               <MomentEditorialCard
                 item={item}
                 featured
+                eager={eagerImages}
                 onOpen={openLightbox}
                 registerTrigger={registerTrigger}
               />
@@ -195,6 +237,7 @@ export function MomentsSection() {
             <Reveal key={item.id} delayMs={(idx % 3) * 55} className="min-w-0">
               <MomentEditorialCard
                 item={item}
+                eager={eagerImages}
                 onOpen={openLightbox}
                 registerTrigger={registerTrigger}
               />

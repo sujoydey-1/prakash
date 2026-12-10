@@ -108,19 +108,23 @@ async function waitForPageReady(cdp) {
   for (let i = 0; i < 60; i++) {
     const ready = await cdp.evalExpr(`(() => {
       const heroImg = document.querySelector('#home [data-hero-portrait] img');
+      const lineLast = document.querySelector('#home [data-hero-line="2"]');
+      const cred = document.querySelector('#credibility');
       return (
         document.readyState === 'complete' &&
         Boolean(document.querySelector('#home h1')) &&
-        Boolean(document.querySelector('#credibility')) &&
+        Boolean(cred) &&
         Boolean(document.querySelector('#about .pn-body p')) &&
         Boolean(document.querySelector('#contact input#fullName')) &&
         Boolean(document.querySelector('footer')) &&
         Boolean(heroImg && heroImg.complete && heroImg.naturalWidth > 0) &&
-        document.documentElement.dataset.pnIntro !== 'active'
+        document.documentElement.dataset.pnIntro !== 'active' &&
+        (!lineLast || parseFloat(getComputedStyle(lineLast).opacity) > 0.99) &&
+        parseFloat(getComputedStyle(cred).opacity) > 0.99
       );
     })()`).catch(() => false);
     if (ready) return;
-    await sleep(300);
+    await sleep(250);
   }
 }
 
@@ -169,12 +173,14 @@ async function inspectHeroGeometry(cdp) {
         const expertiseCta = document.querySelector('#home a[href="#expertise"]');
         const imgSrc = img?.getAttribute('src') || '';
         return (
-          heroTxt.includes('BUSINESS STRATEGY · EXECUTION · GROWTH') &&
+          heroTxt.includes('STRATEGY · LEADERSHIP · GROWTH') &&
           heroTxt.includes('Prakash Nimbalkar') &&
           heroTxt.includes('Business Coach') &&
           heroTxt.includes('Building Businesses.') &&
           heroTxt.includes('Empowering Founders.') &&
-          heroTxt.includes('CERTIFIED INDEPENDENT DIRECTOR · IICA') &&
+          heroTxt.includes('Creating Impact.') &&
+          heroTxt.includes('Transforming corporate experience into actionable strategies') &&
+          heroTxt.includes('Certified Independent Director · IICA') &&
           Boolean(expertiseCta && expertiseCta.textContent?.includes('Explore My Expertise')) &&
           imgSrc.includes('prakash-hero-executive')
         );
@@ -542,15 +548,15 @@ test("Desktop & tablet hero permanently keeps copy left and photograph right sid
     }
     // Scroll through lazy sections (#about, #impact, #journey, #moments) and verify EVERY image across the page loads cleanly
     await cdp.evalExpr(`(async () => {
-      for (const el of [document.getElementById('about'), document.getElementById('impact'), document.getElementById('journey'), document.getElementById('moments'), ...document.querySelectorAll('#moments figure')]) {
-        el?.scrollIntoView({ behavior: 'instant', block: 'center' });
-        await new Promise(r => setTimeout(r, 150));
-      }
       const imgs = [...document.querySelectorAll('img')].filter(i => !i.closest('[aria-hidden="true"]'));
-      await Promise.race([
-        Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.onload = r; i.onerror = r; }))),
-        new Promise(r => setTimeout(r, 8000))
-      ]);
+      for (const img of imgs) {
+        if (img.complete && img.naturalWidth > 0) continue;
+        img.scrollIntoView({ behavior: 'instant', block: 'center' });
+        const deadline = Date.now() + 2500;
+        while (Date.now() < deadline && (!img.complete || img.naturalWidth === 0)) {
+          await new Promise(r => setTimeout(r, 60));
+        }
+      }
     })()`);
     const allPageImgs = await cdp.evalExpr(`(() => {
       const imgs = [...document.querySelectorAll('img')].filter(i => !i.closest('[aria-hidden="true"]'));
@@ -803,15 +809,15 @@ test("Mobile & compact tablet hero keeps intro text left, portrait right, and cl
 
     // Scroll through lazy sections (#about, #impact, #journey, #moments) and verify EVERY image across the page loads cleanly
     await cdp.evalExpr(`(async () => {
-      for (const el of [document.getElementById('about'), document.getElementById('impact'), document.getElementById('journey'), document.getElementById('moments'), ...document.querySelectorAll('#moments figure')]) {
-        el?.scrollIntoView({ behavior: 'instant', block: 'center' });
-        await new Promise(r => setTimeout(r, 150));
-      }
       const imgs = [...document.querySelectorAll('img')].filter(i => !i.closest('[aria-hidden="true"]'));
-      await Promise.race([
-        Promise.all(imgs.map(i => i.complete ? null : new Promise(r => { i.onload = r; i.onerror = r; }))),
-        new Promise(r => setTimeout(r, 8000))
-      ]);
+      for (const img of imgs) {
+        if (img.complete && img.naturalWidth > 0) continue;
+        img.scrollIntoView({ behavior: 'instant', block: 'center' });
+        const deadline = Date.now() + 2500;
+        while (Date.now() < deadline && (!img.complete || img.naturalWidth === 0)) {
+          await new Promise(r => setTimeout(r, 60));
+        }
+      }
     })()`);
     const allPageImgs = await cdp.evalExpr(`(() => {
       const imgs = [...document.querySelectorAll('img')].filter(i => !i.closest('[aria-hidden="true"]'));
