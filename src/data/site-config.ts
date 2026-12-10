@@ -51,7 +51,7 @@ export const SITE_CONFIG = {
   locale: "en_IN",
   location: "Bengaluru, India",
   email: "prakashnimbal@gmail.com",
-  lastUpdated: "2026-12-08",
+  lastUpdated: "2026-12-10",
   links: {
     topmate: "https://topmate.io/prakash_nimbalkar/",
     linkedin: SOCIAL_PROFILES[0].href,

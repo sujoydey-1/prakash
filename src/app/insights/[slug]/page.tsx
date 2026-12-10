@@ -51,17 +51,51 @@ export default async function ArticleDetailPage({
     notFound();
   }
 
+  const origin = SITE_CONFIG.url.replace(/\/$/, "");
+  const articleUrl = `${origin}/insights/${article.slug}`;
   const articleJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: article.title,
-    description: article.excerpt,
-    datePublished: article.publishedAt,
-    author: {
-      "@type": "Person",
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url,
-    },
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${articleUrl}#article`,
+        headline: article.title,
+        description: article.excerpt,
+        datePublished: article.publishedAt,
+        dateModified: article.publishedAt,
+        mainEntityOfPage: articleUrl,
+        inLanguage: "en-IN",
+        author: {
+          "@id": `${origin}/#person`,
+        },
+        publisher: {
+          "@id": `${origin}/#person`,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${origin}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Insights",
+            item: `${origin}/insights`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: article.title,
+            item: articleUrl,
+          },
+        ],
+      },
+    ],
   };
 
   return (
