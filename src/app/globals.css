@@ -266,25 +266,6 @@
   }
 }
 
-.text-chrome-gradient {
-  background: linear-gradient(135deg, #F5F1E8 0%, #D9D6CF 55%, #A78BFA 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.executive-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(217, 214, 207, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(217, 214, 207, 0.04) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
-.portrait-bottom-fade {
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 76%, rgba(0, 0, 0, 0) 100%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 76%, rgba(0, 0, 0, 0) 100%);
-}
-
 /* Pre-paint zero-flash & coordinated one-time intro reveal hooks */
 html[data-pn-intro="active"] {
   background-color: #F5F1E8 !important;

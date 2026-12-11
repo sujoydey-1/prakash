@@ -63,6 +63,6 @@
 ---
 
 ## 5. Active Photographs & Logos (`public/`)
-- **`public/images/`**: Active web assets organized cleanly (`hero/prakash-hero-executive.webp` + `hero/prakash-hero-{320,480,640,768}.webp`, `about/prakash-about-library.webp`, `impact/founder-engagement-session.webp`, `impact/keynote-leadership-session.webp`, 8 curated `gallery/*.webp`, and `og-prakash-nimbalkar.png` `1200×630`). Raw originals and archives remain safely outside `public/` in `.gitignore`d storage.
+- **`public/images/`**: Active web assets organized cleanly (`hero/prakash-hero-executive.webp` `768×960`, `about/prakash-about-library.webp`, `impact/founder-engagement-session.webp`, `impact/keynote-leadership-session.webp`, 8 curated `gallery/*.webp`, and `og-prakash-nimbalkar.png` `1200×630`). Raw originals and unused size derivatives remain safely outside `public/` in `.gitignore`d storage.
 - **`public/logos/`** (22 active assets): Official brand logos for Bombay Dyeing, Allen Solly, Peter England, Geberit India, Ador Fontech, Wadhwani Foundation, NASSCOM, MeitY, Steinbeis, Physics Wallah, PW Institute of Innovation, AIC-IIIT Kottayam, TiE Bangalore, iTNT Hub, UnLtd India, Mount Carmel College, Ramaiah Institute of Management, CMS Business School, Alliance University, MBA ESG, University of Kashmir, and IICA. *(Best Advertising official Middle East logo remains unconfirmed/pending client supply).*
 - **Permanently Excluded from Public Website:** `Akar Infomedia`, `Aurone Ventures`, `Aasabie`.
