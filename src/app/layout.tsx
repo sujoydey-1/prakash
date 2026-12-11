@@ -103,8 +103,8 @@ export default function RootLayout({
         image: {
           "@type": "ImageObject",
           url: `${CANONICAL_ORIGIN}/images/hero/prakash-hero-executive.webp`,
-          width: 672,
-          height: 840,
+          width: 768,
+          height: 960,
           caption:
             "Prakash Nimbalkar — Business Coach, Startup Mentor, Strategic Advisor & Certified Independent Director",
         },
