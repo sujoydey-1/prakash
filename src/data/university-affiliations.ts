@@ -9,7 +9,6 @@ export const UNIVERSITY_AFFILIATIONS_HEADER = {
   heading: "Bridging Academia & Industry.",
   description:
     "Sharing real-world business experience with the next generation of leaders and entrepreneurs through academic and institutional engagement.",
-  credibilityLine: "6 Academic & Institutional Affiliations",
 } as const;
 
 export const UNIVERSITY_AFFILIATIONS: readonly UniversityAffiliation[] = [

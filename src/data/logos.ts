@@ -118,7 +118,7 @@ export const ORGANISATION_LOGOS: Record<string, OrganisationLogoAsset> = {
     name: "Mount Carmel College",
     logoSrc: "/logos/mount-carmel-college.webp",
     alt: "Mount Carmel College official logo",
-    surface: "dark",
+    surface: "light",
   },
   "Ramaiah Institute of Management": {
     name: "Ramaiah Institute of Management",
@@ -134,9 +134,9 @@ export const ORGANISATION_LOGOS: Record<string, OrganisationLogoAsset> = {
   },
   "Alliance University": {
     name: "Alliance University",
-    logoSrc: "/logos/alliance-university.svg",
-    alt: "Alliance University official emblem",
-    surface: "dark",
+    logoSrc: "/logos/alliance-university.webp",
+    alt: "Alliance University official logo",
+    surface: "light",
   },
   "MBA ESG": {
     name: "MBA ESG",

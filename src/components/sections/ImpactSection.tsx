@@ -40,7 +40,7 @@ function ContributionVisual({
   return (
     <PerspectiveTiltCard maxTiltDeg={2.2} className="group">
       <div className="overflow-hidden rounded-[14px] border border-black/12 bg-white shadow-[0_18px_40px_-24px_rgba(0,0,0,0.18)] transition-shadow duration-500 group-hover:shadow-[0_22px_48px_-20px_rgba(0,0,0,0.24)]">
-        <div className="relative flex h-[144px] w-full items-center justify-center bg-gradient-to-br from-[#FFFFFF] via-[#FAF8F4] to-[#F3EFE6] px-5 py-5 sm:h-[176px] sm:px-6 sm:py-6 md:h-[205px] lg:h-[230px] xl:h-[248px]">
+        <div className="relative flex h-[144px] w-full items-center justify-center bg-white px-5 py-5 sm:h-[176px] sm:px-6 sm:py-6 md:h-[205px] lg:h-[230px] xl:h-[248px]">
           {item.logo ? (
             <>
               {/* eslint-disable-next-line @next/next/no-img-element */}

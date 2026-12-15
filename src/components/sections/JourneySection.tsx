@@ -34,16 +34,10 @@ function JourneyLogoTile({
     );
   }
 
-  const isDarkSurface = asset.surface === "dark";
-
   return (
     <div
       title={context}
-      className={`flex h-[54px] w-full max-w-[148px] items-center justify-center overflow-hidden rounded-[4px] border px-3 py-2 transition-colors duration-200 sm:h-[58px] ${
-        isDarkSurface
-          ? "border-[#2A2A2E] bg-[#0B0B0D] group-hover:border-[#8B5CF6]/45"
-          : "border-[#2A2A2E]/35 bg-[#F5F1E8] group-hover:border-[#A78BFA]/60"
-      }`}
+      className="flex h-[54px] w-full max-w-[148px] items-center justify-center overflow-hidden rounded-[4px] border border-[#2A2A2E]/35 bg-white px-3 py-2 transition-colors duration-200 group-hover:border-[#A78BFA]/60 sm:h-[58px]"
     >
       {/* Using img preserves exact aspect ratio across SVG & raster brand marks */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
