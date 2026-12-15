@@ -40,41 +40,22 @@ function ContributionVisual({
   return (
     <PerspectiveTiltCard maxTiltDeg={2.2} className="group">
       <div className="overflow-hidden rounded-[14px] border border-black/12 bg-white shadow-[0_18px_40px_-24px_rgba(0,0,0,0.18)] transition-shadow duration-500 group-hover:shadow-[0_22px_48px_-20px_rgba(0,0,0,0.24)]">
-        <div className="relative flex h-[144px] w-full flex-col justify-between bg-gradient-to-br from-[#FFFFFF] via-[#FAF8F4] to-[#F3EFE6] px-5 py-4 sm:h-[176px] sm:px-6 sm:py-5 md:h-[205px]">
-          <div className="flex items-center justify-between gap-4">
-            <span className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-[#6E6A63]">
-              {item.focusTag}
-            </span>
-            <span
-              className="h-px w-8 bg-[#8B5CF6]/65 transition-all duration-500 group-hover:w-12"
-              aria-hidden="true"
-            />
-          </div>
-
-          <div className="my-auto flex items-center justify-center py-2">
-            {item.logo ? (
-              <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={item.logo.src}
-                  alt={item.logo.alt}
-                  loading="lazy"
-                  className="max-h-14 w-auto max-w-[180px] object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03] md:max-h-16"
-                />
-              </>
-            ) : (
-              <p className="font-editorial text-2xl tracking-[-0.02em] text-[#111111]">
-                {item.organisation}
-              </p>
-            )}
-          </div>
-
-          <div className="flex items-center justify-between gap-3 border-t border-black/8 pt-2.5 text-[11px] text-[#5A564F]">
-            <span className="truncate">{item.roleTitle}</span>
-            <span className="shrink-0 font-semibold text-[#111111]">
-              {item.metrics[0]?.value}
-            </span>
-          </div>
+        <div className="relative flex h-[144px] w-full items-center justify-center bg-gradient-to-br from-[#FFFFFF] via-[#FAF8F4] to-[#F3EFE6] px-5 py-5 sm:h-[176px] sm:px-6 sm:py-6 md:h-[205px]">
+          {item.logo ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={item.logo.src}
+                alt={item.logo.alt}
+                loading="eager"
+                className="max-h-[84px] w-auto max-w-[min(270px,88%)] object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03] md:max-h-[96px]"
+              />
+            </>
+          ) : (
+            <p className="font-editorial text-2xl tracking-[-0.02em] text-[#111111]">
+              {item.organisation}
+            </p>
+          )}
         </div>
       </div>
     </PerspectiveTiltCard>
