@@ -205,7 +205,7 @@ export function ExpertiseSection() {
           <PerspectiveTiltCard maxTiltDeg={2.2} className="flex h-full w-full">
             <article
               data-expertise-card={area.id}
-              className={`group flex h-full w-full flex-col justify-between border bg-[#151517] p-5 transition-colors duration-200 lg:p-6 ${
+              className={`group flex h-full w-full flex-col justify-between border bg-[#151517] p-5 transition-colors duration-200 lg:p-6 xl:p-7 ${
                 isExpanded
                   ? "border-[#8B5CF6]/75 bg-[#18181B]"
                   : "border-[#2A2A2E] hover:border-[#8B5CF6]/65 hover:shadow-[0_18px_42px_-16px_rgba(139,92,246,0.3)]"
@@ -294,7 +294,7 @@ export function ExpertiseSection() {
     >
       <div className="pn-container">
         {/* Section Header */}
-        <Reveal className="max-w-3xl">
+        <Reveal className="max-w-[min(100%,52rem)]">
           <p className="pn-eyebrow inline-flex items-center gap-2.5 text-[#A78BFA]">
             <span className="h-[1px] w-6 bg-[#8B5CF6]" aria-hidden="true" />
             {EXPERTISE_HEADER.label}
@@ -309,7 +309,7 @@ export function ExpertiseSection() {
 
         {/* Balanced 2 × 2 Desktop Grid: Row 1 (2 Cards) + Dedicated Row 1 Service Drawer */}
         <div className="mt-8">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5 xl:gap-6">
             {ROW_ONE_AREAS.map((area, idx) => renderCard(area, idx))}
           </div>
 
@@ -328,8 +328,8 @@ export function ExpertiseSection() {
         </div>
 
         {/* Row 2 (2 Cards) + Dedicated Row 2 Service Drawer */}
-        <div className="mt-4 lg:mt-5">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
+        <div className="mt-4 lg:mt-5 xl:mt-6">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5 xl:gap-6">
             {ROW_TWO_AREAS.map((area, idx) => renderCard(area, idx + 2))}
           </div>
 

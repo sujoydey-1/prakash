@@ -7,6 +7,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 import { BASE_NAV_ITEMS, SITE_CONFIG, type NavItem } from "@/data/site-config";
 import { PUBLISHED_ARTICLES } from "@/data/articles";
 import { scrollToSection } from "@/lib/scroll";
+import { PageContainer } from "@/components/layout/PageContainer";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -118,7 +119,7 @@ export function Navbar() {
           : "bg-gradient-to-b from-[#050505]/90 via-[#050505]/40 to-transparent py-3.5"
       }`}
     >
-      <div className="pn-container flex items-center justify-between">
+      <PageContainer className="flex items-center justify-between gap-4">
         {/* Typographic Brand Identity */}
         {isHome ? (
           <a
@@ -224,7 +225,7 @@ export function Navbar() {
             )}
           </button>
         </div>
-      </div>
+      </PageContainer>
 
       {/* Mobile Menu Drawer */}
       {mobileOpen && (

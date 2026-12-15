@@ -1,5 +1,5 @@
 export interface LeadershipMetric {
-  value: string;
+  value?: string;
   label: string;
   sublabel?: string;
 }
@@ -79,12 +79,10 @@ export const LEADERSHIP_CONTRIBUTIONS: LeadershipContribution[] = [
     ],
     metrics: [
       {
-        value: "20% → 45%",
         label: "Channel Sales Share (2013–2015)",
         sublabel: "Observed alongside broader channel initiatives",
       },
       {
-        value: "500+ Members",
         label: "Channel Sales Training",
         sublabel: "Capability-building across partner teams",
       },

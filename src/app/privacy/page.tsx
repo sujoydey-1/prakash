@@ -43,7 +43,8 @@ export default function PrivacyPage() {
       />
       <Navbar />
       <main id="main-content" className="min-h-screen bg-[#050505] pt-28 pb-24 text-[#F5F1E8]">
-        <div className="mx-auto max-w-3xl px-6 lg:px-10">
+        <div className="pn-container">
+          <div className="max-w-3xl">
           <Link
             href="/"
             prefetch={false}
@@ -112,6 +113,7 @@ export default function PrivacyPage() {
                 .
               </p>
             </section>
+          </div>
           </div>
         </div>
       </main>

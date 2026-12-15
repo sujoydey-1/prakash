@@ -150,14 +150,14 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-[84px] bg-[#050505] py-14 text-[#F5F1E8] md:py-16 lg:py-[68px]"
+      className="pn-section relative bg-[#050505] text-[#F5F1E8]"
     >
       <div className="pn-container">
         <div
           data-testid="contact-split-grid"
-          className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,0.56fr)_minmax(0,0.44fr)] md:items-stretch md:gap-8 lg:grid-cols-[minmax(0,0.57fr)_minmax(0,0.43fr)] lg:gap-10 xl:gap-12"
+          className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,0.56fr)_minmax(0,0.44fr)] md:items-stretch md:gap-8 lg:grid-cols-[minmax(0,0.58fr)_minmax(0,0.42fr)] lg:gap-12 xl:gap-14"
         >
-          {/* Left (~57% desktop): Editorial Header & Integrated Enquiry Form */}
+          {/* Left (~58% desktop): Editorial Header & Integrated Enquiry Form */}
           <Reveal className="flex min-w-0 flex-col justify-between">
             <div>
               <p className="pn-eyebrow inline-flex items-center gap-2.5 text-[#A78BFA]">
@@ -165,11 +165,11 @@ export function ContactSection() {
                 WORK WITH ME
               </p>
 
-              <h2 className="mt-3 max-w-[600px] font-editorial text-[clamp(30px,3vw,44px)] font-medium leading-[1.1] tracking-[-0.015em] text-[#F5F1E8]">
+              <h2 className="mt-3 max-w-[min(100%,44rem)] font-editorial text-[clamp(30px,3vw,46px)] font-medium leading-[1.1] tracking-[-0.015em] text-[#F5F1E8]">
                 Ready to Build Your Next Stage of Growth?
               </h2>
 
-              <p className="mt-3 max-w-[540px] font-sans text-[15.5px] leading-[1.6] text-[#BDB7AE] lg:text-[16.5px]">
+              <p className="pn-body mt-3 max-w-[min(100%,40rem)] text-[#BDB7AE]">
                 Tell me about your business, your challenges and what you want
                 to achieve.
               </p>
@@ -396,7 +396,7 @@ export function ContactSection() {
           <Reveal delayMs={90} className="min-w-0">
             <div
               data-testid="contact-ivory-panel"
-              className="flex h-full flex-col justify-between gap-6 rounded-[6px] border border-[#111111]/10 bg-[#F2EEE6] p-6 text-[#111111] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)] md:p-7 lg:p-9"
+              className="flex h-full flex-col justify-between gap-6 rounded-[6px] border border-[#111111]/10 bg-[#F2EEE6] p-6 text-[#111111] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)] md:p-7 lg:p-9 xl:p-10"
             >
               <div>
                 <p className="pn-eyebrow inline-flex items-center gap-2 text-[#5B21B6]">

@@ -21,13 +21,13 @@ function ContributionVisual({
     return (
       <PerspectiveTiltCard maxTiltDeg={2.2} className="group">
         <div className="overflow-hidden rounded-[14px] border border-black/10 bg-[#0F0F10] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.28)] transition-shadow duration-500 group-hover:shadow-[0_22px_48px_-20px_rgba(0,0,0,0.34)]">
-          <div className="relative h-[196px] w-full overflow-hidden bg-[#151517] sm:h-[225px] md:h-[250px] lg:h-[270px]">
+          <div className="relative h-[196px] w-full overflow-hidden bg-[#151517] sm:h-[225px] md:h-[250px] lg:h-[285px] xl:h-[310px]">
             <Image
               src={item.image.src}
               alt={item.image.alt}
               fill
               loading="lazy"
-              sizes="(min-width: 1024px) 420px, (min-width: 768px) 340px, 100vw"
+              sizes="(min-width: 1280px) 560px, (min-width: 1024px) 420px, (min-width: 768px) 340px, 100vw"
               style={{ objectPosition: item.image.objectPosition ?? "50% 50%" }}
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
             />
@@ -40,7 +40,7 @@ function ContributionVisual({
   return (
     <PerspectiveTiltCard maxTiltDeg={2.2} className="group">
       <div className="overflow-hidden rounded-[14px] border border-black/12 bg-white shadow-[0_18px_40px_-24px_rgba(0,0,0,0.18)] transition-shadow duration-500 group-hover:shadow-[0_22px_48px_-20px_rgba(0,0,0,0.24)]">
-        <div className="relative flex h-[144px] w-full items-center justify-center bg-gradient-to-br from-[#FFFFFF] via-[#FAF8F4] to-[#F3EFE6] px-5 py-5 sm:h-[176px] sm:px-6 sm:py-6 md:h-[205px]">
+        <div className="relative flex h-[144px] w-full items-center justify-center bg-gradient-to-br from-[#FFFFFF] via-[#FAF8F4] to-[#F3EFE6] px-5 py-5 sm:h-[176px] sm:px-6 sm:py-6 md:h-[205px] lg:h-[230px] xl:h-[248px]">
           {item.logo ? (
             <>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -70,14 +70,14 @@ export function ImpactSection() {
     >
       <div className="pn-container">
         <Reveal>
-          <div className="max-w-3xl">
+          <div className="max-w-[min(100%,52rem)]">
             <p className="pn-eyebrow text-[#6E6A63]">
               {LEADERSHIP_HEADER.label}
             </p>
             <h2 className="pn-section-title mt-3 text-[#111111]">
               {LEADERSHIP_HEADER.heading}
             </h2>
-            <p className="pn-body mt-3 max-w-2xl text-[#524E48]">
+            <p className="pn-body mt-3 max-w-[min(100%,46rem)] text-[#524E48]">
               {LEADERSHIP_HEADER.subheading}
             </p>
           </div>
@@ -90,9 +90,9 @@ export function ImpactSection() {
             return (
               <Reveal key={item.slug} delayMs={50}>
                 <article className="py-8 md:py-10">
-                  <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8 lg:gap-11">
+                  <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8 lg:gap-12 xl:gap-14">
                     <div
-                      className={`mx-auto w-full max-w-[400px] min-w-0 md:col-span-5 md:max-w-none lg:col-span-4 ${
+                      className={`mx-auto w-full max-w-[440px] min-w-0 md:col-span-5 md:max-w-none lg:col-span-5 xl:col-span-4 ${
                         isVisualRight ? "md:order-2" : "md:order-1"
                       }`}
                     >
@@ -100,7 +100,7 @@ export function ImpactSection() {
                     </div>
 
                     <div
-                      className={`min-w-0 md:col-span-7 lg:col-span-8 ${
+                      className={`min-w-0 md:col-span-7 lg:col-span-7 xl:col-span-8 ${
                         isVisualRight ? "md:order-1" : "md:order-2"
                       }`}
                     >
@@ -133,12 +133,12 @@ export function ImpactSection() {
                         {item.headline}
                       </h3>
 
-                      <p className="pn-body mt-2.5 max-w-2xl text-[#3E3B37]">
+                      <p className="pn-body mt-2.5 max-w-[min(100%,50rem)] text-[#3E3B37]">
                         {item.narrative}
                       </p>
 
                       {item.highlights.length > 0 && (
-                        <ul className="mt-3.5 max-w-2xl space-y-1.5">
+                        <ul className="mt-3.5 max-w-[min(100%,50rem)] space-y-1.5">
                           {item.highlights.map((point) => (
                             <li
                               key={point}
@@ -162,24 +162,43 @@ export function ImpactSection() {
                               : "min-[380px]:grid-cols-2"
                           }`}
                         >
-                          {item.metrics.map((metric) => (
-                            <div
-                              key={`${item.slug}-${metric.label}`}
-                              className="rounded-lg border border-black/8 bg-[#FAF8F4] px-4 py-3.5 transition-colors duration-300 hover:bg-white"
-                            >
-                              <p className="font-editorial text-xl leading-tight tracking-[-0.015em] text-[#111111] lg:text-2xl">
-                                {metric.value}
-                              </p>
-                              <p className="mt-2.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#3E3B37]">
-                                {metric.label}
-                              </p>
-                              {metric.sublabel && (
-                                <p className="mt-[7px] text-xs text-[#6E6A63]">
-                                  {metric.sublabel}
+                          {item.metrics.map((metric) => {
+                            const hasValue = Boolean(metric.value);
+                            return (
+                              <div
+                                key={`${item.slug}-${metric.label}`}
+                                className={`rounded-lg border border-black/8 bg-[#FAF8F4] px-4 py-3.5 transition-colors duration-300 hover:bg-white ${
+                                  hasValue ? "" : "flex h-full flex-col justify-center py-4"
+                                }`}
+                              >
+                                {hasValue && (
+                                  <p className="font-editorial text-xl leading-tight tracking-[-0.015em] text-[#111111] lg:text-2xl">
+                                    {metric.value}
+                                  </p>
+                                )}
+                                <p
+                                  className={
+                                    hasValue
+                                      ? "mt-2.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#3E3B37]"
+                                      : "text-[13.5px] font-semibold leading-[1.35] tracking-[0.01em] text-[#111111] sm:text-[14px]"
+                                  }
+                                >
+                                  {metric.label}
                                 </p>
-                              )}
-                            </div>
-                          ))}
+                                {metric.sublabel && (
+                                  <p
+                                    className={
+                                      hasValue
+                                        ? "mt-[7px] text-xs text-[#6E6A63]"
+                                        : "mt-1.5 text-[13.5px] leading-[1.45] text-[#5A564F]"
+                                    }
+                                  >
+                                    {metric.sublabel}
+                                  </p>
+                                )}
+                              </div>
+                            );
+                          })}
                         </div>
                       )}
                     </div>

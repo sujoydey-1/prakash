@@ -39,7 +39,7 @@ function JourneyLogoTile({
   return (
     <div
       title={context}
-      className={`flex h-[54px] w-full max-w-[120px] items-center justify-center overflow-hidden rounded-[4px] border px-2.5 py-2 transition-colors duration-200 ${
+      className={`flex h-[54px] w-full max-w-[148px] items-center justify-center overflow-hidden rounded-[4px] border px-3 py-2 transition-colors duration-200 sm:h-[58px] ${
         isDarkSurface
           ? "border-[#2A2A2E] bg-[#0B0B0D] group-hover:border-[#8B5CF6]/45"
           : "border-[#2A2A2E]/35 bg-[#F5F1E8] group-hover:border-[#A78BFA]/60"
@@ -65,7 +65,7 @@ export function JourneySection() {
     >
       <div className="pn-container">
         {/* Section Introduction */}
-        <Reveal className="max-w-3xl">
+        <Reveal className="max-w-[min(100%,52rem)]">
           <p className="pn-eyebrow inline-flex items-center gap-2.5 text-[#A78BFA]">
             <span className="h-[1px] w-6 bg-[#8B5CF6]" aria-hidden="true" />
             {JOURNEY_HEADER.label}
@@ -73,7 +73,7 @@ export function JourneySection() {
           <h2 className="pn-section-title mt-3 leading-[1.16] text-[#F5F1E8]">
             {JOURNEY_HEADER.heading}
           </h2>
-          <p className="pn-body mt-3.5 max-w-2xl text-[#BDB7AE]">
+          <p className="pn-body mt-3.5 max-w-[min(100%,46rem)] text-[#BDB7AE]">
             {JOURNEY_HEADER.subheading}
           </p>
         </Reveal>
@@ -197,7 +197,7 @@ export function JourneySection() {
                         <p className="mt-0.5 text-[15px] font-medium text-[#A78BFA]">
                           {cred.roleTitle}
                         </p>
-                        <p className="pn-body-sm mt-2 max-w-3xl text-[#BDB7AE]">
+                        <p className="pn-body-sm mt-2 max-w-[min(100%,54rem)] text-[#BDB7AE]">
                           {cred.description}
                         </p>
                       </div>

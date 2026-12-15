@@ -4,6 +4,7 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { BASE_NAV_ITEMS, SITE_CONFIG, SOCIAL_PROFILES } from "@/data/site-config";
 import { PUBLISHED_ARTICLES } from "@/data/articles";
 import { SocialBrandIcon } from "@/components/social/SocialProfileLinks";
+import { PageContainer } from "@/components/layout/PageContainer";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -29,7 +30,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[#2A2A2E] bg-[#050505] text-[#F5F1E8]">
-      <div className="pn-container pt-10 pb-7 lg:pt-11 lg:pb-8">
+      <PageContainer className="pt-10 pb-7 lg:pt-12 lg:pb-8">
         <div className="grid grid-cols-1 gap-8 min-[560px]:grid-cols-2 md:grid-cols-12 md:gap-8 lg:gap-12">
           {/* Column One: Wordmark & Concise Professional Identity */}
           <div className="min-w-0 min-[560px]:col-span-2 md:col-span-5">
@@ -39,7 +40,7 @@ export function Footer() {
             <p className="pn-designation mt-2 text-[#D9D6CF]">
               Business Coach · Startup Mentor · Strategic Advisor
             </p>
-            <p className="pn-footer-text mt-3 max-w-sm text-[#BDB7AE]">
+            <p className="pn-footer-text mt-3 max-w-[min(100%,28rem)] text-[#BDB7AE]">
               Executive advisory on customer acquisition, go-to-market
               execution, and sustainable revenue growth.
             </p>
@@ -128,7 +129,7 @@ export function Footer() {
             </Link>
           </div>
         </div>
-      </div>
+      </PageContainer>
     </footer>
   );
 }

@@ -13,7 +13,8 @@
     "test:hero:browser": "node --test tests/hero-layout-browser.test.mjs",
     "test:content": "node --test tests/content-audit.test.mjs",
     "test:seo": "node --test tests/seo-audit.test.mjs",
-    "test:contact": "node --test tests/contact-form.test.mjs"
+    "test:contact": "node --test tests/contact-form.test.mjs",
+    "test:responsive": "node --test tests/responsive-system.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.503.0",

@@ -33,8 +33,8 @@ function MomentEditorialCard({
           loading={eager ? "eager" : "lazy"}
           sizes={
             featured
-              ? "(min-width: 1280px) 620px, (min-width: 768px) 46vw, 100vw"
-              : "(min-width: 1024px) 420px, (min-width: 520px) 46vw, 100vw"
+              ? "(min-width: 1280px) 880px, (min-width: 768px) 46vw, 100vw"
+              : "(min-width: 1280px) 580px, (min-width: 520px) 46vw, 100vw"
           }
           className={`${item.objectPosition ?? "object-[50%_22%]"} object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transform-none`}
         />
@@ -193,18 +193,18 @@ export function MomentsSection() {
     >
       <div className="pn-container">
         <Reveal>
-          <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2.5 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-[#A78BFA] sm:text-[12px]">
+          <div className="max-w-[min(100%,48rem)]">
+            <p className="pn-eyebrow inline-flex items-center gap-2.5 text-[#A78BFA]">
               <span className="h-[1px] w-6 bg-[#8B5CF6]" aria-hidden="true" />
               {MOMENTS_HEADER.label}
             </p>
             <h2
               id="moments-milestones-heading"
-              className="mt-3 font-editorial text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-[#F5F1E8] sm:text-[36px] lg:text-[clamp(38px,3vw,46px)]"
+              className="pn-section-title mt-3 text-[#F5F1E8]"
             >
               {MOMENTS_HEADER.heading}
             </h2>
-            <p className="mt-3 font-sans text-[15px] leading-[1.6] text-[#BDB7AE] sm:text-[16px] lg:text-[17px]">
+            <p className="pn-body mt-3 text-[#BDB7AE]">
               {MOMENTS_HEADER.subheading}
             </p>
           </div>
@@ -213,7 +213,7 @@ export function MomentsSection() {
         {/* Row 1: Two Featured Editorial Photography Cards */}
         <div
           data-testid="moments-featured-grid"
-          className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-10 lg:gap-7"
+          className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-10 lg:gap-7 xl:gap-8"
         >
           {featuredMoments.map((item, idx) => (
             <Reveal key={item.id} delayMs={idx * 55} className="min-w-0">
@@ -231,7 +231,7 @@ export function MomentsSection() {
         {/* Rows 2 & 3: Balanced 3-Column Desktop / 2-Column Tablet Photography Grid */}
         <div
           data-testid="moments-editorial-grid"
-          className="mt-7 grid grid-cols-1 gap-6 min-[520px]:grid-cols-2 lg:mt-8 lg:grid-cols-3 lg:gap-7"
+          className="mt-7 grid grid-cols-1 gap-6 min-[520px]:grid-cols-2 lg:mt-8 lg:grid-cols-3 lg:gap-7 xl:gap-8"
         >
           {secondaryMoments.map((item, idx) => (
             <Reveal key={item.id} delayMs={(idx % 3) * 55} className="min-w-0">

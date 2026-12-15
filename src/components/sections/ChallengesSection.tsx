@@ -26,9 +26,9 @@ export function ChallengesSection() {
       className="pn-section relative border-t border-[#111111]/10 bg-[#F2EEE6] text-[#111111]"
     >
       <div className="pn-container">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center md:gap-9 lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] md:items-center md:gap-[clamp(2rem,3.5vw,4.5rem)]">
           {/* Left Balanced Editorial Framing */}
-          <div className="min-w-0 md:col-span-5 lg:col-span-5">
+          <div className="min-w-0">
             <Reveal>
               <p className="pn-eyebrow inline-flex items-center gap-2.5 text-[#5B21B6]">
                 <span className="h-[1px] w-6 bg-[#8B5CF6]" aria-hidden="true" />
@@ -37,14 +37,14 @@ export function ChallengesSection() {
               <h2 className="pn-section-title mt-3 text-[#111111]">
                 {CHALLENGES_CONTENT.heading}
               </h2>
-              <p className="pn-body mt-3.5 max-w-md text-[#27272A]">
+              <p className="pn-body mt-3.5 max-w-[min(100%,34rem)] text-[#27272A]">
                 {CHALLENGES_CONTENT.subheading}
               </p>
             </Reveal>
           </div>
 
           {/* Right Uniform Two-Column, Three-Row Grid (identical dimensions on mobile 360px+, tablet, and desktop) */}
-          <div className="min-w-0 md:col-span-7 lg:col-span-7">
+          <div className="min-w-0">
             <div
               data-testid="challenges-grid"
               className="grid grid-cols-1 divide-y divide-[#111111]/14 border border-[#111111]/14 bg-[#FAF8F4] shadow-[0_18px_45px_-28px_rgba(17,17,17,0.14)] min-[360px]:grid-cols-2 min-[360px]:auto-rows-fr min-[360px]:divide-y-0"

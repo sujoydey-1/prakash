@@ -172,7 +172,7 @@ export function HeroSection() {
       aria-label="Prakash Nimbalkar — Business Coach, Startup Mentor and Strategic Advisor"
       onPointerMove={handleHeroPointerMove}
       onPointerLeave={handleHeroPointerLeave}
-      className="relative overflow-hidden bg-[#080809] pt-18 pb-6 min-[560px]:pt-20 md:pt-21 lg:pt-22 lg:pb-7"
+      className="relative overflow-hidden bg-[#080809] pt-18 pb-6 min-[560px]:pt-20 md:pt-21 lg:pt-[clamp(4.5rem,8.2vh,5.5rem)] lg:pb-[clamp(1.25rem,2.4vh,1.75rem)]"
     >
       {/* Signature background atmosphere: radial spotlight + violet arc + 9 silk-wave curves */}
       <div
@@ -258,10 +258,10 @@ export function HeroSection() {
       />
 
       <div className="pn-container relative">
-        {/* Balanced Two-Column Editorial Grid — 60:40 mobile, 55:45 tablet, 58:42 laptop, 55:45 desktop */}
+        {/* Balanced Two-Column Editorial Grid — 60:40 mobile, 55:45 tablet, 58:42 laptop & desktop */}
         <div
           data-testid="hero-two-col-grid"
-          className="grid grid-cols-[minmax(0,60fr)_minmax(0,40fr)] items-center gap-x-3 gap-y-4 min-[390px]:gap-x-3.5 min-[560px]:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] min-[560px]:gap-x-5 min-[560px]:gap-y-0 md:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] md:gap-x-7 lg:grid-cols-[minmax(0,58fr)_minmax(0,42fr)] lg:gap-x-8 xl:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] xl:gap-x-9 2xl:gap-x-11"
+          className="grid grid-cols-[minmax(0,60fr)_minmax(0,40fr)] items-center gap-x-3 gap-y-4 min-[390px]:gap-x-3.5 min-[560px]:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] min-[560px]:gap-x-5 min-[560px]:gap-y-0 md:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] md:gap-x-7 lg:grid-cols-[minmax(0,58fr)_minmax(0,42fr)] lg:gap-x-[clamp(24px,2.2vw,44px)]"
         >
           {/* LEFT COLUMN: Eyebrow, Identity, 3-Line Masked Headline, Description with Violet Bar, IICA, CTAs */}
           <div data-hero-copy className="contents min-w-0 min-[560px]:block">
@@ -269,7 +269,7 @@ export function HeroSection() {
               {/* Editorial Eyebrow (0.10s) */}
               <div
                 data-hero-stagger="0"
-                className="inline-flex items-center gap-2 font-sans text-[9.5px] font-medium uppercase leading-[1.35] tracking-[0.055em] text-[#A78BFA] min-[390px]:text-[10px] min-[390px]:tracking-[0.065em] min-[430px]:text-[10.5px] sm:gap-2.5 sm:text-[11.5px] sm:tracking-[0.13em] lg:text-[12px] lg:tracking-[0.15em] xl:text-[12.5px]"
+                className="inline-flex items-center gap-2 font-sans text-[clamp(9.5px,2.2vw,10.5px)] font-medium uppercase leading-[1.35] tracking-[0.055em] text-[#A78BFA] min-[390px]:tracking-[0.065em] sm:gap-2.5 sm:text-[clamp(11px,0.2vw+9.5px,13px)] sm:tracking-[0.13em] lg:tracking-[0.15em]"
               >
                 <span
                   className="hidden h-px w-5 shrink-0 bg-[#8B5CF6] sm:inline-block lg:w-6"
@@ -280,17 +280,17 @@ export function HeroSection() {
 
               {/* Authoritative Name & Designation (0.165s) */}
               <div data-hero-stagger="1">
-                <p className="mt-2 font-editorial text-[20px] font-medium leading-[1.12] tracking-[-0.015em] text-[#F5F1E8] min-[390px]:text-[21px] min-[430px]:text-[22px] min-[560px]:mt-2.5 min-[560px]:text-[25px] md:text-[26px] lg:text-[28px] xl:text-[32px]">
+                <p className="mt-2 font-editorial text-[clamp(20px,1.1vw+16.5px,34px)] font-medium leading-[1.12] tracking-[-0.015em] text-[#F5F1E8] min-[560px]:mt-2.5">
                   {HERO_CONTENT.name}
                 </p>
 
-                <p className="mt-1 font-sans text-[12px] font-normal leading-[1.42] tracking-[0.01em] text-[#BDB7AE] min-[560px]:text-[13px] md:text-[13px] lg:text-[14px] xl:text-[15px]">
+                <p className="mt-1 font-sans text-[clamp(12px,0.25vw+11.2px,16px)] font-normal leading-[1.42] tracking-[0.01em] text-[#BDB7AE]">
                   {HERO_CONTENT.designation}
                 </p>
               </div>
 
               {/* Dominant 3-Line Masked Serif Headline (0.30s -> 0.54s, 120ms stagger) */}
-              <h1 className="mt-2.5 font-editorial text-[17.5px] font-medium leading-[1.08] tracking-[-0.025em] text-[#F5F1E8] min-[360px]:text-[19.5px] min-[390px]:text-[21.5px] min-[430px]:text-[24px] min-[560px]:mt-3 min-[560px]:text-[36px] md:text-[40px] min-[900px]:text-[45px] lg:mt-3.5 lg:text-[clamp(52px,4.5vw,58px)] xl:text-[clamp(62px,4.6vw,70px)] lg:leading-[1.07]">
+              <h1 className="mt-2.5 font-editorial text-[clamp(17.5px,5.45vw,24px)] font-medium leading-[1.08] tracking-[-0.025em] text-[#F5F1E8] min-[560px]:mt-3 min-[560px]:text-[clamp(34px,2.7vw+18px,45px)] lg:mt-3.5 lg:text-[clamp(48px,2.8vw+19px,78px)] lg:leading-[1.07]">
                 <span className="block overflow-hidden pb-[0.05em]">
                   <span data-hero-line="0" className="block">
                     {HERO_CONTENT.headlineLine1}
@@ -321,7 +321,7 @@ export function HeroSection() {
                 data-hero-stagger="2"
                 className="mt-1.5 border-l-2 border-[#8B5CF6]/85 pl-3.5 sm:mt-4 sm:pl-4 lg:mt-5"
               >
-                <p className="max-w-[580px] font-sans text-[15px] font-normal leading-[1.6] text-[#BDB7AE] md:text-[16px] lg:text-[16px] lg:leading-[1.62] xl:text-[18px]">
+                <p className="max-w-[min(100%,52rem)] font-sans text-[clamp(15px,0.36vw+13.2px,20px)] font-normal leading-[1.6] text-[#BDB7AE] lg:leading-[1.62]">
                   {HERO_CONTENT.description}
                 </p>
               </div>
@@ -331,7 +331,7 @@ export function HeroSection() {
                 data-hero-stagger="3"
                 className="mt-4 inline-flex items-center gap-3 sm:mt-5"
               >
-                <span className="inline-flex h-[30px] shrink-0 items-center justify-center rounded-[4px] bg-white px-1.5 py-0.5 shadow-xs ring-1 ring-[#F5F1E8]/15 sm:h-[36px] lg:h-[38px]">
+                <span className="inline-flex h-[30px] shrink-0 items-center justify-center rounded-[4px] bg-white px-1.5 py-0.5 shadow-xs ring-1 ring-[#F5F1E8]/15 sm:h-[36px] lg:h-[clamp(36px,2.2vw,42px)]">
                   <Image
                     src={HERO_CONTENT.credentialLogo.src}
                     alt={HERO_CONTENT.credentialLogo.alt}
@@ -342,7 +342,7 @@ export function HeroSection() {
                     className="h-full w-auto object-contain"
                   />
                 </span>
-                <p className="font-sans text-[16px] font-medium leading-[1.3] tracking-[0.01em] text-[#F5F1E8] md:text-[18px] lg:text-[19px]">
+                <p className="font-sans text-[clamp(16px,0.25vw+15px,20px)] font-medium leading-[1.3] tracking-[0.01em] text-[#F5F1E8]">
                   {HERO_CONTENT.credential}
                 </p>
               </div>
@@ -401,7 +401,7 @@ export function HeroSection() {
               aria-hidden="true"
               className="pointer-events-none absolute -inset-6 rounded-full bg-[radial-gradient(ellipse_at_50%_46%,rgba(139,92,246,0.22)_0%,rgba(37,22,61,0.48)_42%,transparent_72%)] opacity-90"
             />
-            <figure className="relative ml-auto w-full max-w-[136px] min-[390px]:max-w-[146px] min-[430px]:max-w-[160px] min-[560px]:max-w-[248px] md:max-w-[325px] lg:max-w-[395px] xl:max-w-[460px] 2xl:max-w-[495px]">
+            <figure className="relative ml-auto w-full max-w-[136px] min-[390px]:max-w-[146px] min-[430px]:max-w-[160px] min-[560px]:max-w-[248px] md:max-w-[325px] lg:max-w-none lg:w-[min(100%,clamp(340px,35vw,650px),max(340px,calc((100svh-216px)*0.8)))]">
               <div
                 data-hero-portrait-clip
                 className="relative aspect-[4/5] w-full overflow-hidden rounded-[12px] border border-[#A78BFA]/25 bg-[#111014] shadow-[0_24px_70px_-18px_rgba(37,22,61,0.75),0_0_40px_-14px_rgba(139,92,246,0.22)] ring-1 ring-inset ring-[#F5F1E8]/10"
@@ -412,7 +412,7 @@ export function HeroSection() {
                   alt={HERO_CONTENT.portrait.alt}
                   fill
                   priority
-                  sizes="(min-width: 1536px) 495px, (min-width: 1280px) 460px, (min-width: 1024px) 395px, (min-width: 768px) 325px, (min-width: 560px) 248px, 160px"
+                  sizes="(min-width: 1920px) 650px, (min-width: 1280px) 520px, (min-width: 1024px) 416px, (min-width: 768px) 325px, (min-width: 560px) 248px, 160px"
                   className="object-cover object-top"
                 />
                 {/* Thin violet top & right edge highlights + soft bottom studio edge vignette */}
@@ -463,10 +463,10 @@ export function HeroSection() {
                     : "min-w-0 min-[360px]:px-2.5 sm:px-6 lg:px-10"
               }
             >
-              <p className="font-editorial text-[26px] font-medium leading-[1.08] tracking-[-0.02em] text-[#F5F1E8] tabular-nums min-[390px]:text-[28px] md:text-[34px] lg:text-[40px] xl:text-[44px]">
+              <p className="font-editorial text-[clamp(26px,1.4vw+21px,48px)] font-medium leading-[1.08] tracking-[-0.02em] text-[#F5F1E8] tabular-nums">
                 {stat.value}
               </p>
-              <p className="mt-1 font-sans text-[11px] font-medium leading-[1.35] tracking-[0.04em] text-[#BDB7AE] min-[410px]:text-[11.5px] sm:mt-1.5 sm:text-[12.5px]">
+              <p className="mt-1 font-sans text-[clamp(11px,0.18vw+10.3px,13.5px)] font-medium leading-[1.35] tracking-[0.04em] text-[#BDB7AE] sm:mt-1.5">
                 {stat.label}
               </p>
             </div>

@@ -180,7 +180,7 @@ async function inspectHeroGeometry(cdp) {
           heroTxt.includes('Empowering Founders.') &&
           heroTxt.includes('Creating Impact.') &&
           heroTxt.includes('Transforming corporate experience into actionable strategies') &&
-          heroTxt.includes('Independent Director') &&
+          heroTxt.includes('Certified Independent Director') &&
           (() => {
             const iicaImg = document.querySelector('#home [data-hero-stagger="3"] img');
             return Boolean(iicaImg && iicaImg.complete && iicaImg.naturalWidth > 0);
@@ -196,18 +196,42 @@ async function inspectHeroGeometry(cdp) {
         const navC = document.querySelector('header .pn-container');
         const heroC = document.querySelector('#home .pn-container');
         const ecoC = document.querySelector('#ecosystem .pn-container');
-        if (!navC || !heroC || !ecoC || !crRect) return false;
-        const nr = navC.getBoundingClientRect();
-        const hr = heroC.getBoundingClientRect();
-        const er = ecoC.getBoundingClientRect();
-        const maxW = getComputedStyle(heroC).maxWidth;
+        const aboutC = document.querySelector('#about .pn-container');
+        const contactC = document.querySelector('#contact .pn-container');
+        const footerC = document.querySelector('footer .pn-container');
+        if (!navC || !heroC || !ecoC || !aboutC || !contactC || !footerC || !crRect) return false;
+        const containers = [navC, heroC, ecoC, aboutC, contactC, footerC];
+        const edges = containers.map((el) => {
+          const r = el.getBoundingClientRect();
+          const s = getComputedStyle(el);
+          const padL = parseFloat(s.paddingLeft);
+          const padR = parseFloat(s.paddingRight);
+          return {
+            maxW: s.maxWidth,
+            left: r.left + padL,
+            right: r.right - padR,
+            contentW: r.width - padL - padR,
+          };
+        });
+        const pct = (edges[1].contentW / window.innerWidth) * 100;
+        const laptopDesktopPctOk =
+          window.innerWidth < 1280 || window.innerWidth > 1920 || (pct >= 92 && pct <= 95.5);
         return (
-          maxW === '1600px' &&
-          Math.abs(nr.left - hr.left) <= 1.5 &&
-          Math.abs(nr.right - hr.right) <= 1.5 &&
-          Math.abs(hr.left - er.left) <= 1.5 &&
-          Math.abs(hr.left - crRect.left + parseFloat(getComputedStyle(heroC).paddingLeft)) <= 1.5
+          edges.every(
+            (e) =>
+              e.maxW === '1920px' &&
+              Math.abs(e.left - edges[0].left) <= 1.5 &&
+              Math.abs(e.right - edges[0].right) <= 1.5
+          ) &&
+          laptopDesktopPctOk &&
+          Math.abs(edges[1].left - crRect.left) <= 1.5 &&
+          Math.abs(edges[1].right - crRect.right) <= 1.5
         );
+      })(),
+      h1LinesSingleLine: (() => {
+        if (window.innerWidth < 1024) return true;
+        const lines = [...document.querySelectorAll('#home [data-hero-line]')];
+        return lines.length === 3 && lines.every((el) => el.getClientRects().length === 1);
       })(),
       aboutTwoCol: (() => {
         const imgs = document.querySelectorAll('#about figure');
@@ -535,7 +559,8 @@ test("Desktop & tablet hero permanently keeps copy left and photograph right sid
         g.gridTop >= g.headerBottom - 1,
         `${vp.name}: hero content (${g.gridTop}) must start cleanly below header (${g.headerBottom})`
       );
-      assert.equal(g.navHeroCredAligned, true, `${vp.name}: Navigation, Hero, Credibility, and Ecosystem containers must share 1600px max-width and aligned edges`);
+      assert.equal(g.navHeroCredAligned, true, `${vp.name}: Navigation, Hero, Credibility, Ecosystem, About, Contact, and Footer must share the global 1920px container and aligned edges (92-95% width on 1280-1920)`);
+      assert.equal(g.h1LinesSingleLine, true, `${vp.name}: All 3 hero headline lines must fit cleanly without awkward wrapping`);
       assert.equal(g.aboutTwoCol, true, `${vp.name}: About section must be side-by-side two columns`);
       assert.equal(g.challengesGridOk, true, `${vp.name}: Founder Challenges must render uniform 2x3 grid in logical sequence`);
       assert.equal(g.expertiseBalanced, true, `${vp.name}: Expertise section must render 2x2 balanced card grid`);

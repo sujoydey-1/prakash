@@ -37,7 +37,7 @@
 ---
 
 ## 3. Container, Breakpoints & Responsive Grid Architecture
-- **Container (`.pn-container`):** `max-width: 1600px`, responsive padding-inline: `0.9375rem` (`15px` small mobile), `1.125rem` (`18px` at `375px+`), `1.75rem` (`28px` at `600px+`), `2.25rem` (`36px` at `900px+`), `2.75rem` (`44px` at `1024px+`), `3.5rem` (`56px` at `1280px+`), and `4.5rem` (`72px` at `1680px+`).
+- **Container (`.pn-container` / `<PageContainer />`):** Unified across all sections, `Navbar`, and `Footer`: `max-width: var(--container-max-width)` (`1920px`), `padding-inline: var(--container-pad-x)` (`clamp(0.9375rem, 3vw, 3.5rem)` — `15px` small mobile scaling fluidly to `56px` at `1920px`, delivering `94.0%–94.2%` width utilization across `1280px–1920px` laptops & desktops while capping ultrawide displays `2560px–3840px` cleanly at `1920px`).
 - **Sticky Header:** `~66px` tall desktop (`md:` `768px+` shows full horizontal nav links + `Work With Me` CTA; `< 768px` uses compact mobile trigger drawer).
 - **Breakpoints Verified Across Operating Systems (`macOS` / `Windows` / `Tablet` / `Mobile`):**
   - `>= 1024px` (`lg:`): Desktop / laptop (`3840×2160`, `2560×1440`, `1920×1080`, `1600×900`, `1536×864`, `1440×900`, `1366×1024`, `1366×768`, `1280×800`, `1280×720`, `1194×834`, `1180×820`, `1152×720`, `1024×1366`, `1024×768`, `1024×600`). Uses CSS viewport width — never physical DPI or `zoom` hacks.

@@ -45,7 +45,7 @@ export function UniversityAffiliationsSection() {
       <div className="pn-container">
         <Reveal>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl">
+            <div className="max-w-[min(100%,48rem)]">
               <p className="pn-eyebrow inline-flex items-center gap-2.5 text-[#A78BFA]">
                 <span className="h-[1px] w-6 bg-[#8B5CF6]" aria-hidden="true" />
                 {UNIVERSITY_AFFILIATIONS_HEADER.label}

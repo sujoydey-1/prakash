@@ -18,31 +18,31 @@ export function AboutSection() {
       className="pn-section relative bg-[#F2EEE6] text-[#111111]"
     >
       <div className="pn-container">
-        <div className="grid grid-cols-1 items-center gap-6 min-[600px]:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] min-[600px]:items-start min-[600px]:gap-7 md:gap-9 lg:items-center lg:gap-12">
-          {/* Left (~42% desktop & tablet): Authentic Workshop Mentoring Portrait */}
+        <div className="grid grid-cols-1 items-center gap-6 min-[600px]:grid-cols-[minmax(0,clamp(230px,31vw,440px))_minmax(0,1fr)] min-[600px]:items-center min-[600px]:gap-[clamp(1.75rem,3.5vw,4.5rem)]">
+          {/* Left Portrait: adapts fluidly with column width to eliminate blank space under caption */}
           <div className="min-w-0">
             <Reveal>
-              <figure className="mx-auto w-full max-w-[235px] overflow-hidden border border-[#111111]/15 bg-[#0F0F10] shadow-[0_20px_50px_-20px_rgba(5,5,5,0.22)] sm:max-w-[270px] min-[600px]:mx-0 md:max-w-[335px] lg:max-w-[360px]">
-                <div className="relative aspect-[4/5] max-h-[375px] w-full overflow-hidden">
+              <figure className="mx-auto w-full max-w-[260px] overflow-hidden border border-[#111111]/15 bg-[#0F0F10] shadow-[0_20px_50px_-20px_rgba(5,5,5,0.22)] min-[600px]:mx-0 min-[600px]:max-w-none">
+                <div className="relative aspect-[4/5] w-full overflow-hidden">
                   <Image
                     src={ABOUT_CONTENT.image.src}
                     alt={ABOUT_CONTENT.image.alt}
                     fill
                     loading="lazy"
-                    sizes="(min-width: 1024px) 360px, (min-width: 768px) 335px, (min-width: 600px) 240px, 235px"
+                    sizes="(min-width: 1280px) 440px, (min-width: 600px) 31vw, 260px"
                     className="object-cover object-[50%_14%]"
                   />
                 </div>
               </figure>
-              <p className="pn-caption mx-auto mt-3 max-w-[235px] text-[#4A4A52] sm:max-w-[270px] min-[600px]:mx-0 md:max-w-[335px] lg:max-w-[360px]">
+              <p className="pn-caption mx-auto mt-3 max-w-[260px] text-[#4A4A52] min-[600px]:mx-0 min-[600px]:max-w-none">
                 {ABOUT_CONTENT.image.caption}
               </p>
             </Reveal>
           </div>
 
-          {/* Right (~58% desktop): Meet Your Strategic Advisor Narrative */}
+          {/* Right: Meet Your Strategic Advisor Narrative */}
           <div className="min-w-0">
-            <Reveal delayMs={70}>
+            <Reveal delayMs={70} className="max-w-[min(100%,48rem)]">
               <p className="pn-eyebrow inline-flex items-center gap-2.5 text-[#5B21B6]">
                 <span className="h-[1px] w-6 bg-[#8B5CF6]" aria-hidden="true" />
                 {ABOUT_CONTENT.label}
