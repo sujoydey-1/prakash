@@ -394,15 +394,20 @@ async function inspectHeroGeometry(cdp) {
             rects[1].right < rects[2].left &&
             rects.every((r) => Math.abs(r.height - rects[0].height) <= 2));
         const card0Imgs = [...cards[0].querySelectorAll('img')];
+        const card1Imgs = [...cards[1].querySelectorAll('img')];
         const card0SingleRowDesktop =
           window.innerWidth < 1024 ||
           (card0Imgs.length === 3 &&
             card0Imgs.every((img) => Math.abs(img.parentElement.getBoundingClientRect().top - card0Imgs[0].parentElement.getBoundingClientRect().top) < 4));
+        const card1SingleRowDesktop =
+          window.innerWidth < 1024 ||
+          (card1Imgs.length === 3 &&
+            card1Imgs.every((img) => Math.abs(img.parentElement.getBoundingClientRect().top - card1Imgs[0].parentElement.getBoundingClientRect().top) < 4));
         const logoCountOk =
           card0Imgs.length === 3 &&
-          cards[1].querySelectorAll('img').length === 2 &&
+          card1Imgs.length === 3 &&
           cards[2].querySelectorAll('img').length === 4;
-        return noYearsInCards && noChapters && hasMiddleEast && hasGeberitLaunch && hasEmpowering && hasIica && noGeberitAlpha && hasIndiaMarketEntry && desktopRowOk && card0SingleRowDesktop && logoCountOk && j.querySelectorAll('button').length === 0;
+        return noYearsInCards && noChapters && hasMiddleEast && hasGeberitLaunch && hasEmpowering && hasIica && noGeberitAlpha && hasIndiaMarketEntry && desktopRowOk && card0SingleRowDesktop && card1SingleRowDesktop && logoCountOk && j.querySelectorAll('button').length === 0;
       })(),
       contactAndFooterCleanOk: (() => {
         const contact = document.querySelector('#contact');
@@ -832,9 +837,9 @@ test("Mobile & compact tablet hero keeps intro text left, portrait right, and cl
     await sleep(150);
     const journeyImgsOk = await cdp.evalExpr(`(() => {
       const imgs = [...document.querySelectorAll('#journey img')];
-      return imgs.length === 10 && imgs.every((img) => img.complete && img.naturalWidth > 0 && img.getBoundingClientRect().height <= 56);
+      return imgs.length === 11 && imgs.every((img) => img.complete && img.naturalWidth > 0 && img.getBoundingClientRect().height <= 56);
     })()`);
-    assert.equal(journeyImgsOk, true, "All 10 Journey + IICA official logos must load cleanly within compact bounds");
+    assert.equal(journeyImgsOk, true, "All 11 Journey + IICA official logos must load cleanly within compact bounds");
 
     // Scroll through lazy sections (#about, #impact, #journey, #moments) and verify EVERY image across the page loads cleanly
     await cdp.evalExpr(`(async () => {

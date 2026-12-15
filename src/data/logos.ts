@@ -54,6 +54,12 @@ export const ORGANISATION_LOGOS: Record<string, OrganisationLogoAsset> = {
     alt: "Ador Fontech historical official logo",
     surface: "light",
   },
+  "iSteel Forever": {
+    name: "iSteel Forever",
+    logoSrc: "/logos/isteel-logo.webp",
+    alt: "iSteel Forever official logo",
+    surface: "light",
+  },
   NASSCOM: {
     name: "nasscom startups",
     logoSrc: "/logos/nasscom-startups.webp",

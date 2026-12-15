@@ -63,6 +63,10 @@ export const JOURNEY_ENTRIES: JourneyEntry[] = [
         name: "Ador Fontech",
         context: "Ador Fontech — Marketing & channel sales training",
       },
+      {
+        name: "iSteel Forever",
+        context: "iSteel Forever — Corporate & brand association",
+      },
     ],
   },
   {
