@@ -72,17 +72,23 @@ export const ORGANISATION_LOGOS: Record<string, OrganisationLogoAsset> = {
     alt: "Wadhwani Foundation official logo",
     surface: "light",
   },
+  "C-CAMP": {
+    name: "C-CAMP",
+    logoSrc: "/logos/c-camp.webp",
+    alt: "C-CAMP (Centre for Cellular and Molecular Platforms) official logo",
+    surface: "light",
+  },
   "UnLtd India": {
     name: "UnLtd India",
     logoSrc: "/logos/unltd-india.webp",
     alt: "UnLtd India official logo",
-    surface: "dark",
+    surface: "light",
   },
   "AIC-IIIT Kottayam": {
     name: "AIC-IIIT Kottayam",
     logoSrc: "/logos/aic-iiit-kottayam.webp",
     alt: "AIC-IIIT Kottayam official logo",
-    surface: "dark",
+    surface: "light",
   },
   "Steinbeis Global Technology Accelerator": {
     name: "Steinbeis Global Technology Accelerator",
@@ -94,7 +100,7 @@ export const ORGANISATION_LOGOS: Record<string, OrganisationLogoAsset> = {
     name: "TiE Bangalore",
     logoSrc: "/logos/tie-bangalore.webp",
     alt: "TiE Bangalore official logo",
-    surface: "dark",
+    surface: "light",
   },
   "iTNT Hub": {
     name: "iTNT Hub",

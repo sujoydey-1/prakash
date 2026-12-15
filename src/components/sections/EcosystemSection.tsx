@@ -19,7 +19,7 @@ function buildEcosystemItem(
     name: displayName || registryKey,
     logoSrc: asset?.logoSrc,
     alt: asset?.alt || `${registryKey} logo`,
-    surface: asset?.surface,
+    surface: asset?.surface === "dark" ? "dark" : "white",
     shortMark: displayName || registryKey,
   };
 }

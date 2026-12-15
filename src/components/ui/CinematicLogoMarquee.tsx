@@ -11,7 +11,7 @@ export interface MarqueeLogoItem {
   location?: string;
   logoSrc?: string;
   alt?: string;
-  surface?: "light" | "dark";
+  surface?: "light" | "white" | "dark";
   shortMark?: string;
   /** Display name alongside crest-only logos that lack large horizontal wordmarks */
   showInlineLabel?: boolean;
@@ -42,7 +42,11 @@ function MarqueeCard({
   item: MarqueeLogoItem;
   isClone: boolean;
 }) {
-  const isLightInset = Boolean(item.logoSrc && item.surface !== "dark");
+  const surfaceBgClass = !item.logoSrc || item.surface === "dark"
+    ? "bg-[#050505]"
+    : item.surface === "white"
+      ? "bg-white group-hover:bg-[#FAFAFA]"
+      : "bg-[#F5F1E8] group-hover:bg-[#FAF8F2]";
   const displayAlt = item.alt || `${item.name} logo`;
   const cardLabel = item.location
     ? `${item.name} — ${item.location}`
@@ -78,11 +82,7 @@ function MarqueeCard({
             </div>
           ) : (
             <div
-              className={`flex h-full w-full items-center justify-center rounded-[5px] px-3 py-1.5 transition-colors duration-300 sm:px-4 sm:py-2 ${
-                isLightInset
-                  ? "bg-[#F5F1E8] group-hover:bg-[#FAF8F2]"
-                  : "bg-[#050505]"
-              }`}
+              className={`flex h-full w-full items-center justify-center rounded-[5px] px-3 py-1.5 transition-colors duration-300 sm:px-4 sm:py-2 ${surfaceBgClass}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
