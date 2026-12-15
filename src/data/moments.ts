@@ -34,12 +34,12 @@ export const MOMENTS: MomentItem[] = [
   {
     id: "entrepreneurship-education",
     src: "/images/gallery/entrepreneurship-education.webp",
-    alt: "Prakash Nimbalkar guiding a student entrepreneurship cohort using an interactive classroom display",
+    alt: "Prakash Nimbalkar leading an entrepreneurship case study classroom session on startup investment evaluation",
     title: "Entrepreneurship Education",
     description:
       "Connecting academic learning with practical business thinking and entrepreneurial execution.",
     featured: true,
-    objectPosition: "object-[50%_22%]",
+    objectPosition: "object-[50%_20%]",
   },
 
   // Balanced Secondary Editorial Rows (6 Cards — 4:3)
