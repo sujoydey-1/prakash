@@ -2,7 +2,11 @@ export const HERO_CONTENT = {
   label: "STRATEGY · LEADERSHIP · GROWTH",
   name: "Prakash Nimbalkar",
   designation: "Business Coach · Startup Mentor · Strategic Advisor",
-  credential: "Certified Independent Director · IICA",
+  credential: "Independent Director",
+  credentialLogo: {
+    src: "/logos/iica.webp",
+    alt: "Indian Institute of Corporate Affairs (IICA) official logo",
+  },
   headlineLine1: "Building Businesses.",
   headlineLine2: "Empowering Founders.",
   headlineLine3: "Creating Impact.",

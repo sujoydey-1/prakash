@@ -112,12 +112,7 @@ export const LEADERSHIP_CONTRIBUTIONS: LeadershipContribution[] = [
       {
         value: "600+",
         label: "Startups Mentored",
-        sublabel: "Across 11 cohorts",
-      },
-      {
-        value: "11 Cohorts",
-        label: "Program Cohorts",
-        sublabel: "Structured founder development",
+        sublabel: "Across 11 cohorts at Wadhwani Foundation",
       },
     ],
     image: {

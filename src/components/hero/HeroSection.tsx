@@ -326,16 +326,23 @@ export function HeroSection() {
                 </p>
               </div>
 
-              {/* Verified Governance Credential */}
+              {/* Verified Governance Credential — Official IICA Logo + Independent Director */}
               <div
                 data-hero-stagger="3"
-                className="mt-3.5 inline-flex items-center gap-2 sm:mt-4"
+                className="mt-4 inline-flex items-center gap-3 sm:mt-5"
               >
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#8B5CF6]"
-                />
-                <p className="font-sans text-[12px] font-medium leading-[1.4] tracking-[0.04em] text-[#D8D4CC] sm:text-[13px] lg:text-[14px]">
+                <span className="inline-flex h-[30px] shrink-0 items-center justify-center rounded-[4px] bg-white px-1.5 py-0.5 shadow-xs ring-1 ring-[#F5F1E8]/15 sm:h-[36px] lg:h-[38px]">
+                  <Image
+                    src={HERO_CONTENT.credentialLogo.src}
+                    alt={HERO_CONTENT.credentialLogo.alt}
+                    width={354}
+                    height={252}
+                    sizes="64px"
+                    priority
+                    className="h-full w-auto object-contain"
+                  />
+                </span>
+                <p className="font-sans text-[16px] font-medium leading-[1.3] tracking-[0.01em] text-[#F5F1E8] md:text-[18px] lg:text-[19px]">
                   {HERO_CONTENT.credential}
                 </p>
               </div>

@@ -174,20 +174,26 @@ export function ImpactSection() {
                       )}
 
                       {item.metrics.length > 0 && (
-                        <div className="mt-4 grid grid-cols-1 gap-2.5 border-t border-black/10 pt-4 min-[380px]:grid-cols-2 sm:gap-3">
+                        <div
+                          className={`mt-4 grid grid-cols-1 gap-2.5 border-t border-black/10 pt-4 sm:gap-3 ${
+                            item.metrics.length === 1
+                              ? "max-w-2xl"
+                              : "min-[380px]:grid-cols-2"
+                          }`}
+                        >
                           {item.metrics.map((metric) => (
                             <div
                               key={`${item.slug}-${metric.label}`}
-                              className="rounded-lg border border-black/8 bg-[#FAF8F4] px-4 py-3 transition-colors duration-300 hover:bg-white"
+                              className="rounded-lg border border-black/8 bg-[#FAF8F4] px-4 py-3.5 transition-colors duration-300 hover:bg-white"
                             >
                               <p className="font-editorial text-xl leading-tight tracking-[-0.015em] text-[#111111] lg:text-2xl">
                                 {metric.value}
                               </p>
-                              <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.1em] text-[#3E3B37]">
+                              <p className="mt-2.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#3E3B37]">
                                 {metric.label}
                               </p>
                               {metric.sublabel && (
-                                <p className="mt-0.5 text-xs text-[#6E6A63]">
+                                <p className="mt-[7px] text-xs text-[#6E6A63]">
                                   {metric.sublabel}
                                 </p>
                               )}

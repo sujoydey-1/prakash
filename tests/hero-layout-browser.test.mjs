@@ -180,7 +180,11 @@ async function inspectHeroGeometry(cdp) {
           heroTxt.includes('Empowering Founders.') &&
           heroTxt.includes('Creating Impact.') &&
           heroTxt.includes('Transforming corporate experience into actionable strategies') &&
-          heroTxt.includes('Certified Independent Director · IICA') &&
+          heroTxt.includes('Independent Director') &&
+          (() => {
+            const iicaImg = document.querySelector('#home [data-hero-stagger="3"] img');
+            return Boolean(iicaImg && iicaImg.complete && iicaImg.naturalWidth > 0);
+          })() &&
           Boolean(expertiseCta && expertiseCta.textContent?.includes('Explore My Expertise')) &&
           imgSrc.includes('prakash-hero-executive')
         );
