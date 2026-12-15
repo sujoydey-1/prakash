@@ -158,7 +158,7 @@ export function ImpactSection() {
                         <div
                           className={`mt-4 grid grid-cols-1 gap-2.5 border-t border-black/10 pt-4 sm:gap-3 ${
                             item.metrics.length === 1
-                              ? "max-w-2xl"
+                              ? ""
                               : "min-[380px]:grid-cols-2"
                           }`}
                         >
