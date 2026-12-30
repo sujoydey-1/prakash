@@ -68,7 +68,8 @@ All visual UI, typography, colours, photographs, logos, `SignatureIntro` opening
 
 1. **GitHub & Vercel Projects**:
    - PR #7 passed all checks on `7e7afc1` (`Vercel – prakash`, `Vercel – prakashportfolio`, `Vercel Preview Comments`) and merged to `main` (`6228c66`).
-   - On `6228c66`, `Vercel – prakash` succeeded, whereas `Vercel – prakashportfolio` (which serves `www.prakashnimbalkar.com`) reported deployment failure `dpl_Dw7Eq4Lvv7Q4CVdvfMwWBQicBbJr`; local Vercel CLI is unauthenticated (`Logged out`), so inspecting or promoting `prakashportfolio` requires Vercel Dashboard access.
+   - Subsequent `main` deployment (`58036eb`) completed with `state: "success"` across both `Vercel – prakashportfolio` (`J8PNf46f2PLLnsjop7FtR8nou2xV`) and `Vercel – prakash` (`HdowXkXt47BxUZsd2sd6HEZCpNon`).
+   - Live production checks against `https://www.prakashnimbalkar.com/` returned `HTTP/2 200` with the new security headers across `/`, `/privacy`, `/robots.txt`, `/sitemap.xml`, `/sitemap.txt`, and `/llms.txt`.
 2. **Domain Canonical Consolidation (External Vercel Settings)**:
    - Live `https://prakashnimbalkar.com/` currently issues `HTTP/2 308` -> `https://www.prakashnimbalkar.com/`. Once `prakashnimbalkar.com` is set as primary domain in Vercel Dashboard (**Settings -> Domains**, redirecting `www` -> apex), live serving host and canonical tags match `https://prakashnimbalkar.com/` directly.
 3. **Search Console & Directory Submissions (External Account Access)**:
