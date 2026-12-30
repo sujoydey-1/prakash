@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/data/site-config";
+import { UNIVERSITY_AFFILIATIONS } from "@/data/university-affiliations";
 import { INTRO_CONFIG } from "@/config/intro.config";
 import { SignatureIntro } from "@/components/intro/SignatureIntro";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
@@ -114,6 +115,10 @@ export default function RootLayout({
           addressRegion: "Karnataka",
           addressCountry: "IN",
         },
+        workLocation: {
+          "@type": "Place",
+          name: SITE_CONFIG.location,
+        },
         sameAs: [
           SITE_CONFIG.links.linkedin,
           SITE_CONFIG.links.topmate,
@@ -141,6 +146,10 @@ export default function RootLayout({
           { "@type": "Organization", name: "TiE Bangalore" },
           { "@type": "Organization", name: "iTNT Hub" },
           { "@type": "Organization", name: "Steinbeis" },
+          ...UNIVERSITY_AFFILIATIONS.map((inst) => ({
+            "@type": "EducationalOrganization",
+            name: inst.name,
+          })),
         ],
       },
       {

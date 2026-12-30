@@ -46,7 +46,10 @@ Before requesting Google indexing, eliminate the `https://prakashnimbalkar.com/`
 
 1. Open **Indexing -> Sitemaps**.
 2. Submit: `sitemap.xml` (full URL: `https://prakashnimbalkar.com/sitemap.xml`).
-3. Confirm status shows **Success** with `2` discovered URLs (`/`, `/privacy`) initially.
+3. Confirm status shows **Success** with `2` discovered URLs (`/`, `/privacy`) initially, and verify plain-text & AI discovery routes respond `HTTP 200`:
+   - `https://prakashnimbalkar.com/robots.txt`
+   - `https://prakashnimbalkar.com/sitemap.txt`
+   - `https://prakashnimbalkar.com/llms.txt`
 4. Use the top **Inspect any URL** bar for:
    - `https://prakashnimbalkar.com/` -> run **Test Live URL** -> click **Request Indexing**.
    - `https://prakashnimbalkar.com/privacy` -> **Request Indexing**.

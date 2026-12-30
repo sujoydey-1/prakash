@@ -223,6 +223,11 @@ test("Contact UI enforces validation, Expertise preselection, loading state, and
     cdp.close();
   } finally {
     chrome.kill("SIGKILL");
-    fs.rmSync(userDataDir, { recursive: true, force: true });
+    fs.rmSync(userDataDir, {
+      recursive: true,
+      force: true,
+      maxRetries: 10,
+      retryDelay: 100,
+    });
   }
 });
