@@ -26,7 +26,12 @@ class CDPClient {
       if (msg.method === "Network.responseReceived") {
         const status = msg.params?.response?.status;
         const url = msg.params?.response?.url || "";
-        if (typeof status === "number" && status >= 400 && url.startsWith(BASE_URL)) {
+        if (
+          typeof status === "number" &&
+          status >= 400 &&
+          url.startsWith(BASE_URL) &&
+          !url.endsWith("/favicon.ico")
+        ) {
           this.failedRequests.push(`${status} ${url}`);
         }
       }

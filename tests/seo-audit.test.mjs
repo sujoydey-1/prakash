@@ -107,6 +107,22 @@ test("Built homepage JSON-LD implements valid Person, WebSite, and ProfilePage e
   assert.ok(profilePage, "ProfilePage schema node missing on homepage");
   assert.deepEqual(profilePage["@type"], ["ProfilePage", "WebPage"]);
   assert.equal(profilePage.mainEntity?.["@id"], "https://prakashnimbalkar.com/#person");
+  assert.ok(profilePage.speakable, "ProfilePage must include SpeakableSpecification for AEO");
+
+  const advisoryServices = nodes.find((n) => n["@id"] === "https://prakashnimbalkar.com/#advisory-services");
+  assert.ok(advisoryServices, "ProfessionalService node missing on homepage");
+  assert.equal(advisoryServices["@type"], "ProfessionalService");
+  assert.equal(advisoryServices.hasOfferCatalog?.itemListElement?.length, 4);
+
+  const affiliationNames = new Set((person.affiliation || []).map((org) => org.name));
+  for (const requiredOrg of [
+    "NASSCOM",
+    "Wadhwani Foundation",
+    "Mount Carmel College",
+    "Alliance University",
+  ]) {
+    assert.ok(affiliationNames.has(requiredOrg), `Person affiliation missing ${requiredOrg}`);
+  }
 
   const privacyPath = path.join(APP_BUILD_DIR, "privacy.html");
   assert.ok(fs.existsSync(privacyPath), "Built privacy.html missing");
@@ -123,8 +139,52 @@ test("Built homepage JSON-LD implements valid Person, WebSite, and ProfilePage e
 test("Production robots.ts and sitemap.ts emit clean crawl rules without dynamic lastmod spoofing", () => {
   const robotsSrc = fs.readFileSync(path.join(ROOT, "src/app/robots.ts"), "utf8");
   const sitemapSrc = fs.readFileSync(path.join(ROOT, "src/app/sitemap.ts"), "utf8");
+  const sitemapEntriesSrc = fs.readFileSync(path.join(ROOT, "src/lib/sitemap-entries.ts"), "utf8");
 
   assert.match(robotsSrc, /sitemap:\s*`\$\{baseUrl\}\/sitemap\.xml`/);
   assert.match(robotsSrc, /VERCEL_ENV === "preview"/);
   assert.equal(/\bnew Date\(\)/.test(sitemapSrc), false, "sitemap.ts must not fabricate dynamic new Date() timestamps");
+  assert.equal(/\bnew Date\(\)/.test(sitemapEntriesSrc), false, "sitemap-entries.ts must not fabricate dynamic new Date() timestamps");
+});
+
+test("Built AI discovery routes (robots.txt, sitemap.xml, sitemap.txt, llms.txt) render valid output", () => {
+  const robotsTxt = fs.readFileSync(path.join(APP_BUILD_DIR, "robots.txt.body"), "utf8");
+  const sitemapXml = fs.readFileSync(path.join(APP_BUILD_DIR, "sitemap.xml.body"), "utf8");
+  const sitemapTxt = fs.readFileSync(path.join(APP_BUILD_DIR, "sitemap.txt.body"), "utf8");
+  const llmsTxt = fs.readFileSync(path.join(APP_BUILD_DIR, "llms.txt.body"), "utf8");
+
+  for (const agent of ["Googlebot", "Bingbot", "OAI-SearchBot", "PerplexityBot", "Claude-SearchBot"]) {
+    assert.ok(robotsTxt.includes(agent), `robots.txt missing ${agent}`);
+  }
+  assert.ok(robotsTxt.includes("Disallow: /api/"), "robots.txt must disallow /api/");
+  assert.ok(
+    robotsTxt.includes("Sitemap: https://prakashnimbalkar.com/sitemap.xml"),
+    "robots.txt must advertise canonical sitemap.xml"
+  );
+
+  assert.ok(sitemapXml.includes("<loc>https://prakashnimbalkar.com/</loc>"));
+  assert.ok(sitemapXml.includes("<loc>https://prakashnimbalkar.com/privacy</loc>"));
+
+  const txtLines = sitemapTxt.trim().split(/\r?\n/);
+  assert.deepEqual(txtLines, [
+    "https://prakashnimbalkar.com/",
+    "https://prakashnimbalkar.com/privacy",
+  ]);
+
+  assert.ok(llmsTxt.startsWith("# Prakash Nimbalkar\n"), "llms.txt must start with H1 heading");
+  for (const expectedText of [
+    "https://prakashnimbalkar.com/",
+    "Certified Independent Director",
+    "Startup Strategy",
+    "Go-To-Market, Marketing & Branding",
+    "Founder Advisory",
+    "SMEs & Growing Businesses",
+    "https://topmate.io/prakash_nimbalkar/",
+  ]) {
+    assert.ok(llmsTxt.includes(expectedText), `llms.txt missing ${expectedText}`);
+  }
+
+  for (const forbidden of ["Akar", "Aurone", "Aasabie", "Geberit Alpha"]) {
+    assert.equal(llmsTxt.toLowerCase().includes(forbidden.toLowerCase()), false, `llms.txt must exclude ${forbidden}`);
+  }
 });
